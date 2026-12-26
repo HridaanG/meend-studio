@@ -6,11 +6,11 @@
   "bpm": 92,
   "keyOrMood": "G major · rain-muffled",
   "originTag": "wip",
-  "producerCredit": "Kabir Sen & Aarav Mehta",
+  "category": "Joint Sketch",
+  "producerCredit": "Mrigank Singh & Darsh Obhan",
   "roleCredits": ["Loop Architecture", "Harmonic Voicing"],
   "linerNote": "Late-monsoon bounce trading half-time drum grooves between both desks. Left open around the mid-range for an upcoming singer-songwriter session.",
   "audioClip": "/media/test-audio/baarish-sketch.wav",
   "peaksJson": "/src/data/peaks/baarish-sketch.json",
-  "coverImage": "/media/art/sleeve-03.webp",
   "featured": false
 }

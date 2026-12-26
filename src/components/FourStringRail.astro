@@ -4,14 +4,16 @@ import { SITE } from '../data/site';
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const initialIndex = Math.max(
   0,
-  SITE.nav.findIndex((item) => (item.href.replace(/\/+$/, '') || '/') === pathname)
+  SITE.nav.findIndex((item) => {
+    const target = item.href.replace(/\/+$/, '') || '/';
+    return target === '/' ? pathname === '/' : pathname === target || pathname.startsWith(`${target}/`);
+  })
 );
 
-// Metallic sitar gauges — thickest (Sa / Home) to finest (Ni / Book)
-const stringWidths = [2.2, 1.7, 1.25, 0.85];
-const stringGrads = ['sitar-grad-0', 'sitar-grad-1', 'sitar-grad-2', 'sitar-grad-3'];
-const desktopX = [12, 28, 44, 60];
-const fretY = [46, 108, 174, 240, 304];
+// Sitar string gauges — thickest (Sa / Home) to finest (Ni / Book)
+const stringWidths = [2, 1.5, 1.15, 0.85];
+const desktopX = [16, 30, 44, 58];
+const fretY = [52, 114, 180, 246, 308];
 
 const mobileY = [4.5, 9, 13.5, 18];
 const mobileX = [48, 122, 198, 272];
@@ -24,7 +26,7 @@ const mobileX = [48, 122, 198, 272];
   data-active-index={initialIndex}
   transition:persist="meend-rail"
 >
-  <!-- Desktop (>= 768px): Right-edge 4-string metallic sitar rail -->
+  <!-- Desktop (>= 768px): Subtle warm ebony fretboard edge + burnished brass strings -->
   <div class="rail-desktop">
     <svg
       class="rail-svg-desktop"
@@ -33,59 +35,22 @@ const mobileX = [48, 122, 198, 272];
       height="360"
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id="sitar-grad-0" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#8C6B37" />
-          <stop offset="35%" stop-color="#F4C16D" />
-          <stop offset="68%" stop-color="#E09F3E" />
-          <stop offset="100%" stop-color="#7B5218" />
-        </linearGradient>
-        <linearGradient id="sitar-grad-1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#A67A2C" />
-          <stop offset="45%" stop-color="#F4C16D" />
-          <stop offset="100%" stop-color="#9A6B22" />
-        </linearGradient>
-        <linearGradient id="sitar-grad-2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#B38A4E" />
-          <stop offset="50%" stop-color="#F2ECE1" />
-          <stop offset="100%" stop-color="#9E7638" />
-        </linearGradient>
-        <linearGradient id="sitar-grad-3" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#C8B99B" />
-          <stop offset="50%" stop-color="#F4C16D" />
-          <stop offset="100%" stop-color="#B8A98C" />
-        </linearGradient>
-        <filter id="meend-gold-glow" x="-120%" y="-120%" width="340%" height="340%">
-          <feGaussianBlur stdDeviation="3.2" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      <!-- Subtle horizontal parda (fret) ticks marking page sections -->
+      <!-- Subtle horizontal parda (fret) ticks -->
       <g class="rail-frets">
         {fretY.map((y) => (
-          <line x1="6" y1={y} x2="66" y2={y} class="parda-fret" />
+          <line x1="8" y1={y} x2="66" y2={y} class="parda-fret" />
         ))}
       </g>
 
-      <!-- Golden meend trail arc -->
-      <path
-        class="meend-arc-trace meend-arc-desktop"
-        d=""
-        fill="none"
-        filter="url(#meend-gold-glow)"
-      />
+      <!-- Subtle meend trace arc on route change -->
+      <path class="meend-arc-trace meend-arc-desktop" d="" fill="none" />
 
-      <!-- 4 taut metallic sitar strings -->
+      <!-- 4 taut burnished brass strings -->
       {SITE.nav.map((_item, i) => (
         <path
           class="rail-string rail-string-desktop"
           data-string-index={i}
           data-active={i === initialIndex ? 'true' : 'false'}
-          stroke={`url(#${stringGrads[i]})`}
           d={`M ${desktopX[i]} 10 L ${desktopX[i]} 350`}
           stroke-width={stringWidths[i]}
           fill="none"
@@ -93,20 +58,12 @@ const mobileX = [48, 122, 198, 272];
         />
       ))}
 
-      <!-- Luminous golden-amber bead with soft warm glow -->
-      <circle
-        class="rail-bead-halo rail-bead-halo-desktop"
-        cx={desktopX[initialIndex]}
-        cy="18"
-        r="9"
-        filter="url(#meend-gold-glow)"
-      />
+      <!-- Flat burnished golden slide bead (zero blur/glow) -->
       <circle
         class="rail-bead rail-bead-desktop"
         cx={desktopX[initialIndex]}
         cy="18"
-        r="4.25"
-        filter="url(#meend-gold-glow)"
+        r="4"
       />
     </svg>
 
@@ -123,10 +80,9 @@ const mobileX = [48, 122, 198, 272];
               data-nav-href={itemPath}
               data-active={isActive ? 'true' : 'false'}
               aria-current={isActive ? 'page' : undefined}
-              aria-label={`${item.index} ${item.label}`}
+              aria-label={`${item.label} (${item.swara})`}
             >
               <span class="mono rail-tooltip">
-                <span class="rail-tooltip-index">{item.index}</span>
                 <span class="rail-tooltip-label">{item.label}</span>
               </span>
             </a>
@@ -136,7 +92,7 @@ const mobileX = [48, 122, 198, 272];
     </ul>
   </div>
 
-  <!-- Mobile (< 768px): Slim horizontal 4-string golden-slide strip under top header -->
+  <!-- Mobile (< 768px): Slim horizontal 4-string strip under header -->
   <div class="rail-mobile" aria-hidden="true">
     <div class="rail-track-mobile">
       <svg class="rail-svg-mobile" viewBox="0 0 320 22" preserveAspectRatio="none">
@@ -147,7 +103,7 @@ const mobileX = [48, 122, 198, 272];
             data-string-index={i}
             data-active={i === initialIndex ? 'true' : 'false'}
             d={`M 0 ${mobileY[i]} L 320 ${mobileY[i]}`}
-            stroke-width={stringWidths[i] * 0.8}
+            stroke-width={stringWidths[i] * 0.75}
             fill="none"
             vector-effect="non-scaling-stroke"
           />
@@ -164,7 +120,7 @@ const mobileX = [48, 122, 198, 272];
 <style>
   .meend-rail {
     view-transition-name: meend-rail;
-    z-index: 60;
+    z-index: var(--z-rail);
     color: var(--chrome-ink);
   }
 
@@ -172,25 +128,27 @@ const mobileX = [48, 122, 198, 272];
     display: none;
   }
 
-  /* ========================================================================
-     Desktop (>= 768px): Metallic 4-String Sitar Rail on Right Margin
-     ======================================================================== */
+  /* Desktop right-edge rail — warm ebony fretboard hairline edge */
   .rail-desktop {
     position: fixed;
-    right: clamp(0.65rem, 1.8vw, 1.4rem);
-    top: 50%;
-    transform: translateY(-50%);
+    right: 0;
+    top: var(--header-height);
+    bottom: 0;
     width: 72px;
-    height: min(68svh, 30rem);
+    border-left: 1px solid var(--chrome-rule);
+    background-color: var(--chrome-bg);
     display: flex;
     align-items: center;
     justify-content: center;
     user-select: none;
+    transition:
+      background-color var(--duration-room) var(--ease-meend),
+      border-color var(--duration-room) var(--ease-meend);
   }
 
   .rail-svg-desktop {
     width: 72px;
-    height: 100%;
+    height: min(68svh, 30rem);
     overflow: visible;
     pointer-events: none;
   }
@@ -198,69 +156,36 @@ const mobileX = [48, 122, 198, 272];
   .parda-fret {
     stroke: var(--chrome-ink);
     stroke-width: 0.75px;
-    opacity: 0.12;
-    transition:
-      stroke var(--duration-room) var(--ease-meend),
-      opacity var(--duration-room) var(--ease-meend);
-  }
-
-  .rail-string {
-    stroke-linecap: round;
-    opacity: 0.28;
-    transition:
-      opacity var(--duration-base) var(--ease-meend),
-      filter var(--duration-fast) var(--ease-meend);
-  }
-
-  .rail-string-mobile {
-    stroke: var(--chrome-ink);
-    opacity: 0.22;
-  }
-
-  .rail-string-mobile[data-active='true'] {
-    stroke: var(--chrome-accent-bright);
-    opacity: 1;
-  }
-
-  .rail-string-desktop[data-active='true'] {
-    opacity: 1;
-  }
-
-  /* Keep metallic sitar strings crisp against light Live Room rag paper */
-  :global(html[data-active-room='live']) .rail-string-desktop {
-    stroke: #10172B !important;
-    opacity: 0.28;
-  }
-
-  :global(html[data-active-room='live']) .rail-string-desktop[data-active='true'] {
-    stroke: #B36F18 !important;
-    opacity: 1;
-  }
-
-  :global(html[data-active-room='live']) .parda-fret {
-    stroke: #10172B !important;
-    opacity: 0.2;
-  }
-
-  .rail-string-desktop.is-plucked {
-    filter: drop-shadow(0 0 4px rgba(244, 193, 109, 0.9));
-  }
-
-  .rail-bead {
-    fill: #F4C16D;
-    stroke: var(--chrome-solid);
-    stroke-width: 1.25px;
+    opacity: 0.14;
     transition: stroke var(--duration-room) var(--ease-meend);
   }
 
-  .rail-bead-halo {
-    fill: #E09F3E;
-    opacity: 0.28;
+  .rail-string {
+    stroke: var(--chrome-ink);
+    stroke-linecap: round;
+    opacity: 0.2;
+    transition:
+      opacity var(--duration-base) var(--ease-meend),
+      stroke var(--duration-room) var(--ease-meend);
+  }
+
+  .rail-string[data-active='true'] {
+    stroke: var(--chrome-brass);
+    opacity: 1;
+  }
+
+  .rail-bead {
+    fill: var(--chrome-brass);
+    stroke: var(--chrome-bg);
+    stroke-width: 1.5px;
+    transition:
+      fill var(--duration-room) var(--ease-meend),
+      stroke var(--duration-room) var(--ease-meend);
   }
 
   .meend-arc-trace {
-    stroke: #F4C16D;
-    stroke-width: 1.4px;
+    stroke: var(--chrome-brass);
+    stroke-width: 1.25px;
     stroke-linecap: round;
     opacity: 0;
   }
@@ -287,29 +212,26 @@ const mobileX = [48, 122, 198, 272];
     height: 100%;
     display: block;
     text-decoration: none;
-    border-radius: var(--radius-sm);
   }
 
   .rail-link-desktop:focus-visible {
-    outline: 1.5px solid var(--chrome-accent-bright);
-    outline-offset: 2px;
+    outline: 1.5px solid var(--chrome-accent);
+    outline-offset: -2px;
   }
 
   .rail-tooltip {
     position: absolute;
-    right: calc(72px + 0.45rem);
-    top: calc(18% + var(--string-col) * 20%);
-    transform: translateY(-50%) translateX(5px);
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.45rem;
-    padding: 0.25rem 0.6rem;
-    background-color: var(--chrome-surface);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--chrome-border);
+    right: calc(72px + 0.5rem);
+    top: calc(20% + var(--string-col) * 19%);
+    transform: translateY(-50%);
+    padding: 0.28rem 0.55rem;
+    background-color: var(--chrome-bg);
+    border: 1px solid var(--chrome-rule);
     border-radius: var(--radius-sm);
     color: var(--chrome-ink);
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
@@ -317,38 +239,31 @@ const mobileX = [48, 122, 198, 272];
 
   .rail-link-desktop:focus-visible .rail-tooltip {
     opacity: 1;
-    transform: translateY(-50%) translateX(0);
-  }
-
-  .rail-tooltip-index {
-    color: var(--chrome-muted);
   }
 
   .rail-link-desktop[data-active='true'] .rail-tooltip-label {
-    color: var(--chrome-accent-bright);
+    color: var(--chrome-accent);
+  }
+
+  :global([data-active-room='ebony']) .rail-link-desktop[data-active='true'] .rail-tooltip-label {
+    color: var(--chrome-brass);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .rail-desktop:hover .rail-string[data-active='false'] {
-      opacity: 0.48;
+      opacity: 0.42;
     }
 
-    .rail-desktop:hover .rail-tooltip {
-      opacity: 0.88;
-      transform: translateY(-50%) translateX(0);
-    }
-
-    .rail-desktop:hover .rail-link-desktop:hover .rail-tooltip {
+    .rail-link-desktop:hover .rail-tooltip {
       opacity: 1;
-      border-color: var(--chrome-accent);
+      border-color: var(--chrome-ink);
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .rail-tooltip {
       transition:
-        opacity 180ms var(--ease-meend),
-        transform 220ms var(--ease-meend),
+        opacity var(--duration-fast) var(--ease-meend),
         background-color var(--duration-room) var(--ease-meend),
         color var(--duration-room) var(--ease-meend),
         border-color var(--duration-room) var(--ease-meend);
@@ -361,23 +276,17 @@ const mobileX = [48, 122, 198, 272];
 
     .meend-arc-trace.is-fading {
       opacity: 0;
-      transition: opacity 320ms var(--ease-meend);
+      transition: opacity 300ms var(--ease-meend);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rail-tooltip {
-      transform: translateY(-50%);
-    }
-
     .meend-arc-trace {
       display: none;
     }
   }
 
-  /* ========================================================================
-     Mobile (< 768px): Slim Horizontal 4-String Strip Directly Under Header
-     ======================================================================== */
+  /* Mobile (< 768px): Slim Horizontal 4-String Strip Under Header */
   @media (max-width: 767px) {
     .rail-desktop {
       display: none;
@@ -389,11 +298,9 @@ const mobileX = [48, 122, 198, 272];
       inset-inline: 0;
       height: var(--mobile-strip-height);
       display: block;
-      z-index: 48;
+      z-index: var(--z-mobile-rail);
       background-color: var(--chrome-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--chrome-border);
+      border-bottom: 1px solid var(--chrome-rule);
       pointer-events: none;
       transition:
         background-color var(--duration-room) var(--ease-meend),
@@ -414,19 +321,18 @@ const mobileX = [48, 122, 198, 272];
 
     .rail-bead-mobile {
       position: absolute;
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background-color: #F4C16D;
-      border: 1px solid var(--chrome-solid);
-      box-shadow: 0 0 8px rgba(244, 193, 109, 0.85);
+      background-color: var(--chrome-brass);
+      border: 1px solid var(--chrome-bg);
       transform: translate(-50%, -50%);
     }
   }
 </style>
 
 <script>
-  const DESKTOP_X = [12, 28, 44, 60];
+  const DESKTOP_X = [16, 30, 44, 58];
   const DESKTOP_Y_TOP = 18;
   const DESKTOP_Y_BOTTOM = 342;
   const DESKTOP_LINE_START = 10;
@@ -437,8 +343,8 @@ const mobileX = [48, 122, 198, 272];
   const MOBILE_LINE_START = 0;
   const MOBILE_LINE_END = 320;
 
-  const MEEND_DURATION_MS = 600;
-  const BOW_DURATION_MS = 520;
+  const MEEND_DURATION_MS = 560;
+  const BOW_DURATION_MS = 480;
 
   function solveCubicBezier(p1x: number, p1y: number, p2x: number, p2y: number, x: number): number {
     if (x <= 0) return 0;
@@ -504,7 +410,6 @@ const mobileX = [48, 122, 198, 272];
         desktopStrings: Array.from(nav.querySelectorAll<SVGPathElement>('.rail-string-desktop')),
         mobileStrings: Array.from(nav.querySelectorAll<SVGPathElement>('.rail-string-mobile')),
         desktopBead: nav.querySelector<SVGCircleElement>('.rail-bead-desktop'),
-        desktopHalo: nav.querySelector<SVGCircleElement>('.rail-bead-halo-desktop'),
         desktopTrace: nav.querySelector<SVGPathElement>('.meend-arc-desktop'),
         mobileBead: nav.querySelector<HTMLElement>('.rail-bead-mobile'),
         mobileTrace: nav.querySelector<SVGPathElement>('.meend-arc-mobile'),
@@ -516,7 +421,10 @@ const mobileX = [48, 122, 198, 272];
       const el = getElements();
       if (!el) return 0;
       const target = normalizePath(pathname);
-      const match = el.links.find((link) => normalizePath(link.dataset.navHref || '') === target);
+      const match = el.links.find((link) => {
+        const href = normalizePath(link.dataset.navHref || '');
+        return href === '/' ? target === '/' : target === href || target.startsWith(`${href}/`);
+      });
       return match ? Number(match.dataset.navIndex ?? '0') : 0;
     }
 
@@ -525,7 +433,6 @@ const mobileX = [48, 122, 198, 272];
       if (!el) return;
       el.desktopStrings.forEach((path, i) => {
         path.setAttribute('d', `M ${DESKTOP_X[i]} ${DESKTOP_LINE_START} L ${DESKTOP_X[i]} ${DESKTOP_LINE_END}`);
-        path.classList.remove('is-plucked');
       });
       el.mobileStrings.forEach((path, i) => {
         path.setAttribute('d', `M ${MOBILE_LINE_START} ${MOBILE_Y[i]} L ${MOBILE_LINE_END} ${MOBILE_Y[i]}`);
@@ -556,8 +463,6 @@ const mobileX = [48, 122, 198, 272];
       if (!el) return;
       el.desktopBead?.setAttribute('cx', x.toFixed(2));
       el.desktopBead?.setAttribute('cy', y.toFixed(2));
-      el.desktopHalo?.setAttribute('cx', x.toFixed(2));
-      el.desktopHalo?.setAttribute('cy', y.toFixed(2));
     }
 
     function setMobileBead(x: number, y: number) {
@@ -572,15 +477,12 @@ const mobileX = [48, 122, 198, 272];
       if (motionQuery.matches) return;
       if (bowRafId !== null) cancelAnimationFrame(bowRafId);
 
-      const elInit = getElements();
-      elInit?.desktopStrings[targetIndex]?.classList.add('is-plucked');
-
       const startTime = performance.now();
       const baseX = DESKTOP_X[targetIndex];
       const baseY = MOBILE_Y[targetIndex];
       const clampedAnchorY = Math.max(48, Math.min(312, anchorDesktopY));
       const clampedAnchorX = MOBILE_X[targetIndex];
-      const peakPx = 3.2; // crisp 3px lateral Bezier bow pluck
+      const peakPx = 2.8;
       const dir = direction === 0 ? 1 : direction;
 
       function step(now: number) {
@@ -599,7 +501,7 @@ const mobileX = [48, 122, 198, 272];
 
         const mPath = el.mobileStrings[targetIndex];
         if (mPath) {
-          const mOffset = offset * 0.55;
+          const mOffset = offset * 0.5;
           mPath.setAttribute(
             'd',
             `M ${MOBILE_LINE_START} ${baseY} Q ${clampedAnchorX} ${(baseY + mOffset).toFixed(2)} ${MOBILE_LINE_END} ${baseY}`
@@ -621,7 +523,6 @@ const mobileX = [48, 122, 198, 272];
       const el = getElements();
       if (!el) return;
 
-      // Optional ambient harmonic slide SFX
       window.dispatchEvent(new CustomEvent('meend:route-slide', { detail: { fromIndex, toIndex } }));
 
       if (arcRafId !== null) {
@@ -651,14 +552,14 @@ const mobileX = [48, 122, 198, 272];
       const direction = toIndex >= fromIndex ? 1 : -1;
 
       const dDist = Math.abs(endDesktopX - startDesktopX);
-      const desktopCtrlOffset = Math.min(28, 12 + dDist * 0.34);
-      const mobileCtrlLift = Math.min(7, 3 + Math.abs(endMobileX - startMobileX) * 0.025);
+      const desktopCtrlOffset = Math.min(26, 10 + dDist * 0.3);
+      const mobileCtrlLift = Math.min(6, 2.5 + Math.abs(endMobileX - startMobileX) * 0.02);
 
       const endDesktopYEstimate = getDesktopTargetY();
       const dMidX = (startDesktopX + endDesktopX) / 2;
       const dMidY = (startDesktopY + endDesktopYEstimate) / 2;
-      const dCtrlX = dMidX + direction * desktopCtrlOffset * 0.4;
-      const dCtrlY = dMidY - desktopCtrlOffset * 0.9;
+      const dCtrlX = dMidX + direction * desktopCtrlOffset * 0.35;
+      const dCtrlY = dMidY - desktopCtrlOffset * 0.8;
 
       if (el.desktopTrace) {
         el.desktopTrace.setAttribute(
@@ -689,8 +590,8 @@ const mobileX = [48, 122, 198, 272];
         const inv = 1 - t;
 
         const targetDesktopY = getDesktopTargetY();
-        const liveDMidX = (startDesktopX + endDesktopX) / 2 + direction * desktopCtrlOffset * 0.4;
-        const liveDMidY = (startDesktopY + targetDesktopY) / 2 - desktopCtrlOffset * 0.9;
+        const liveDMidX = (startDesktopX + endDesktopX) / 2 + direction * desktopCtrlOffset * 0.35;
+        const liveDMidY = (startDesktopY + targetDesktopY) / 2 - desktopCtrlOffset * 0.8;
 
         const dx = inv * inv * startDesktopX + 2 * inv * t * liveDMidX + t * t * endDesktopX;
         const dy = inv * inv * startDesktopY + 2 * inv * t * liveDMidY + t * t * targetDesktopY;
@@ -701,7 +602,7 @@ const mobileX = [48, 122, 198, 272];
         setDesktopBead(dx, dy);
         setMobileBead(mx, my);
 
-        if (!bowFired && raw >= 0.7) {
+        if (!bowFired && raw >= 0.72) {
           bowFired = true;
           triggerLandingBow(toIndex, direction, targetDesktopY);
         }

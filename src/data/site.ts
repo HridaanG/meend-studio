@@ -21,25 +21,25 @@ export interface SiteConfig {
   readonly region: string;
   readonly tagline: string;
   readonly description: string;
-  readonly defaultRoom: 'control' | 'live';
+  readonly defaultRoom: 'paper' | 'ebony';
   readonly contact: readonly ContactLink[];
   readonly nav: readonly NavItem[];
 }
 
 /**
  * Single source of truth for studio identity, contact placeholders, and navigation.
- * Rename navigation labels here so every header, footer, and route label updates in one edit.
+ * <!-- NEED: Replace placeholder city, email, Instagram, and WhatsApp in v2 -->
  */
 export const SITE: SiteConfig = {
   name: 'Meend',
   legalName: 'Meend Sound Room',
-  city: 'Mumbai', // placeholder city — replace in v2
-  statusLabel: 'Studio', // renders as "MUMBAI · STUDIO" in top bar
+  city: 'Mumbai',
+  statusLabel: 'Studio',
   region: 'India',
-  tagline: 'Two ears, two rooms, one bend between the notes.',
+  tagline: 'Sound built in the glide.',
   description:
-    'A boutique two-producer music production studio pairing released solo craft with fresh university-room sketches.',
-  defaultRoom: 'control',
+    'An independent two-producer music production studio pairing released solo craft with fresh sketching curiosity.',
+  defaultRoom: 'paper',
   contact: [
     {
       id: 'email',

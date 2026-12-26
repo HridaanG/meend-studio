@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import MeendTraveler from '../components/MeendTraveler.astro';
 import { SITE } from '../data/site';
 
 const featuredTracks = (await getCollection('tracks', ({ data }) => data.featured)).sort(
@@ -18,577 +17,262 @@ const originLabels = {
   wip: 'WIP',
 } as const;
 
-// Format role credits with alternating `/` and `\` typographic separators
 function formatRoles(roles: string[]): string {
-  return roles.reduce((acc, role, i) => {
-    if (i === 0) return role;
-    const sep = i % 2 === 1 ? ' / ' : ' \\ ';
-    return `${acc}${sep}${role}`;
-  }, '');
+  return roles.join(' / ');
 }
 ---
 
-<BaseLayout title={SITE.name} description={SITE.description} room="control">
-  <MeendTraveler />
-
-  <main id="main-content" tabindex="-1" class="home-main">
-    <!-- Band 01 · Hero (Control Room / Midnight Indigo) -->
-    <section class="band band-hero" data-room="control" aria-labelledby="hero-title">
-      <div class="hero-bg-wrap" aria-hidden="true">
-        <img
-          class="hero-bg-img"
-          src="/media/art/hero-strings-bg.webp"
-          alt=""
-          width="1920"
-          height="1080"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <div class="hero-vignette"></div>
-      </div>
-
-      <div class="meend-container hero-grid">
-        <div class="hero-headline-wrap">
+<BaseLayout title={SITE.name} description={SITE.description} room="paper">
+  <main id="main-content" tabindex="-1">
+    <!-- Band 01 · Hero (Primary Light Surface — Khadi Paper) -->
+    <section class="band band-hero" data-room="paper" aria-labelledby="hero-title">
+      <div class="meend-container hero-layout">
+        <div class="hero-copy-row meend-grid">
           <h1 id="hero-title" class="hero-headline">
-            <span class="hero-upright">Sound built</span>
-            <em class="hero-italic">in the glide.</em>
+            Sound built <em>in the glide.</em>
           </h1>
-        </div>
 
-        <div class="hero-slot-wrap" aria-hidden="true">
-          <div
-            class="feather-slot feather-slot-hero"
-            data-feather-slot="hero"
-            data-feather-scale="1"
-            data-feather-rotate="-6"
-            data-feather-opacity="0.95"
-          ></div>
-        </div>
-
-        <div class="hero-bottom">
           <p class="hero-intro">
-            One producer with released solo tracks, one university desk with fresh sketches, building together.
+            An independent two-producer studio pairing released solo craft with fresh sketching curiosity.
           </p>
-
-          <div class="hero-actions">
-            <button
-              type="button"
-              class="reel-trigger"
-              data-play-reel
-              aria-label="Play studio reel, 15 seconds"
-            >
-              <span class="mono reel-text">Play reel · 0:15</span>
-              <svg
-                class="reel-arc"
-                viewBox="0 0 176 14"
-                width="176"
-                height="14"
-                aria-hidden="true"
-              >
-                <path
-                  d="M 2 3 C 42 13, 134 13, 174 3"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </button>
-            <a class="hero-secondary-link" href="/book">Book a track &rarr;</a>
-            <span class="sr-only" aria-live="polite" data-reel-status></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Band 02 · The Pairing (Live Room / light) -->
-    <section class="band band-pairing" data-room="live" aria-labelledby="pairing-title">
-      <div class="meend-container pairing-layout">
-        <div class="pairing-gutter" aria-hidden="true">
-          <div
-            class="feather-slot feather-slot-pairing"
-            data-feather-slot="pairing"
-            data-feather-scale="0.58"
-            data-feather-rotate="-18"
-            data-feather-opacity="0.75"
-          ></div>
         </div>
 
-        <div class="pairing-content">
-          <h2 id="pairing-title" class="section-heading">
-            Finishing discipline <em>meets</em> unfiltered ear.
-          </h2>
+        <div class="hero-actions-row">
+          <button
+            type="button"
+            class="meend-btn"
+            data-play-reel
+            aria-label="Play studio reel, 15 seconds"
+          >
+            <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+              <path d="M 2 1.2 L 10.6 6 L 2 10.8 Z" fill="currentColor" />
+            </svg>
+            <span>Play reel · 0:15</span>
+          </button>
 
-          <div class="pairing-columns">
-            {founders.map((founder, i) => (
-              <article class="pairing-col">
-                <figure class="meend-photo pairing-photo">
-                  <img
-                    src={founder.data.photo}
-                    alt={`${founder.data.name} portrait placeholder`}
-                    width="320"
-                    height="400"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="pairing-head">
-                  <h3>{founder.data.name}</h3>
-                  <span class="mono pairing-edge">{founder.data.edgeTag}</span>
-                </div>
-                <p class="pairing-role">{founder.data.role}</p>
-                <p class="pairing-bio">{founder.data.bio}</p>
-                <p class="mono pairing-note">
-                  {i === 0 ? 'Anchor · Arrangement & translation' : 'Spark · Sketches & timbre tests'}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Band 03 · Founding Listening Ledger (Control Room / dark) -->
-    <section class="band band-ledger" data-room="control" aria-labelledby="ledger-title">
-      <div class="meend-container ledger-layout">
-        <div class="ledger-main">
-          <div class="ledger-header">
-            <h2 id="ledger-title" class="section-heading">Founding Listening Ledger</h2>
-            <a class="mono ledger-all-link" href="/work">All entries &rarr;</a>
-          </div>
-
-          <div class="ledger-scroll">
-            <table class="ledger-table">
-              <thead>
-                <tr class="mono">
-                  <th scope="col" class="col-index">#</th>
-                  <th scope="col" class="col-release">Release</th>
-                  <th scope="col" class="col-origin">Origin</th>
-                  <th scope="col" class="col-role">Role</th>
-                  <th scope="col" class="col-duration">Duration</th>
-                  <th scope="col" class="col-play"><span class="sr-only">Play</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                {featuredTracks.map((track, idx) => {
-                  const num = String(idx + 1).padStart(2, '0');
-                  const registerLeft = idx % 2 === 1;
-                  return (
-                    <tr class="ledger-row">
-                      <td class="mono col-index">
-                        {registerLeft ? (
-                          <span class="register-num">·{num}</span>
-                        ) : (
-                          <span class="register-num">{num}·</span>
-                        )}
-                      </td>
-                      <td class="col-release">
-                        <span class="release-title">{track.data.title}</span>
-                        <span class="release-artist">{track.data.artist}</span>
-                      </td>
-                      <td class="mono col-origin">
-                        <span class="origin-pill" data-origin={track.data.originTag}>
-                          {originLabels[track.data.originTag]}
-                        </span>
-                      </td>
-                      <td class="col-role">{formatRoles(track.data.roleCredits)}</td>
-                      <td class="mono col-duration">{track.data.duration}</td>
-                      <td class="col-play">
-                        <button
-                          type="button"
-                          class="mono play-btn"
-                          data-play-track={track.id}
-                          data-track-title={track.data.title}
-                          data-track-artist={track.data.artist}
-                          data-track-origin={track.data.originTag}
-                          data-track-audio={track.data.audioClip}
-                          aria-label={`Play ${track.data.title}`}
-                        >
-                          <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
-                            <path d="M 2 1.2 L 10.6 6 L 2 10.8 Z" fill="currentColor" />
-                          </svg>
-                          <span data-play-label>Play</span>
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="ledger-edge-slot" aria-hidden="true">
-          <div
-            class="feather-slot feather-slot-ledger"
-            data-feather-slot="ledger"
-            data-feather-scale="0.42"
-            data-feather-rotate="12"
-            data-feather-opacity="0.25"
-          ></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Band 04 · First Joint Slate / Close (Live Room / light) -->
-    <section class="band band-close" data-room="live" aria-labelledby="close-title">
-      <div class="meend-container close-layout">
-        <div class="close-slot-wrap" aria-hidden="true">
-          <div
-            class="feather-slot feather-slot-close"
-            data-feather-slot="close"
-            data-feather-scale="0.74"
-            data-feather-rotate="-8"
-            data-feather-opacity="0.85"
-          ></div>
-        </div>
-
-        <div class="close-content">
-          <h2 id="close-title" class="close-heading">
-            Booking our first joint slate <span class="mono close-year">· 2027</span>
-          </h2>
-
-          <blockquote class="close-quote">
-            <p>
-              &ldquo;They didn&rsquo;t rush to dress the demo up — we spent the first afternoon stripping it back until the vocal stood on its own.&rdquo;
-            </p>
-            <footer class="mono close-attribution">
-              Session note (placeholder)
-            </footer>
-          </blockquote>
-
-          <a class="close-cta" href="/book">
-            Start a conversation &rarr;
+          <a class="meend-link hero-secondary-link" href="/work">
+            Browse the work ledger &rarr;
           </a>
-
-          <footer class="close-footer">
-            <span class="close-brand">{SITE.legalName}</span>
-            <ul class="close-contact">
-              {SITE.contact.map((item) => (
-                <li>
-                  <a class="mono close-contact-link" href={item.href}>
-                    {item.handle}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a class="mono site-privacy-link" href="/privacy">Privacy</a>
-              </li>
-            </ul>
-          </footer>
+          <span class="sr-only" aria-live="polite" data-reel-status></span>
         </div>
+      </div>
+    </section>
+
+    <!-- Band 02 · Founding Listening Ledger (Dark Acoustic Surface — Ebony) -->
+    <section class="band band-ledger" data-room="ebony" aria-labelledby="ledger-title">
+      <div class="meend-container">
+        <div class="section-head">
+          <h2 id="ledger-title" class="section-heading">Listening Ledger</h2>
+          <a class="meend-link mono ledger-all-link" href="/work">All entries &rarr;</a>
+        </div>
+
+        <!-- NEED: Replace test WAV clips and seeded track metadata with real solo releases, sketches, and joint WIP in v2 -->
+        <table class="ledger-table">
+          <thead>
+            <tr class="mono">
+              <th scope="col" class="col-index">#</th>
+              <th scope="col" class="col-release">Release</th>
+              <th scope="col" class="col-origin">Origin</th>
+              <th scope="col" class="col-role">Role</th>
+              <th scope="col" class="col-duration">Duration</th>
+              <th scope="col" class="col-play"><span class="sr-only">Play</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {featuredTracks.map((track, idx) => {
+              const num = String(idx + 1).padStart(2, '0');
+              return (
+                <tr class="ledger-row">
+                  <td class="mono col-index">{num}</td>
+                  <td class="col-release">
+                    <a class="release-link" href={`/work/${track.id}`}>
+                      <span class="release-title">{track.data.title}</span>
+                      <span class="release-artist">{track.data.artist}</span>
+                    </a>
+                  </td>
+                  <td class="col-origin">
+                    <span class="origin-label" data-origin={track.data.originTag}>
+                      {originLabels[track.data.originTag]}
+                    </span>
+                  </td>
+                  <td class="col-role">{formatRoles(track.data.roleCredits)}</td>
+                  <td class="mono col-duration">{track.data.duration}</td>
+                  <td class="col-play">
+                    <button
+                      type="button"
+                      class="meend-btn play-btn"
+                      data-play-track={track.id}
+                      data-track-title={track.data.title}
+                      data-track-artist={track.data.artist}
+                      data-track-origin={track.data.originTag}
+                      data-track-audio={track.data.audioClip}
+                      aria-label={`Play ${track.data.title}`}
+                    >
+                      <span data-play-label>Play</span>
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Band 03 · The Producers (Primary Light Surface — Khadi Paper) -->
+    <section class="band band-ruled" data-room="paper" aria-labelledby="pairing-title">
+      <div class="meend-container">
+        <div class="meend-grid pairing-header-grid">
+          <h2 id="pairing-title" class="section-heading pairing-heading">
+            Two complementary ears, one quiet room.
+          </h2>
+          <p class="pairing-lead">
+            Production architecture and finishing discipline paired with restless sketching and modern texture.
+          </p>
+        </div>
+
+        <!-- NEED: Add real founder portraits and confirmed bios for Mrigank Singh and Darsh Obhan in v2 -->
+        <div class="meend-grid pairing-columns">
+          {founders.map((founder, i) => (
+            <article class="pairing-col">
+              <div class="pairing-meta-row">
+                <h3 class="pairing-name">{founder.data.name}</h3>
+                <span class="mono pairing-edge">{founder.data.edgeTag}</span>
+              </div>
+              <p class="pairing-role">{founder.data.role}</p>
+              <p class="pairing-bio">{founder.data.bio}</p>
+              <p class="mono pairing-note">
+                {i === 0 ? 'Architecture / Vocal & mix polish' : 'Sketching / Arrangement curiosity'}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <div class="pairing-foot">
+          <a class="meend-link" href="/studio">About the studio &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 04 · Booking & Footer (Primary Light Surface — Khadi Paper) -->
+    <section class="band band-ruled band-close" data-room="paper" aria-labelledby="close-title">
+      <div class="meend-container">
+        <div class="meend-grid close-grid">
+          <h2 id="close-title" class="close-heading">
+            Booking our first joint slate.
+          </h2>
+
+          <div class="close-detail">
+            <!-- NEED: Replace with confirmed collaborator session note when real joint releases exist in v2 -->
+            <p class="close-copy">
+              Bring a voice memo, chord loop, or rough self-recorded demo. We listen together and reply honestly about pacing, direction, and scope.
+            </p>
+            <div class="close-actions">
+              <a class="meend-btn" href="/book">Start a conversation</a>
+              <a class="meend-link" href="/studio">How we work &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <footer class="close-footer">
+          <span class="close-brand">{SITE.legalName}</span>
+          <ul class="close-contact">
+            {SITE.contact.map((item) => (
+              <li>
+                <a class="mono close-contact-link" href={item.href}>
+                  {item.handle}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a class="mono site-privacy-link" href="/privacy">Privacy</a>
+            </li>
+          </ul>
+        </footer>
       </div>
     </section>
   </main>
 </BaseLayout>
 
 <style>
-  .home-main {
-    position: relative;
-  }
-
-  .band {
-    background-color: var(--bg);
-    color: var(--ink);
-    position: relative;
-  }
-
-  /* ========================================================================
-     Band 01 · Hero (Control Room / dark)
-     ======================================================================== */
+  /* Band 01 · Hero */
   .band-hero {
-    min-height: 100svh;
-    padding-top: calc(var(--header-height) + var(--space-12));
-    padding-bottom: var(--space-12);
+    min-height: clamp(560px, 84svh, 800px);
+    padding-top: calc(var(--header-height) + clamp(48px, 8vw, 96px));
+    padding-bottom: clamp(56px, 7vw, 88px);
     display: flex;
-    align-items: stretch;
-    overflow: hidden;
+    align-items: flex-end;
   }
 
-  .hero-bg-wrap {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .hero-bg-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: right center;
-    opacity: 0.42;
-    filter: contrast(1.06) saturate(0.92);
-  }
-
-  .hero-vignette {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(90deg, #0B1020 26%, rgba(11, 16, 32, 0.58) 64%, rgba(11, 16, 32, 0.78) 100%),
-      linear-gradient(180deg, rgba(11, 16, 32, 0.6) 0%, transparent 25%, transparent 72%, #0B1020 100%);
-  }
-
-  .hero-grid {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-    grid-template-rows: 1fr auto;
-    align-items: center;
-    gap: var(--space-8);
+  .hero-layout {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 5vw, 56px);
     width: 100%;
   }
 
-  .hero-headline-wrap {
-    align-self: center;
-    padding-top: var(--space-8);
-    z-index: 30;
+  .hero-copy-row {
+    align-items: end;
+    row-gap: var(--space-6);
   }
 
   .hero-headline {
+    grid-column: 1 / 10;
     font-family: var(--font-display);
-    font-size: clamp(3.2rem, 7.5vw, 7rem);
-    font-weight: 400;
-    line-height: 0.95;
-    letter-spacing: -0.025em;
-    display: flex;
-    flex-direction: column;
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    color: var(--ink);
   }
 
-  .hero-upright {
-    font-style: normal;
-  }
-
-  .hero-italic {
-    font-style: italic;
+  .hero-headline em {
     color: var(--accent);
-  }
-
-  .hero-slot-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 11rem;
-  }
-
-  .feather-slot-hero {
-    width: 280px;
-    height: 280px;
-  }
-
-  .hero-bottom {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-8);
-    padding-top: var(--space-8);
-    border-top: 1px solid var(--border);
-    z-index: 30;
+    font-style: italic;
   }
 
   .hero-intro {
-    font-size: clamp(0.95rem, 1.2vw, 1.0625rem);
-    line-height: 1.55;
+    grid-column: 1 / 7;
+    font-size: 1rem;
+    line-height: 1.62;
     color: var(--muted);
-    max-width: 34ch;
+    max-width: 46ch;
   }
 
-  .hero-actions {
+  .hero-actions-row {
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--rule);
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: var(--space-3);
-  }
-
-  .reel-trigger {
-    appearance: none;
-    background: none;
-    border: 0;
-    padding: 0 0 0.2rem;
-    color: var(--ink);
-    cursor: pointer;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.25rem;
-    transition:
-      color var(--duration-fast) var(--ease-meend),
-      transform 150ms var(--ease-meend);
-  }
-
-  .reel-trigger:active {
-    transform: scale(0.98);
-  }
-
-  .reel-text {
-    font-size: 0.8125rem;
-    letter-spacing: 0.06em;
-  }
-
-  .reel-arc {
-    color: var(--accent);
-    width: 11rem;
-    height: 14px;
-    transition: transform 240ms var(--ease-meend);
-  }
-
-  .play-btn[data-playing='true'] {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .reel-trigger:hover {
-      color: var(--accent);
-    }
-
-    .reel-trigger:hover .reel-arc {
-      transform: translateY(1px) scaleX(1.03);
-    }
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6) var(--space-8);
   }
 
   .hero-secondary-link {
     font-size: var(--text-small);
-    color: var(--muted);
-    text-decoration-color: var(--border);
-  }
-
-  /* ========================================================================
-     Band 02 · The Pairing (Live Room / light)
-     ======================================================================== */
-  .band-pairing {
-    padding-block: clamp(5rem, 11vw, 8.5rem);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .pairing-layout {
-    display: grid;
-    grid-template-columns: minmax(5.5rem, 8.5rem) minmax(0, 1fr);
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-    align-items: start;
-  }
-
-  .pairing-gutter {
-    display: flex;
-    justify-content: center;
-    padding-top: var(--space-8);
-  }
-
-  .feather-slot-pairing {
-    width: 150px;
-    height: 150px;
-  }
-
-  .section-heading {
-    font-size: clamp(2rem, 3.8vw, 3.25rem);
-    line-height: 1.06;
-    max-width: 20ch;
-  }
-
-  .section-heading em {
-    color: var(--accent);
-  }
-
-  .pairing-columns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2rem, 5vw, 4.5rem);
-    margin-top: var(--space-12);
-    position: relative;
-    z-index: 30;
-  }
-
-  .pairing-col {
-    display: flex;
-    flex-direction: column;
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--border);
-  }
-
-  .pairing-photo {
-    width: min(100%, 15rem);
-    aspect-ratio: 4 / 5;
-    margin: 0 0 var(--space-6);
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-  }
-
-  .pairing-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-2);
-  }
-
-  .pairing-head h3 {
-    font-size: 1.875rem;
-  }
-
-  .pairing-edge {
     color: var(--ink);
-    border-bottom: 1px solid var(--accent);
-    padding-bottom: 0.1rem;
   }
 
-  .pairing-role {
-    margin-top: 0.25rem;
-    font-size: var(--text-small);
-    color: var(--muted);
-  }
-
-  .pairing-bio {
-    margin-top: var(--space-4);
-    font-size: 0.9375rem;
-    line-height: 1.62;
-  }
-
-  .pairing-note {
-    margin-top: var(--space-6);
-    color: var(--muted);
-  }
-
-  /* ========================================================================
-     Band 03 · Founding Listening Ledger (Control Room / dark)
-     ======================================================================== */
-  .band-ledger {
-    padding-block: clamp(5rem, 11vw, 8.5rem);
-  }
-
-  .ledger-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 5.5rem;
-    gap: var(--space-6);
-    align-items: center;
-  }
-
-  .ledger-main {
-    position: relative;
-    z-index: 30;
-    min-width: 0;
-  }
-
-  .ledger-header {
+  /* Band 02 · Listening Ledger (Ebony) */
+  .section-head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: var(--space-4);
     padding-bottom: var(--space-6);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-heading {
+    font-size: var(--text-h2);
+    line-height: var(--leading-heading);
   }
 
   .ledger-all-link {
+    font-size: var(--text-mono-sm);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-button);
     color: var(--muted);
-    text-decoration-color: var(--border);
-  }
-
-  .ledger-scroll {
-    overflow-x: auto;
-    min-width: 0;
   }
 
   .ledger-table {
@@ -599,63 +283,54 @@ function formatRoles(roles: string[]): string {
 
   .ledger-table thead th {
     font-weight: 400;
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
     color: var(--muted);
     padding: var(--space-4) var(--space-3) var(--space-3) 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
     white-space: nowrap;
   }
 
   .ledger-row td {
     padding: var(--space-6) var(--space-3) var(--space-6) 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
     vertical-align: middle;
   }
 
   .col-index {
-    width: 3.5rem;
+    width: 3rem;
     color: var(--muted);
     white-space: nowrap;
-  }
-
-  .register-num {
-    letter-spacing: 0.06em;
+    font-size: var(--text-mono-sm);
   }
 
   .col-release {
     min-width: 12rem;
   }
 
+  .release-link {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    text-decoration: none;
+  }
+
+  .release-link:hover .release-title {
+    color: var(--brass);
+  }
+
   .release-title {
-    display: block;
     font-family: var(--font-display);
-    font-size: 1.5rem;
-    line-height: 1.15;
+    font-size: 1.55rem;
+    line-height: 1.12;
     color: var(--ink);
+    transition: color var(--duration-fast) var(--ease-meend);
   }
 
   .release-artist {
-    display: block;
-    margin-top: 0.15rem;
     font-size: var(--text-small);
     color: var(--muted);
-  }
-
-  .origin-pill {
-    display: inline-block;
-    padding: 0.15rem 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    color: var(--accent);
-    white-space: nowrap;
-  }
-
-  .origin-pill[data-origin='study'] {
-    color: var(--ink);
-  }
-
-  .origin-pill[data-origin='wip'] {
-    color: var(--muted);
-    border-style: dashed;
   }
 
   .col-role {
@@ -667,6 +342,7 @@ function formatRoles(roles: string[]): string {
   .col-duration {
     color: var(--muted);
     white-space: nowrap;
+    font-size: var(--text-mono-sm);
   }
 
   .col-play {
@@ -676,133 +352,118 @@ function formatRoles(roles: string[]): string {
   }
 
   .play-btn {
-    appearance: none;
-    background: none;
-    border: 0;
-    padding: 0.35rem 0.5rem;
-    color: var(--ink);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    border-bottom: 1px solid transparent;
-    transition:
-      color var(--duration-fast) var(--ease-meend),
-      border-color var(--duration-fast) var(--ease-meend),
-      transform 140ms var(--ease-meend);
+    min-height: 2.15rem;
+    padding: 0.4rem 0.9rem;
   }
 
-  .play-btn:active {
-    transform: scale(0.96);
-  }
-
-  .play-btn[data-playing='true'] {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .play-btn:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-  }
-
-  .ledger-edge-slot {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .feather-slot-ledger {
-    width: 110px;
-    height: 110px;
-  }
-
-  /* ========================================================================
-     Band 04 · First Joint Slate / Close (Live Room / light)
-     ======================================================================== */
-  .band-close {
-    min-height: 78svh;
-    padding-top: clamp(5rem, 11vw, 8.5rem);
+  /* Band 03 · The Producers (Paper) */
+  .pairing-header-grid {
+    align-items: end;
+    row-gap: var(--space-4);
     padding-bottom: var(--space-12);
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
   }
 
-  .close-layout {
-    display: grid;
-    grid-template-columns: minmax(9rem, 0.42fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
-    width: 100%;
-  }
-
-  .close-slot-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 7rem;
-  }
-
-  .feather-slot-close {
-    width: 190px;
-    height: 190px;
-  }
-
-  .close-content {
-    position: relative;
-    z-index: 30;
-  }
-
-  .close-heading {
-    font-size: clamp(2rem, 4.2vw, 3.5rem);
-    line-height: 1.08;
+  .pairing-heading {
+    grid-column: 1 / 7;
     max-width: 18ch;
   }
 
-  .close-year {
-    font-size: 0.45em;
+  .pairing-lead {
+    grid-column: 8 / 13;
     color: var(--muted);
-    vertical-align: middle;
-    letter-spacing: 0.06em;
+    max-width: 42ch;
   }
 
-  .close-quote {
-    margin: var(--space-8) 0 0;
-    padding: var(--space-6) 0 0;
-    border-top: 1px solid var(--border);
-    max-width: 48ch;
+  .pairing-columns {
+    row-gap: var(--space-12);
   }
 
-  .close-quote p {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: clamp(1.3rem, 2.2vw, 1.7rem);
-    line-height: 1.38;
+  .pairing-col {
+    grid-column: span 6;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pairing-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .pairing-name {
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  }
+
+  .pairing-edge {
+    font-size: var(--text-mono-sm);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-button);
+    color: var(--accent);
+  }
+
+  .pairing-role {
+    margin-top: 0.25rem;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .pairing-bio {
+    margin-top: var(--space-6);
     color: var(--ink);
   }
 
-  .close-attribution {
-    margin-top: var(--space-3);
+  .pairing-note {
+    margin-top: var(--space-6);
+    font-size: var(--text-mono-sm);
     color: var(--muted);
   }
 
-  .close-cta {
-    display: inline-block;
-    margin-top: var(--space-8);
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    color: var(--ink);
-    text-decoration-color: var(--accent);
-    text-underline-offset: 0.25em;
+  .pairing-foot {
+    margin-top: var(--space-12);
+  }
+
+  /* Band 04 · Close & Footer */
+  .band-close {
+    padding-bottom: clamp(48px, 6vw, 72px);
+  }
+
+  .close-grid {
+    align-items: start;
+    row-gap: var(--space-8);
+  }
+
+  .close-heading {
+    grid-column: 1 / 7;
+    font-size: var(--text-h1);
+    max-width: 14ch;
+  }
+
+  .close-detail {
+    grid-column: 8 / 13;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .close-copy {
+    color: var(--muted);
+  }
+
+  .close-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6);
   }
 
   .close-footer {
-    margin-top: var(--space-16);
+    margin-top: clamp(64px, 8vw, 112px);
     padding-top: var(--space-6);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--rule);
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -812,7 +473,7 @@ function formatRoles(roles: string[]): string {
 
   .close-brand {
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.35rem;
   }
 
   .close-contact {
@@ -825,84 +486,35 @@ function formatRoles(roles: string[]): string {
   }
 
   .close-contact-link {
+    font-size: var(--text-mono-sm);
     color: var(--muted);
-    text-decoration-color: var(--border);
   }
 
-  /* ========================================================================
-     Responsive Layout (1024px / 768px / 390px)
-     ======================================================================== */
-  @media (max-width: 1024px) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.7fr);
+  /* Responsive */
+  @media (max-width: 1023px) {
+    .hero-headline {
+      grid-column: 1 / -1;
     }
 
-    .pairing-layout {
-      grid-template-columns: 4.5rem minmax(0, 1fr);
-    }
-
-    .ledger-layout {
-      grid-template-columns: minmax(0, 1fr) 3.5rem;
-    }
-
-    .close-layout {
-      grid-template-columns: 7rem minmax(0, 1fr);
+    .hero-intro,
+    .pairing-heading,
+    .pairing-lead,
+    .close-heading,
+    .close-detail {
+      grid-column: 1 / -1;
     }
   }
 
   @media (max-width: 767px) {
     .band-hero {
-      min-height: 86svh;
-      padding-top: calc(var(--header-height) + var(--mobile-strip-height) + var(--space-8));
+      min-height: 78svh;
+      padding-top: calc(var(--header-height) + var(--mobile-strip-height) + var(--space-12));
     }
 
-    .hero-grid {
-      grid-template-columns: 1fr;
-      grid-template-rows: auto auto auto;
+    .pairing-col {
+      grid-column: 1 / -1;
     }
 
-    .hero-headline-wrap {
-      padding-top: var(--space-4);
-    }
-
-    .hero-slot-wrap {
-      justify-content: flex-end;
-      min-height: 4.5rem;
-    }
-
-    .hero-actions {
-      align-items: flex-start;
-    }
-
-    .reel-trigger {
-      align-items: flex-start;
-    }
-
-    .pairing-layout {
-      grid-template-columns: 1fr;
-    }
-
-    .pairing-gutter {
-      justify-content: flex-end;
-      padding-top: 0;
-      min-height: 2.5rem;
-    }
-
-    .pairing-columns {
-      grid-template-columns: 1fr;
-      margin-top: var(--space-8);
-    }
-
-    .ledger-layout {
-      grid-template-columns: 1fr;
-    }
-
-    .ledger-edge-slot {
-      justify-content: flex-end;
-      min-height: 2rem;
-    }
-
-    /* Compact zero-overflow mobile vinyl row layout */
     .ledger-table thead {
       display: none;
     }
@@ -922,7 +534,7 @@ function formatRoles(roles: string[]): string {
       align-items: center;
       gap: 0.35rem 0.75rem;
       padding-block: var(--space-4);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--rule);
     }
 
     .ledger-row td {
@@ -930,63 +542,43 @@ function formatRoles(roles: string[]): string {
       border-bottom: 0;
     }
 
-    .ledger-row .col-index {
+    .col-index {
       grid-area: idx;
       width: auto;
       align-self: start;
       padding-top: 0.25rem;
     }
 
-    .ledger-row .col-release {
+    .col-release {
       grid-area: release;
       min-width: 0;
     }
 
-    .ledger-row .release-title {
+    .release-title {
       font-size: 1.3rem;
     }
 
-    .ledger-row .col-origin {
+    .col-origin {
       grid-area: origin;
     }
 
-    .ledger-row .col-role {
+    .col-role {
       display: none;
     }
 
-    .ledger-row .col-duration {
+    .col-duration {
       grid-area: duration;
       justify-self: end;
-      font-size: 0.7rem;
     }
 
-    .ledger-row .col-play {
+    .col-play {
       grid-area: play;
       justify-self: end;
     }
 
-    .close-layout {
-      grid-template-columns: 1fr;
-      gap: var(--space-6);
-    }
-
-    .close-slot-wrap {
-      justify-content: flex-start;
-      min-height: 3.25rem;
-    }
-
-    .reel-trigger,
-    .play-btn,
-    .hero-secondary-link {
+    .play-btn {
       min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .reel-trigger {
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
+      min-width: 64px;
     }
   }
 </style>

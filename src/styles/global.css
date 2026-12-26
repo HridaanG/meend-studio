@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Meend Global Base & Reusable Utilities — v0.1
-   Zero-JS styling foundation imported once in BaseLayout.astro.
+   Meend Global Base & Editorial Utilities
+   Flat, tactile, print-grade acoustic foundation imported once in BaseLayout.
    ========================================================================== */
 
 *,
@@ -20,7 +20,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
-  scrollbar-color: var(--border) transparent;
+  scrollbar-color: var(--muted) var(--bg);
 }
 
 body {
@@ -33,30 +33,6 @@ body {
   transition:
     background-color var(--duration-room) var(--ease-meend),
     color var(--duration-room) var(--ease-meend);
-}
-
-/* Subtle 2% tactile film-grain overlay (pure CSS micro-dot texture, zero pointer impact) */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: var(--grain-opacity);
-  background-image:
-    radial-gradient(rgba(242, 236, 225, 0.9) 0.55px, transparent 0.6px),
-    radial-gradient(rgba(11, 16, 32, 0.9) 0.55px, transparent 0.6px);
-  background-size: 4px 4px, 5px 5px;
-  background-position: 0 0, 2px 2px;
-  mix-blend-mode: overlay;
-}
-
-[data-room='live'] body::before,
-[data-active-room='live'] body::before {
-  background-image:
-    radial-gradient(rgba(16, 23, 43, 0.85) 0.55px, transparent 0.6px),
-    radial-gradient(rgba(179, 111, 24, 0.65) 0.55px, transparent 0.6px);
-  mix-blend-mode: multiply;
 }
 
 /* Browser surface theming */
@@ -73,30 +49,30 @@ body::before {
 /* Skip link for keyboard navigation */
 .skip-link {
   position: fixed;
-  top: 0.5rem;
-  left: 0.5rem;
-  z-index: 120;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: var(--z-skip);
   padding: 0.5rem 0.9rem;
-  background-color: var(--chrome-solid);
-  color: var(--chrome-ink);
-  border: 1px solid var(--chrome-accent);
+  background-color: var(--chrome-ink);
+  color: var(--chrome-bg);
+  border: 1px solid var(--chrome-ink);
   border-radius: var(--radius-sm);
   text-decoration: none;
   transform: translateY(-160%);
-  transition: transform 150ms var(--ease-meend);
+  transition: transform var(--duration-fast) var(--ease-meend);
 }
 
 .skip-link:focus {
   transform: translateY(0);
 }
 
-/* Touch optimization & heading scroll offset */
+/* Touch optimization & anchor scroll margin */
 a,
 button,
 summary,
 [role='slider'] {
   touch-action: manipulation;
-  -webkit-tap-highlight-color: rgba(194, 162, 109, 0.2);
+  -webkit-tap-highlight-color: rgba(20, 77, 83, 0.14);
 }
 
 h1,
@@ -132,8 +108,8 @@ blockquote p {
 a {
   color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  text-decoration-color: var(--border);
+  text-underline-offset: 0.24em;
+  text-decoration-color: var(--rule);
   transition:
     color var(--duration-fast) var(--ease-meend),
     text-decoration-color var(--duration-fast) var(--ease-meend);
@@ -144,10 +120,9 @@ a:hover {
   text-decoration-color: var(--accent);
 }
 
-/* Keep small hovered links at 15.3:1 AAA contrast on Live Room light bands */
-[data-room='live'] a:hover {
-  color: var(--ink);
-  text-decoration-color: var(--accent);
+[data-room='ebony'] a:hover {
+  color: var(--brass);
+  text-decoration-color: var(--brass);
 }
 
 img,
@@ -157,7 +132,7 @@ svg {
   height: auto;
 }
 
-/* Tabular mono metadata utility */
+/* Tabular mono metadata utility (11px-12px) */
 .mono,
 time {
   font-family: var(--font-mono);
@@ -168,44 +143,82 @@ time {
   font-feature-settings: 'tnum' 1;
 }
 
-/* Reusable indigo-shadow / amber-highlight grading so photos unify in Midnight Raga.
-   Apply to a wrapper element containing an <img> or directly to an <img>. */
-.meend-photo {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--photo-shadow);
-  isolation: isolate;
-}
-
-.meend-photo > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: var(--photo-filter);
+/* Architectural 2px button — zero pills, calm solid inversion on hover */
+.meend-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 1.15rem;
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+  line-height: 1;
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
   transition:
-    filter var(--duration-base) var(--ease-meend),
-    transform var(--duration-base) var(--ease-meend);
+    background-color var(--duration-fast) var(--ease-meend),
+    color var(--duration-fast) var(--ease-meend),
+    border-color var(--duration-fast) var(--ease-meend);
 }
 
-.meend-photo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    var(--photo-tint-top) 0%,
-    var(--photo-tint-bottom) 100%
-  );
-  mix-blend-mode: soft-light;
-  transition: opacity var(--duration-base) var(--ease-meend);
+.meend-btn:active {
+  opacity: 0.86;
 }
 
-img.meend-photo {
-  filter: var(--photo-filter);
+.meend-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
 }
 
-/* Layout container */
+.meend-btn[aria-pressed='true'],
+.meend-btn[data-playing='true'] {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .meend-btn:hover:not(:disabled) {
+    background-color: var(--btn-hover-bg);
+    color: var(--btn-hover-ink);
+    border-color: var(--btn-hover-bg);
+  }
+}
+
+/* Bare editorial underlined link */
+.meend-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  text-decoration-color: var(--rule);
+  transition:
+    color var(--duration-fast) var(--ease-meend),
+    text-decoration-color var(--duration-fast) var(--ease-meend);
+}
+
+.meend-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+[data-room='ebony'] .meend-link:hover {
+  color: var(--brass);
+  text-decoration-color: var(--brass);
+}
+
+/* Container & asymmetric 12-column editorial grid */
 .meend-container {
   width: 100%;
   max-width: var(--container-max);
@@ -213,67 +226,94 @@ img.meend-photo {
   padding-inline: var(--container-gutter);
 }
 
-@media (min-width: 768px) {
-  .meend-container {
-    padding-right: max(var(--container-gutter), var(--rail-clearance-desktop));
-  }
+.meend-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2.5vw, 2rem);
 }
 
 @media (min-width: 768px) {
+  .meend-container {
+    padding-right: calc(var(--rail-clearance-desktop) + clamp(24px, 3.5vw, 48px));
+  }
+
   html[data-audio-open='true'] main > section:last-child {
-    padding-bottom: calc(var(--space-12) + var(--desktop-audio-open-clearance));
+    padding-bottom: calc(var(--band-pad-y) + var(--desktop-audio-open-clearance));
   }
 }
 
 @media (max-width: 767px) {
-  main > section:last-child {
-    padding-bottom: calc(var(--space-12) + var(--mobile-nav-clearance));
+  .meend-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meend-btn {
+    min-height: 44px;
   }
 
   html[data-audio-open='true'] main > section:last-child {
-    padding-bottom: calc(var(--space-12) + var(--mobile-audio-open-clearance));
-  }
-
-  html[data-audio-open='true'] .band-hero {
-    padding-bottom: var(--mobile-audio-open-clearance);
-  }
-
-  body > footer:last-of-type {
-    padding-bottom: calc(var(--space-8) + var(--mobile-nav-clearance));
+    padding-bottom: calc(var(--band-pad-y) + var(--mobile-audio-open-clearance));
   }
 }
 
-/* Global subtle privacy link footer helper */
+/* Band base */
+.band {
+  background-color: var(--bg);
+  color: var(--ink);
+  padding-block: var(--band-pad-y);
+  position: relative;
+}
+
+.band-ruled {
+  border-top: 1px solid var(--rule);
+}
+
+/* Subtle footer privacy link */
 .site-privacy-link {
   color: var(--muted);
-  text-decoration-color: var(--border);
-  font-size: 0.7rem;
+  text-decoration-color: var(--rule);
+  font-size: var(--text-mono-sm);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .site-privacy-link:hover {
-    color: var(--accent-bright);
+    color: var(--ink);
     text-decoration-color: var(--accent);
   }
 }
 
-[data-room='live'] .site-privacy-link:hover {
-  color: var(--ink);
-  text-decoration-color: var(--accent);
+[data-room='ebony'] .site-privacy-link:hover {
+  color: var(--brass);
+  text-decoration-color: var(--brass);
 }
 
-/* View transition smoothness — let the persisted rail and header stay steady */
+/* Quiet typographic origin metadata (no pill box) */
+.origin-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+[data-room='ebony'] .origin-label[data-origin='catalog'] {
+  color: var(--brass);
+}
+
+.origin-label[data-origin='study'] {
+  color: var(--ink);
+}
+
+.origin-label[data-origin='wip'] {
+  color: var(--muted);
+}
+
+/* View transition smoothness */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 280ms;
+  animation-duration: 240ms;
   animation-timing-function: var(--ease-meend);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0.01ms;
-  }
 }
 
 /* Screen-reader only */

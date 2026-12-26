@@ -7,11 +7,11 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
 <BaseLayout
   title="Book"
   description="Start a session or share a rough demo with Meend. We listen together and typically reply within 48 hours."
-  room="control"
+  room="paper"
 >
   <main id="main-content" tabindex="-1">
-    <!-- Band 01 · Inquiry Form + Direct Channels (Control Room / dark) -->
-    <section class="book-band first-band" data-room="control" aria-labelledby="book-title">
+    <!-- Band 01 · Inquiry Form + Direct Lines (Paper) -->
+    <section class="band book-first-band" data-room="paper" aria-labelledby="book-title">
       <div class="meend-container">
         <div class="book-header">
           <h1 id="book-title" class="book-title">
@@ -22,9 +22,9 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
           </p>
         </div>
 
-        <div class="book-grid">
+        <!-- NEED: Wire submitInquiryStub in src/lib/inquiry.ts to a live email endpoint in v2 -->
+        <div class="meend-grid book-grid">
           <form class="inquiry-form" data-inquiry-form novalidate>
-            <!-- Honeypot spam trap (invisible to real visitors and screen readers) -->
             <div class="hp-field" aria-hidden="true">
               <label for="company_url">Leave this field empty</label>
               <input id="company_url" name="company_url" type="text" tabindex="-1" autocomplete="off" />
@@ -108,13 +108,13 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
             </div>
 
             <div class="form-actions">
-              <button type="submit" class="mono submit-btn" data-submit-btn>
+              <button type="submit" class="meend-btn" data-submit-btn>
                 Send note
               </button>
-              <span class="mono form-hint">Private &middot; Reply within 48 hours</span>
+              <span class="mono form-hint">Private · Reply within 48 hours</span>
             </div>
             <p class="consent-note">
-              By sending a note, you agree we use your details solely to reply to your inquiry. See our{' '}
+              Your details are used solely to reply to your inquiry. See our{' '}
               <a href="/privacy">Privacy Policy</a>.
             </p>
 
@@ -146,64 +146,45 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
               ))}
             </ul>
 
-            <p class="mono direct-city">{SITE.city}, {SITE.region} (placeholder location)</p>
+            <p class="mono direct-city">{SITE.city}, {SITE.region}</p>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- Band 02 · Expectations (Live Room / light) -->
-    <section class="book-band live-band" data-room="live" aria-labelledby="prep-title">
-      <div class="meend-container prep-inner">
+    <!-- Band 02 · Expectations (Ebony) -->
+    <section class="band" data-room="ebony" aria-labelledby="prep-title">
+      <div class="meend-container">
         <h2 id="prep-title" class="prep-heading">Before you write</h2>
         <ul class="prep-list">
-          <li>
-            <span class="mono prep-num">01</span>
-            <span>Rough is welcome. A voice memo hummed into a kitchen wall tells us more than a polished deck.</span>
-          </li>
-          <li>
-            <span class="mono prep-num">02</span>
-            <span>Honest timelines help. Mention any fixed release dates or film lock windows upfront.</span>
-          </li>
-          <li>
-            <span class="mono prep-num">03</span>
-            <span>One or two references beat ten. Name a record whose space or vocal intimacy feels close.</span>
-          </li>
+          <li>Rough is welcome. A voice memo hummed into a quiet room tells us more than a polished deck.</li>
+          <li>Honest timelines help. Mention any fixed release dates or film lock windows upfront.</li>
+          <li>One or two references beat ten. Name a record whose space or vocal intimacy feels close.</li>
         </ul>
-        <a class="prep-work-link" href="/work">Listen to the ledger first &rarr;</a>
+        <a class="meend-link prep-work-link" href="/work">Listen to the ledger first &rarr;</a>
       </div>
     </section>
   </main>
 </BaseLayout>
 
 <style>
-  .book-band {
-    background-color: var(--bg);
-    color: var(--ink);
-    padding-top: clamp(4.5rem, 9vw, 7rem);
-    padding-bottom: clamp(4.5rem, 9vw, 7rem);
-  }
-
-  .book-band.first-band {
-    padding-top: calc(var(--header-height) + var(--space-12));
-  }
-
-  .live-band {
-    border-top: 1px solid var(--border);
+  .book-first-band {
+    padding-top: calc(var(--header-height) + clamp(48px, 7vw, 96px));
   }
 
   .book-header {
     padding-bottom: var(--space-8);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
   }
 
   .book-title {
-    font-size: clamp(2.8rem, 6vw, 5.25rem);
+    font-size: clamp(3rem, 6.4vw, 5.5rem);
     line-height: 0.96;
   }
 
   .book-title em {
     color: var(--accent);
+    font-style: italic;
   }
 
   .book-intro {
@@ -213,14 +194,13 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
   }
 
   .book-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.75fr);
-    gap: clamp(2.5rem, 6vw, 5rem);
     align-items: start;
-    margin-top: var(--space-10);
+    row-gap: var(--space-12);
+    margin-top: var(--space-12);
   }
 
   .inquiry-form {
+    grid-column: 1 / 8;
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
@@ -247,6 +227,9 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
   }
 
   .field-label {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
     color: var(--muted);
   }
 
@@ -255,23 +238,23 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
     width: 100%;
     background: transparent;
     border: 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
     border-radius: 0;
     padding: 0.65rem 0;
     font-family: var(--font-body);
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--ink);
     transition: border-color var(--duration-fast) var(--ease-meend);
   }
 
   select.field-input option {
-    background-color: #0B1020;
-    color: #F2ECE1;
+    background-color: var(--paper-bg);
+    color: var(--paper-ink);
   }
 
   .field-input::placeholder {
     color: var(--muted);
-    opacity: 0.7;
+    opacity: 0.8;
   }
 
   .field-input:focus-visible {
@@ -305,39 +288,9 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
     padding-top: var(--space-2);
   }
 
-  .submit-btn {
-    appearance: none;
-    background: transparent;
-    border: 1px solid var(--accent);
-    border-radius: var(--radius-pill);
-    color: var(--ink);
-    padding: 0.6rem 1.6rem;
-    cursor: pointer;
-    transition:
-      background-color var(--duration-fast) var(--ease-meend),
-      color var(--duration-fast) var(--ease-meend),
-      transform 140ms var(--ease-meend);
-  }
-
-  .submit-btn:active {
-    transform: scale(0.97);
-  }
-
-  .submit-btn:disabled {
-    opacity: 0.55;
-    cursor: wait;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .submit-btn:hover:not(:disabled) {
-      background-color: rgba(194, 162, 109, 0.14);
-      color: var(--accent);
-    }
-  }
-
   .form-hint {
     color: var(--muted);
-    font-size: 0.6875rem;
+    font-size: var(--text-mono-sm);
   }
 
   .consent-note {
@@ -348,15 +301,12 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
 
   .consent-note a {
     color: var(--ink);
-    text-decoration-color: var(--accent);
+    text-decoration-color: var(--rule);
   }
 
   .confirm-panel {
-    margin-top: var(--space-2);
-    padding: var(--space-6);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius-sm);
-    background-color: var(--surface-elevated);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--accent);
   }
 
   .confirm-title {
@@ -373,13 +323,12 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
 
   .confirm-footnote {
     margin-top: var(--space-3);
-    font-size: 0.6875rem;
+    font-size: var(--text-mono-sm);
     color: var(--muted);
   }
 
-  /* Direct Contact Block */
   .direct-block {
-    padding-top: var(--space-2);
+    grid-column: 9 / 13;
   }
 
   .direct-heading {
@@ -396,7 +345,7 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
     margin: var(--space-8) 0 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--rule);
   }
 
   .direct-link {
@@ -404,7 +353,7 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
     flex-direction: column;
     gap: 0.15rem;
     padding-block: var(--space-4);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
     text-decoration: none;
   }
 
@@ -413,6 +362,9 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
   }
 
   .direct-label {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
     color: var(--muted);
   }
 
@@ -425,10 +377,10 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
 
   .direct-city {
     margin-top: var(--space-6);
+    font-size: var(--text-mono-sm);
     color: var(--muted);
   }
 
-  /* Band 02 Expectations */
   .prep-heading {
     font-size: var(--text-h1);
   }
@@ -437,48 +389,37 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
     margin: var(--space-8) 0 0;
     padding: 0;
     list-style: none;
-    max-width: 48rem;
+    max-width: 46rem;
+    border-top: 1px solid var(--rule);
   }
 
   .prep-list li {
-    display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr);
-    gap: var(--space-4);
-    padding-block: var(--space-4);
-    border-bottom: 1px solid var(--border);
-    font-size: 0.95rem;
-  }
-
-  .prep-num {
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--rule);
+    font-size: 1rem;
     color: var(--ink);
   }
 
   .prep-work-link {
-    display: inline-block;
     margin-top: var(--space-8);
     font-family: var(--font-display);
-    font-size: 1.45rem;
-    color: var(--ink);
-    text-decoration-color: var(--accent);
+    font-size: 1.5rem;
   }
 
-  @media (max-width: 900px) {
-    .book-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 1023px) {
+    .inquiry-form,
+    .direct-block {
+      grid-column: 1 / -1;
     }
   }
 
   @media (max-width: 640px) {
-    .book-band.first-band {
+    .book-first-band {
       padding-top: calc(var(--header-height) + var(--mobile-strip-height) + var(--space-8));
     }
 
     .field-split {
       grid-template-columns: 1fr;
-    }
-
-    .submit-btn {
-      min-height: 44px;
     }
   }
 </style>

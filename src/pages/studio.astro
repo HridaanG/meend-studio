@@ -10,100 +10,77 @@ const listeningNotes = await getCollection('listeningNotes');
 
 const capabilities = [
   {
-    index: '01',
     title: 'Full Record Production',
     outcome: 'Shaping a voice memo or chord loop into a finished arrangement built around your phrasing and dynamics.',
   },
   {
-    index: '02',
     title: 'Demo-to-Master Finishing',
-    outcome: 'Tightening pacing, low-end clarity, and transitions on promising self-recorded demos without losing their first-take spirit.',
+    outcome: 'Tightening pacing, low-end clarity, and transitions on self-recorded demos without losing their first-take spirit.',
   },
   {
-    index: '03',
     title: 'Mixing & Vocal Production',
     outcome: 'Vocal-forward depth and honest translation across earbuds, car speakers, and small rooms.',
   },
   {
-    index: '04',
-    title: 'Custom Score & Sonic Design',
-    outcome: 'Restrained original beds, tactile textures, and motif writing for independent film, essays, and brand work.',
+    title: 'Custom Score & Sound Design',
+    outcome: 'Restrained original beds, tactile textures, and motif writing for independent film and essays.',
   },
 ] as const;
 
 const workflowSteps = [
-  { num: '01', label: 'Voice note / brief', note: 'Share a raw take, lyric, or mood reference.' },
-  { num: '02', label: 'Palette & sketch', note: 'We answer with one honest tonal direction.' },
-  { num: '03', label: 'Joint session', note: 'Arrange, cut vocals, and refine side by side.' },
-  { num: '04', label: 'Print & stems', note: 'Mastered delivery plus clean archived stems.' },
+  { label: 'Voice note / brief', note: 'Share a raw take, lyric, or mood reference.' },
+  { label: 'Palette & sketch', note: 'We answer with one honest tonal direction.' },
+  { label: 'Joint session', note: 'Arrange, cut vocals, and refine side by side.' },
+  { label: 'Print & stems', note: 'Mastered delivery plus clean archived stems.' },
 ] as const;
 ---
 
 <BaseLayout
   title="Studio"
   description="Two complementary producers, sound-first capabilities, and a calm hybrid workflow at Meend."
-  room="control"
+  room="paper"
 >
   <main id="main-content" tabindex="-1">
-    <!-- Band 01 · Intro (Control Room / Midnight Indigo) -->
-    <section class="studio-band first-band" data-room="control" aria-labelledby="studio-title">
+    <!-- Band 01 · Intro (Paper) -->
+    <section class="band studio-first-band" data-room="paper" aria-labelledby="studio-title">
       <div class="meend-container">
-        <div class="intro-inner">
+        <!-- NEED: Add real studio room photography in v2 below intro copy -->
+        <div class="meend-grid intro-grid">
           <h1 id="studio-title" class="studio-title">
-            Two ears,<br /><em>one room.</em>
+            Two ears, <em>one room.</em>
           </h1>
           <p class="studio-lead">
-            Two desks, one shared ear. Meend pairs released solo production craft with an active university sketch library, focused on how a song holds up in a quiet room.
+            Meend pairs released solo production craft with an active sketching practice, focused on how a song holds up in a quiet room.
           </p>
         </div>
-
-        <figure class="meend-photo studio-atmosphere">
-          <img
-            src="/media/art/studio-atmosphere.webp"
-            alt="Warm amber lamp lighting a brass tuning peg and blank staff paper at night"
-            width="1600"
-            height="900"
-            loading="eager"
-          />
-        </figure>
       </div>
     </section>
 
-    <!-- Band 02 · The Duo (Live Room / light) -->
-    <section class="studio-band live-band" data-room="live" aria-labelledby="duo-title">
+    <!-- Band 02 · The Duo (Ebony) -->
+    <section class="band" data-room="ebony" aria-labelledby="duo-title">
       <div class="meend-container">
         <div class="band-head">
           <h2 id="duo-title" class="band-heading">The Duo</h2>
-          <span class="mono muted-text">Building our first joint slate</span>
+          <span class="mono muted-text">Founding producers</span>
         </div>
 
-        <div class="duo-grid">
+        <!-- NEED: Replace with real portraits, verified bios, and outbound streaming/profile links in v2 -->
+        <div class="meend-grid duo-grid">
           {founders.map((founder, i) => (
-            <article class="duo-card">
-              <figure class="meend-photo duo-photo">
-                <img
-                  src={founder.data.photo}
-                  alt={`${founder.data.name} portrait`}
-                  width="360"
-                  height="450"
-                  loading="lazy"
-                />
-              </figure>
-              <div class="duo-copy">
-                <div class="duo-title-row">
-                  <h3>{founder.data.name}</h3>
-                  <span class="mono duo-edge">{founder.data.edgeTag}</span>
-                </div>
-                <p class="duo-role">{founder.data.role}</p>
-                <p class="duo-bio">{founder.data.bio}</p>
-                <div class="duo-foot">
-                  <span class="mono muted-text">
-                    {i === 0 ? 'Finishes records without sanding them flat.' : 'Finds unexpected turns before structure locks.'}
-                  </span>
-                  <a class="mono duo-link" href={founder.data.externalLink} target="_blank" rel="noreferrer">
-                    Profile &rarr;
-                  </a>
-                </div>
+            <article class="duo-col">
+              <div class="duo-title-row">
+                <h3>{founder.data.name}</h3>
+                <span class="mono duo-edge">{founder.data.edgeTag}</span>
+              </div>
+              <p class="duo-role">{founder.data.role}</p>
+              <p class="duo-bio">{founder.data.bio}</p>
+              <div class="duo-foot">
+                <span class="mono muted-text">
+                  {i === 0 ? 'Finishes records without sanding them flat.' : 'Finds unexpected turns before structure locks.'}
+                </span>
+                <a class="meend-link mono duo-link" href={founder.data.externalLink} target="_blank" rel="noreferrer">
+                  Profile &rarr;
+                </a>
               </div>
             </article>
           ))}
@@ -111,18 +88,17 @@ const workflowSteps = [
       </div>
     </section>
 
-    <!-- Band 03 · Capabilities (Control Room / dark) -->
-    <section class="studio-band" data-room="control" aria-labelledby="cap-title">
+    <!-- Band 03 · Capabilities (Paper) -->
+    <section class="band" data-room="paper" aria-labelledby="cap-title">
       <div class="meend-container">
         <div class="band-head">
           <h2 id="cap-title" class="band-heading">Capabilities</h2>
           <span class="mono muted-text">What leaves the room</span>
         </div>
 
-        <div class="cap-grid">
+        <div class="meend-grid cap-grid">
           {capabilities.map((cap) => (
             <article class="cap-item">
-              <span class="mono cap-idx">{cap.index}</span>
               <h3 class="cap-name">{cap.title}</h3>
               <p class="cap-outcome">{cap.outcome}</p>
             </article>
@@ -131,41 +107,17 @@ const workflowSteps = [
       </div>
     </section>
 
-    <!-- Band 04 · How We Work (Live Room / light) -->
-    <section class="studio-band live-band" data-room="live" aria-labelledby="workflow-title">
+    <!-- Band 04 · How We Work (Paper, hairline ruled) -->
+    <section class="band band-ruled" data-room="paper" aria-labelledby="workflow-title">
       <div class="meend-container">
         <div class="band-head">
           <h2 id="workflow-title" class="band-heading">How We Work</h2>
-          <span class="mono muted-text">Four calm stages</span>
+          <span class="mono muted-text">Four stages</span>
         </div>
 
-        <svg
-          class="workflow-svg"
-          viewBox="0 0 920 120"
-          role="img"
-          aria-label="Four-step workflow: Voice note or brief, Palette and sketch, Joint session, Print and stems"
-        >
-          <!-- Baseline hairline -->
-          <line x1="60" y1="62" x2="860" y2="62" class="wf-line" />
-          <!-- Bhatkhande-style arc connectors between steps -->
-          <path d="M 60 62 Q 193 20 326 62" class="wf-arc" />
-          <path d="M 326 62 Q 460 104 593 62" class="wf-arc" />
-          <path d="M 593 62 Q 726 20 860 62" class="wf-arc" />
-          {[60, 326, 593, 860].map((cx, idx) => (
-            <g>
-              <circle cx={cx} cy="62" r="6" class="wf-node-ring" />
-              <circle cx={cx} cy="62" r="3" class="wf-node" />
-              <text x={cx} y="96" text-anchor="middle" class="wf-label">
-                {String(idx + 1).padStart(2, '0')} · {workflowSteps[idx].label}
-              </text>
-            </g>
-          ))}
-        </svg>
-
-        <ol class="workflow-list">
+        <ol class="meend-grid workflow-list">
           {workflowSteps.map((step) => (
             <li class="workflow-item">
-              <span class="mono wf-item-num">{step.num}</span>
               <span class="wf-item-label">{step.label}</span>
               <span class="wf-item-note">{step.note}</span>
             </li>
@@ -173,18 +125,18 @@ const workflowSteps = [
         </ol>
 
         <p class="hybrid-note">
-          We track and mix between both desks, bringing in trusted live session players only when a song calls for real wood, breath, or strings.
+          We track and mix between both desks, bringing in live session players only when a song calls for real wood, breath, or strings.
         </p>
       </div>
     </section>
 
-    <!-- Band 05 · Listening Notes (Control Room / dark) -->
-    <section class="studio-band notes-band" data-room="control" aria-labelledby="notes-title">
+    <!-- Band 05 · Listening Notes (Ebony) -->
+    <section class="band" data-room="ebony" aria-labelledby="notes-title">
       <div class="meend-container">
         <details class="notes-drawer" open>
           <summary class="notes-summary">
             <h2 id="notes-title" class="band-heading">Listening Notes</h2>
-            <span class="mono muted-text">Active references shaping our ear</span>
+            <span class="mono muted-text">References shaping our ear</span>
           </summary>
 
           <ul class="notes-list">
@@ -209,59 +161,29 @@ const workflowSteps = [
 </BaseLayout>
 
 <style>
-  .studio-band {
-    background-color: var(--bg);
-    color: var(--ink);
-    padding-top: clamp(4.5rem, 9vw, 7.5rem);
-    padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+  .studio-first-band {
+    padding-top: calc(var(--header-height) + clamp(56px, 8vw, 112px));
   }
 
-  .studio-band.first-band {
-    padding-top: calc(var(--header-height) + var(--space-16));
-    padding-bottom: clamp(4rem, 8vw, 6.5rem);
-  }
-
-  .live-band {
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .notes-band {
-    border-top: 1px solid var(--border);
-  }
-
-  .intro-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: clamp(2rem, 5vw, 4rem);
+  .intro-grid {
     align-items: end;
-  }
-
-  .studio-atmosphere {
-    margin: var(--space-12) 0 0;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    max-height: 28rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-  }
-
-  .studio-foot {
-    margin-top: var(--space-10);
+    row-gap: var(--space-8);
   }
 
   .studio-title {
-    font-size: clamp(3rem, 6.8vw, 6.2rem);
-    line-height: 0.96;
+    grid-column: 1 / 8;
+    font-size: clamp(3.2rem, 7vw, 6.2rem);
+    line-height: 0.94;
   }
 
   .studio-title em {
     color: var(--accent);
+    font-style: italic;
   }
 
   .studio-lead {
+    grid-column: 8 / 13;
     color: var(--muted);
-    font-size: 1.0625rem;
     max-width: 44ch;
   }
 
@@ -272,38 +194,30 @@ const workflowSteps = [
     justify-content: space-between;
     gap: var(--space-3);
     padding-bottom: var(--space-6);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
   }
 
   .band-heading {
-    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    font-size: var(--text-h2);
   }
 
   .muted-text {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
     color: var(--muted);
   }
 
-  /* The Duo */
   .duo-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2.5rem, 5vw, 4.5rem);
     margin-top: var(--space-12);
+    row-gap: var(--space-12);
   }
 
-  .duo-card {
+  .duo-col {
+    grid-column: span 6;
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
-  }
-
-  .duo-photo {
-    width: 100%;
-    max-width: 22rem;
-    aspect-ratio: 4 / 5;
-    margin: 0;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
+    gap: var(--space-3);
   }
 
   .duo-title-row {
@@ -319,27 +233,26 @@ const workflowSteps = [
   }
 
   .duo-edge {
-    color: var(--ink);
-    border-bottom: 1px solid var(--accent);
-    padding-bottom: 0.1rem;
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    color: var(--brass);
   }
 
   .duo-role {
-    margin-top: 0.25rem;
     font-size: var(--text-small);
     color: var(--muted);
   }
 
   .duo-bio {
-    margin-top: var(--space-4);
-    font-size: 0.95rem;
-    line-height: 1.65;
+    margin-top: var(--space-3);
+    color: var(--ink);
   }
 
   .duo-foot {
     margin-top: var(--space-6);
     padding-top: var(--space-4);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--rule);
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -348,28 +261,23 @@ const workflowSteps = [
   }
 
   .duo-link {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
     color: var(--ink);
-    text-decoration-color: var(--accent);
   }
 
-  /* Capabilities */
   .cap-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 clamp(2rem, 5vw, 4.5rem);
+    row-gap: 0;
   }
 
   .cap-item {
+    grid-column: span 6;
     padding-block: var(--space-8);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .cap-idx {
-    color: var(--accent);
+    border-bottom: 1px solid var(--rule);
   }
 
   .cap-name {
-    margin-top: var(--space-2);
     font-size: 1.75rem;
   }
 
@@ -380,66 +288,23 @@ const workflowSteps = [
     max-width: 44ch;
   }
 
-  /* How We Work SVG */
-  .workflow-svg {
-    width: 100%;
-    height: auto;
-    display: block;
-    margin-top: var(--space-8);
-    overflow: visible;
-  }
-
-  .wf-line {
-    stroke: var(--border);
-    stroke-width: 1;
-  }
-
-  .wf-arc {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1.15;
-    stroke-opacity: 0.85;
-  }
-
-  .wf-node-ring {
-    fill: var(--bg);
-    stroke: var(--accent);
-    stroke-width: 1.25;
-  }
-
-  .wf-node {
-    fill: var(--accent);
-  }
-
-  .wf-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    fill: var(--ink);
-    letter-spacing: 0.03em;
-  }
-
   .workflow-list {
     margin: var(--space-8) 0 0;
     padding: 0;
     list-style: none;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-6);
+    row-gap: var(--space-8);
   }
 
   .workflow-item {
+    grid-column: span 3;
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .wf-item-num {
-    color: var(--ink);
+    gap: var(--space-2);
   }
 
   .wf-item-label {
     font-family: var(--font-display);
-    font-size: 1.35rem;
+    font-size: 1.45rem;
     line-height: 1.15;
   }
 
@@ -449,17 +314,12 @@ const workflowSteps = [
   }
 
   .hybrid-note {
-    margin-top: var(--space-10);
+    margin-top: var(--space-12);
     padding-top: var(--space-6);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--rule);
     font-size: var(--text-small);
     color: var(--muted);
-    max-width: 62ch;
-  }
-
-  /* Listening Notes drawer */
-  .notes-drawer {
-    width: 100%;
+    max-width: 58ch;
   }
 
   .notes-summary {
@@ -469,7 +329,7 @@ const workflowSteps = [
     justify-content: space-between;
     gap: var(--space-3);
     padding-bottom: var(--space-6);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
     cursor: pointer;
     list-style: none;
   }
@@ -490,13 +350,13 @@ const workflowSteps = [
     gap: var(--space-4);
     align-items: baseline;
     padding-block: var(--space-4);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
   }
 
   .note-title {
     font-family: var(--font-display);
-    font-size: 1.3rem;
-    text-decoration-color: var(--accent);
+    font-size: 1.35rem;
+    text-decoration-color: var(--rule);
   }
 
   .note-artist {
@@ -508,35 +368,35 @@ const workflowSteps = [
     font-size: var(--text-small);
   }
 
-  @media (max-width: 900px) {
-    .intro-inner,
-    .duo-grid,
-    .cap-grid {
-      grid-template-columns: 1fr;
+  .studio-foot {
+    margin-top: var(--space-12);
+  }
+
+  @media (max-width: 1023px) {
+    .studio-title,
+    .studio-lead,
+    .duo-col,
+    .cap-item {
+      grid-column: 1 / -1;
     }
 
-    .workflow-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .workflow-item {
+      grid-column: span 6;
     }
   }
 
   @media (max-width: 767px) {
-    .studio-band.first-band {
+    .studio-first-band {
       padding-top: calc(var(--header-height) + var(--mobile-strip-height) + var(--space-8));
     }
 
-    .workflow-svg {
-      display: none;
-    }
-
-    .workflow-list {
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
+    .workflow-item {
+      grid-column: 1 / -1;
     }
 
     .note-row {
       grid-template-columns: 1fr;
-      gap: 0.2rem;
+      gap: 0.25rem;
     }
   }
 </style>

@@ -7,52 +7,52 @@ const emailLink = SITE.contact.find((c) => c.id === 'email') ?? SITE.contact[0];
 
 <BaseLayout
   title="Privacy Policy"
-  description="How Meend handles booking inquiries, session links, and visitor privacy under India's DPDP Act and global best practices."
-  room="control"
+  description="How Meend handles booking inquiries, session links, and visitor privacy under India's DPDP Act."
+  room="paper"
 >
   <main id="main-content" tabindex="-1">
-    <section class="privacy-band first-band" data-room="control" aria-labelledby="privacy-title">
+    <section class="band privacy-first-band" data-room="paper" aria-labelledby="privacy-title">
       <div class="meend-container privacy-container">
         <h1 id="privacy-title" class="privacy-title">Privacy <em>policy</em></h1>
         <p class="privacy-lead">
           Plain, minimal terms for anyone sharing a demo or reaching out to {SITE.legalName}.
         </p>
-        <p class="mono privacy-updated">Effective December 2026 &middot; Aligned with India&rsquo;s Digital Personal Data Protection Act (DPDP Act, 2023)</p>
+        <p class="mono privacy-updated">Effective December 2026 · Aligned with India&rsquo;s DPDP Act (2023)</p>
       </div>
     </section>
 
-    <section class="privacy-band live-band" data-room="live" aria-label="Privacy details">
+    <section class="band band-ruled" data-room="paper" aria-label="Privacy details">
       <div class="meend-container privacy-body">
         <article class="policy-section">
-          <h2>1. Information we collect</h2>
+          <h2>Information we collect</h2>
           <p>
             When you submit the inquiry form on <a href="/book">/book</a>, you voluntarily provide your name or artist alias, email address, selected service scope, optional budget preference, optional demo or reference link, and timeline notes.
           </p>
         </article>
 
         <article class="policy-section">
-          <h2>2. How we use it</h2>
+          <h2>How we use it</h2>
           <p>
             We use your details solely to listen to your references, discuss session availability, and reply to your inquiry. We never sell, rent, trade, or use your details for marketing newsletters or unsolicited outreach.
           </p>
         </article>
 
         <article class="policy-section">
-          <h2>3. Cookies &amp; tracking</h2>
+          <h2>Cookies &amp; tracking</h2>
           <p>
-            Meend sets zero advertising cookies, tracking pixels, or cross-site analytics identifiers. Your ambient corner sound preference is stored only in your browser&rsquo;s temporary <code>sessionStorage</code> and clears automatically when the tab closes.
+            Meend sets zero advertising cookies, tracking pixels, or cross-site analytics identifiers. Your ambient sound preference is stored only in your browser&rsquo;s temporary <code>sessionStorage</code> and clears automatically when the tab closes.
           </p>
         </article>
 
         <article class="policy-section">
-          <h2>4. Hosting &amp; third-party links</h2>
+          <h2>Hosting &amp; third-party links</h2>
           <p>
-            This static site is hosted on standard web infrastructure (such as Vercel, Cloudflare Pages, or Netlify), which may process standard transient server logs (IP address, request timestamp, user agent) for security and delivery. Outbound streaming or social links (Spotify, Apple Music, Instagram, WhatsApp) are governed by those platforms&rsquo; own privacy policies.
+            This static site is hosted on standard web infrastructure, which may process standard transient server logs (IP address, request timestamp, user agent) for security and delivery. Outbound streaming or social links are governed by those platforms&rsquo; own privacy policies.
           </p>
         </article>
 
         <article class="policy-section">
-          <h2>5. Retention &amp; deletion requests</h2>
+          <h2>Retention &amp; deletion requests</h2>
           <p>
             Under India&rsquo;s DPDP Act and international privacy standards, you may request access to, correction of, or permanent deletion of any inquiry email or demo link we have received. Write directly to{' '}
             <a href={emailLink.href}>{emailLink.handle}</a> and we will remove your records within 7 business days.
@@ -60,33 +60,22 @@ const emailLink = SITE.contact.find((c) => c.id === 'email') ?? SITE.contact[0];
         </article>
 
         <article class="policy-section">
-          <h2>6. Updates</h2>
+          <h2>Updates</h2>
           <p>
             When we connect a live form-delivery provider or analytics tool in a future release, this page will be updated before that change takes effect.
           </p>
         </article>
 
-        <a class="privacy-back" href="/book">&larr; Back to booking</a>
+        <a class="meend-link privacy-back" href="/book">&larr; Back to booking</a>
       </div>
     </section>
   </main>
 </BaseLayout>
 
 <style>
-  .privacy-band {
-    background-color: var(--bg);
-    color: var(--ink);
-    padding-top: clamp(4rem, 8vw, 6.5rem);
-    padding-bottom: clamp(4rem, 8vw, 6.5rem);
-  }
-
-  .privacy-band.first-band {
-    padding-top: calc(var(--header-height) + var(--space-16));
-    padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
-  }
-
-  .live-band {
-    border-top: 1px solid var(--border);
+  .privacy-first-band {
+    padding-top: calc(var(--header-height) + clamp(48px, 7vw, 96px));
+    padding-bottom: clamp(48px, 6vw, 72px);
   }
 
   .privacy-container,
@@ -95,12 +84,13 @@ const emailLink = SITE.contact.find((c) => c.id === 'email') ?? SITE.contact[0];
   }
 
   .privacy-title {
-    font-size: clamp(2.8rem, 6vw, 5rem);
-    line-height: 0.98;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 0.96;
   }
 
   .privacy-title em {
     color: var(--accent);
+    font-style: italic;
   }
 
   .privacy-lead {
@@ -112,12 +102,13 @@ const emailLink = SITE.contact.find((c) => c.id === 'email') ?? SITE.contact[0];
 
   .privacy-updated {
     margin-top: var(--space-6);
+    font-size: var(--text-mono-sm);
     color: var(--muted);
   }
 
   .policy-section {
     padding-block: var(--space-6);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
   }
 
   .policy-section h2 {
@@ -127,8 +118,8 @@ const emailLink = SITE.contact.find((c) => c.id === 'email') ?? SITE.contact[0];
   }
 
   .policy-section p {
-    font-size: 0.95rem;
-    line-height: 1.68;
+    font-size: 1rem;
+    line-height: 1.65;
     color: var(--ink);
   }
 
@@ -139,11 +130,8 @@ const emailLink = SITE.contact.find((c) => c.id === 'email') ?? SITE.contact[0];
   }
 
   .privacy-back {
-    display: inline-block;
     margin-top: var(--space-8);
     font-family: var(--font-display);
     font-size: 1.4rem;
-    color: var(--ink);
-    text-decoration-color: var(--accent);
   }
 </style>

@@ -1,36 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Meend — Sound built in the glide">
-  <defs>
-    <radialGradient id="warm-glow" cx="76%" cy="44%" r="48%">
-      <stop offset="0%" stop-color="#E09F3E" stop-opacity="0.22"/>
-      <stop offset="55%" stop-color="#1B5E63" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#0B1020" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
+  <rect width="1200" height="630" fill="#F2EDE3"/>
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#191715" stroke-opacity="0.14" stroke-width="1"/>
 
-  <rect width="1200" height="630" fill="#0B1020"/>
-  <rect width="1200" height="630" fill="url(#warm-glow)"/>
-  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#F2ECE1" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="92" y="108" fill="#191715" font-family="Georgia, serif" font-size="34" letter-spacing="-0.6">meend</text>
+  <text x="1108" y="104" text-anchor="end" fill="#6B655D" font-family="monospace" font-size="14" letter-spacing="2">MUMBAI · STUDIO</text>
+  <line x1="92" y1="136" x2="1108" y2="136" stroke="#191715" stroke-opacity="0.14" stroke-width="1"/>
 
-  <text x="92" y="108" fill="#F2ECE1" font-family="Georgia, serif" font-size="34" letter-spacing="-0.6">meend</text>
-  <text x="1108" y="104" text-anchor="end" fill="#8C96B4" font-family="monospace" font-size="16" letter-spacing="2">MUMBAI · STUDIO</text>
-  <line x1="92" y1="136" x2="1108" y2="136" stroke="#F2ECE1" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="92" y="318" fill="#191715" font-family="Georgia, serif" font-size="96" letter-spacing="-2">Sound built</text>
+  <text x="92" y="416" fill="#144D53" font-family="Georgia, serif" font-style="italic" font-size="96" letter-spacing="-2">in the glide.</text>
 
-  <text x="92" y="318" fill="#F2ECE1" font-family="Georgia, serif" font-size="96" letter-spacing="-2">Sound built</text>
-  <text x="92" y="416" fill="#E09F3E" font-family="Georgia, serif" font-style="italic" font-size="96" letter-spacing="-2">in the glide.</text>
-
-  <g transform="translate(760 282) scale(1.45)">
-    <ellipse cx="28" cy="49" rx="11.5" ry="7.6" transform="rotate(-15 28 49)" fill="#F4C16D"/>
-    <path d="M 34 45.2 C 68 18, 124 8, 210 26 C 128 11.4, 72 22.8, 37.2 49.4 Z" fill="#F2ECE1"/>
-  </g>
-
-  <line x1="92" y1="494" x2="1108" y2="494" stroke="#F2ECE1" stroke-opacity="0.12" stroke-width="1"/>
-  <text x="92" y="538" fill="#8C96B4" font-family="sans-serif" font-size="22">Two producers. Released solo craft meets fresh university sketches.</text>
+  <line x1="92" y1="494" x2="1108" y2="494" stroke="#191715" stroke-opacity="0.14" stroke-width="1"/>
+  <text x="92" y="538" fill="#6B655D" font-family="sans-serif" font-size="22">Independent two-producer music production studio.</text>
 
   <g transform="translate(1038 494)">
-    <line x1="0" y1="16" x2="0" y2="54" stroke="#F4C16D" stroke-width="2.2"/>
-    <line x1="20" y1="16" x2="20" y2="54" stroke="#E09F3E" stroke-opacity="0.32" stroke-width="1.7"/>
-    <line x1="40" y1="16" x2="40" y2="54" stroke="#F2ECE1" stroke-opacity="0.22" stroke-width="1.25"/>
-    <line x1="60" y1="16" x2="60" y2="54" stroke="#F2ECE1" stroke-opacity="0.18" stroke-width="0.85"/>
-    <circle cx="0" cy="28" r="4.5" fill="#F4C16D"/>
+    <line x1="0" y1="16" x2="0" y2="54" stroke="#B58432" stroke-width="2"/>
+    <line x1="20" y1="16" x2="20" y2="54" stroke="#191715" stroke-opacity="0.28" stroke-width="1.5"/>
+    <line x1="40" y1="16" x2="40" y2="54" stroke="#191715" stroke-opacity="0.22" stroke-width="1.2"/>
+    <line x1="60" y1="16" x2="60" y2="54" stroke="#191715" stroke-opacity="0.18" stroke-width="0.9"/>
+    <circle cx="0" cy="28" r="4.5" fill="#144D53"/>
   </g>
 </svg>

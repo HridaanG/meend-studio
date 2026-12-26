@@ -1,41 +1,39 @@
 ---
 name: Meend
-description: Midnight Raga dual-room design system for a two-producer music production studio.
+description: Tactile Khadi Paper & Ebony acoustic editorial design system for an independent two-producer music studio.
 colors:
-  control-bg: "#0B1020"
-  control-surface: "#121930"
-  control-ink: "#F2ECE1"
-  control-muted: "#8C96B4"
-  control-accent: "#E09F3E"
-  control-accent-bright: "#F4C16D"
-  control-shimmer: "#1B5E63"
-  control-border: "rgba(242, 236, 225, 0.12)"
-  live-bg: "#F3EDE2"
-  live-surface: "#E9E0D1"
-  live-ink: "#10172B"
-  live-muted: "#5A627A"
-  live-accent: "#B36F18"
-  live-accent-bright: "#D18A2E"
-  live-shimmer: "#1B5E63"
-  live-border: "rgba(16, 23, 43, 0.12)"
+  paper-bg: "#F2EDE3"
+  paper-surface: "#E8E1D3"
+  paper-ink: "#191715"
+  paper-muted: "#6B655D"
+  paper-rule: "rgba(25, 23, 21, 0.14)"
+  paper-accent: "#144D53"
+  paper-brass: "#B58432"
+  ebony-bg: "#161412"
+  ebony-surface: "#1F1C19"
+  ebony-ink: "#F0EAE0"
+  ebony-muted: "#9A9287"
+  ebony-rule: "rgba(240, 234, 224, 0.14)"
+  ebony-accent: "#2C7A82"
+  ebony-brass: "#DBA94E"
 typography:
   display:
     fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "clamp(3rem, 7.2vw, 6rem)"
+    fontSize: "clamp(3.4rem, 7.8vw, 7rem)"
     fontWeight: 400
-    lineHeight: 1.02
+    lineHeight: 0.94
     letterSpacing: "-0.025em"
   h1:
     fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "clamp(2.25rem, 4.5vw, 3.75rem)"
+    fontSize: "clamp(2.5rem, 4.8vw, 4.25rem)"
     fontWeight: 400
-    lineHeight: 1.12
+    lineHeight: 1.08
     letterSpacing: "-0.025em"
   h2:
     fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "clamp(1.75rem, 3vw, 2.5rem)"
+    fontSize: "clamp(1.9rem, 3.2vw, 2.75rem)"
     fontWeight: 400
-    lineHeight: 1.12
+    lineHeight: 1.08
     letterSpacing: "-0.025em"
   body:
     fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
@@ -52,83 +50,69 @@ typography:
 rounded:
   none: "0px"
   sm: "2px"
-  md: "4px"
-  pill: "9999px"
+  circle: "50%"
 spacing:
-  xs: "0.25rem"
-  sm: "0.5rem"
-  md: "1rem"
-  lg: "1.5rem"
-  xl: "2rem"
-  section: "4rem"
-components:
-  photo-frame:
-    backgroundColor: "{colors.control-bg}"
-    rounded: "{rounded.sm}"
-  origin-tag:
-    textColor: "{colors.control-accent}"
-    typography: "{typography.mono}"
-    rounded: "{rounded.pill}"
-    padding: "0.2rem 0.65rem"
+  containerMax: "1240px"
+  gutter: "clamp(24px, 5vw, 64px)"
+  bandPadY: "clamp(88px, 10vw, 148px)"
+  railClearanceDesktop: "72px"
 ---
 
-# Design System: Meend ("Midnight Raga")
+# Design System: Meend (Khadi Paper, Ebony, Peacock Ink & Brass)
 
-## Overview
+## Creative Guardrail
 
-**Creative North Star: "Midnight Raga — Two Rooms, Four Strings"**
+Meend is an authentic, warm, tactile, independent music production studio — referencing the quiet print restraint of labels like **ECM Records** and **Erased Tapes**.
 
-Meend shifts between two tactile listening surfaces inspired by late-night Indian classical acoustics. **Control Room** (`[data-room="control"]`) pairs deep midnight indigo (`#0B1020`, elevated `#121930`) with warm chalk ink and golden amber (`#E09F3E` / `#F4C16D`), accented sparingly by peacock teal shimmer (`#1B5E63`). **Live Room** (`[data-room="live"]`) answers with unbleached rag paper (`#F3EDE2`, elevated `#E9E0D1`), deep indigo ink (`#10172B`), and burnished amber (`#B36F18` / `#D18A2E`).
+- Zero AI/tech/cyber aesthetic, zero sci-fi or anime theming across the site.
+- Zero raw AI-generated photos or banners in v1: typography, generous whitespace, hairline rules (`1px solid var(--rule)`), and real interactive audio controls carry the experience cleanly until real studio photography arrives in v2.
+- Flat depth model: no drop shadows, no glow halos, no glassmorphism, no pill buttons (`border-radius: 9999px` is banned everywhere except the circular NCS canvas visualizer disc).
 
-Navigation is decoupled clearly: the pinned frosted-indigo top header owns route links (`Home`, `Work`, `Studio`, `Book`) with a warm-amber Bhatkhande slur arc gliding beneath the active link, while the right-edge **4-string sitar rail** visualizes section progress and fires the golden *meend* slide arc on route changes.
+## Direction Contract
+
+- **THESIS:** A quiet liner-note studio website built like an unbleached paper record sleeve opening into an ebony listening room.
+- **OWN-WORLD:** Khadi paper (`#F2EDE3`), aged ebony wood (`#161412`), deep peacock ink (`#144D53`), and burnished instrument brass (`#B58432` / `#DBA94E`).
+- **FIRST VIEWPORT:** Monumental `Instrument Serif` headline on Khadi paper, short single-sentence positioning, architectural `2px` reel control and underlined link, zero hero banner image.
+- **STATES & A11Y:** Semantic HTML5 landmarks, WCAG AA contrast across both surfaces, keyboard focus outlines (`--focus-ring`), `prefers-reduced-motion` honored, `>= 44px` mobile touch targets.
+- **SEO & GEO:** Clean `<title>`, meta description, canonical URL, OpenGraph card in Khadi/Ebony palette, sitemap XML.
+- **FINISH:** Zero slop tells, `1240px` container, `clamp(24px, 5vw, 64px)` outer gutters, `72px` desktop rail clearance, `clamp(88px, 10vw, 148px)` vertical band rhythm.
 
 ## Colors
 
-### Control Room (`[data-room="control"]`, default)
-- **Midnight Indigo** (`#0B1020`): Primary dark listening canvas and photo shadow anchor.
-- **Deep Indigo Surface** (`#121930`): Elevated panels, audio rail, and subtle tonal contrast.
-- **Warm Chalk** (`#F2ECE1`): Primary reading ink (~16.4:1 contrast).
-- **Twilight Slate** (`#8C96B4`): Secondary metadata and muted captions (~6.1:1 contrast).
-- **Warm Amber** (`#E09F3E`): Primary accent for active links, slur arcs, origin tags, and playheads (~8.5:1 contrast).
-- **Pale Gold** (`#F4C16D`): Luminous highlight for the sitar golden bead, glow, and focus rings (~11.8:1 contrast).
-- **Peacock Shimmer** (`#1B5E63`): Rare atmospheric tint in deepest shadows and visual artwork.
-- **Indigo Rule** (`rgba(242, 236, 225, 0.12)`): Hairline structural dividers.
+### Primary Light Surface (`[data-room="paper"]`, default Hero & editorial bands)
+- `--bg`: `#F2EDE3` (Khadi Paper)
+- `--surface`: `#E8E1D3` (Warm Stone)
+- `--ink`: `#191715` (Ebony Ink)
+- `--muted`: `#6B655D` (Aged Slate — ~5.1:1 on `#F2EDE3`)
+- `--rule`: `rgba(25, 23, 21, 0.14)` (Hairline divider)
+- `--accent`: `#144D53` (Deep Peacock Teal — ~8.1:1 on `#F2EDE3`)
+- `--brass`: `#B58432` (Burnished Brass — graphical accents, rules, large emphasis only)
 
-### Live Room (`[data-room="live"]`)
-- **Rag Paper** (`#F3EDE2`): Primary light canvas.
-- **Warm Stone Surface** (`#E9E0D1`): Elevated light panels and subtle banding.
-- **Deep Indigo Ink** (`#10172B`): Primary reading ink (~15.5:1 contrast).
-- **Slate Mute** (`#5A627A`): Secondary metadata (~5.2:1 contrast).
-- **Burnished Amber** (`#B36F18`) & **Bright Amber** (`#D18A2E`): Large display accents, underlines, and structural arcs. Keep small body text in Deep Indigo Ink (`#10172B`) or Slate Mute (`#5A627A`).
-- **Peacock Shimmer** (`#1B5E63`): Subtle secondary art accent.
-- **Paper Rule** (`rgba(16, 23, 43, 0.12)`): Hairline structural dividers.
+### Dark Acoustic Surface (`[data-room="ebony"]`, selective listening & ledger bands)
+- `--bg`: `#161412` (Ebony Wood)
+- `--surface`: `#1F1C19` (Charcoal Room)
+- `--ink`: `#F0EAE0` (Unbleached Chalk)
+- `--muted`: `#9A9287` (Warm Ash — ~6.1:1 on `#161412`)
+- `--rule`: `rgba(240, 234, 224, 0.14)` (Hairline divider)
+- `--accent`: `#2C7A82` (Peacock Teal — spectrum, controls, graphical accents)
+- `--brass`: `#DBA94E` (Warm Brass — ~8.2:1 on `#161412`)
 
 ## Typography
 
-**Display / Body / Mono Fonts:** `Instrument Serif` (upright + italic), `Inter` (400/500/600), and `IBM Plex Mono` (400/500 with `font-variant-numeric: tabular-nums`).
+- **Display** (`Instrument Serif`, 400): `clamp(3.4rem, 7.8vw, 7rem)`, `line-height: 0.94`, `letter-spacing: -0.025em`.
+- **Body** (`Inter`, 400/500/600): `16px`, `line-height: 1.62`, `max-width: 58ch`.
+- **Metadata / Controls** (`IBM Plex Mono`, 400/500, `tabular-nums`): `11px–12px` for credits, BPM, durations, dates, and uppercase `0.11em` architectural buttons.
 
-- **Display** (`Instrument Serif`, 400, `clamp(3.2rem, 7.5vw, 7rem)`, line-height `0.95`, tracking `-0.025em`): Hero statements.
-- **Headings** (`Instrument Serif`, 400, `text-wrap: balance`): Section headers and track titles.
-- **Body** (`Inter`, 400, `1rem`, line-height `1.62`, `text-wrap: pretty`, measure `66ch`).
-- **Metadata / Mono** (`IBM Plex Mono`, 400/500, `0.75rem`, tabular numerals): Timestamps, BPM, years, indices, and status markers.
+## Graphic Language & Motif Inventory
 
-## Layout & Elevation
-
-- Flat acoustic hierarchy: tonal surface shifts (`--bg` / `--surface`), hairline rules (`--border`), and frosted-indigo chrome (`backdrop-filter: blur(12px)`).
-- Pinned header owns primary navigation (`meend` left, `Home / Work / Studio / Book` right with animated Bhatkhande slur arc).
-- Right-edge 4-string metallic sitar rail (vertical on desktop `>= 768px`, slim horizontal golden-slide strip under the header on mobile `< 768px`).
-- Corner `AmbientCornerWidget` anchored bottom-left (never collides with the main `AudioRail`).
-
-## Motion & Media
-
-- Weighted string-tension easing: `--ease-meend: cubic-bezier(0.22, 1, 0.36, 1)`.
-- Snappy chrome polarity flip (`--duration-room: 240ms`) prevents foreground ink from stalling at mid-gray during room transitions.
-- Traveling peacock feather (`MeendTraveler.astro`) runs purely on GPU-composited `transform: translate3d(...)` and `opacity` with damped `rAF` lerp (`0.08`) inside a fixed `pointer-events: none` layer on Home only.
-- `.meend-photo` harmonizes photography with deep indigo shadows (`#0B1020` / `#10172B`) and warm amber highlights (`#E09F3E` / `#D18A2E`).
+1. **4-string sitar rail (`FourStringRail.astro`)** — subtle warm ebony fretboard edge (`rgba(25, 23, 21, 0.08)` / `rgba(240, 234, 224, 0.08)` hairline rail) with burnished brass strings (`#B58432` / `#DBA94E`) and solid golden slide bead. Zero glow filters.
+2. **Bhatkhande slur arc** — thin curved active navigation indicator in the top header and waveform progress marker.
+3. **Circular NCS canvas visualizer (`AmbientCornerWidget.tsx`)** — ebony center disc (`#161412`) with peacock teal (`#2C7A82` / `#144D53`) and warm brass (`#DBA94E` / `#B58432`) radial spectrum ticks driven by Web Audio `AnalyserNode` when ambient sound is enabled. Strictly opt-in (zero autoplay).
+4. **Hairline rules** — `1px solid var(--rule)` separating bands, ledger rows, credit definitions, and footer columns.
 
 ## Do's and Don'ts
 
-- **Do** use semantic CSS variables (`--bg`, `--surface`, `--ink`, `--muted`, `--accent`, `--accent-bright`, `--shimmer`, `--border`).
-- **Do** respect `prefers-reduced-motion: reduce` globally and keep ambient audio strictly opt-in (zero autoplay).
-- **Don't** place text inside generated artwork or reintroduce drop-shadow card kits.
-- **Don't** use Burnished Amber (`#B36F18`) for small body copy on Live Room (`#F3EDE2`).
+- **Do** use crisp `2px` architectural buttons (`1px solid var(--ink)`, uppercase `IBM Plex Mono` `11px`, `letter-spacing: 0.11em`, solid inversion on hover) or bare underlined editorial links with `→`.
+- **Do** keep Evangelion — Sound Rescore strictly as one understated entry inside `/work` (`originTag: "wip"`).
+- **Don't** use pill buttons, floating cards, drop shadows, glassmorphism, glow filters, or decorative gradients.
+- **Don't** use `--brass` (`#B58432`) for small body copy on Khadi Paper (`#F2EDE3`).

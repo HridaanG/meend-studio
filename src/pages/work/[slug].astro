@@ -28,70 +28,27 @@ const originLabels = {
   study: 'Study',
   wip: 'WIP',
 } as const;
-
-function formatRoles(roles: string[]): string {
-  return roles.reduce((acc, role, i) => {
-    if (i === 0) return role;
-    return `${acc}${i % 2 === 1 ? ' / ' : ' \\ '}${role}`;
-  }, '');
-}
 ---
 
-<BaseLayout title={track.data.title} description={track.data.linerNote} room="control">
+<BaseLayout title={track.data.title} description={track.data.linerNote} room="paper">
   <main id="main-content" tabindex="-1">
-    <!-- Band 01 · Liner Note Header & Credit Block (Control Room / dark) -->
-    <section class="case-band first-band" data-room="control" aria-labelledby="case-title">
+    <!-- Band 01 · Liner Note Header & Credit Block (Paper) -->
+    <section class="band case-first-band" data-room="paper" aria-labelledby="case-title">
       <div class="meend-container">
-        <a class="mono back-link" href="/work">&larr; Work ledger</a>
+        <a class="meend-link mono back-link" href="/work">&larr; Work ledger</a>
 
-        <div class="case-hero">
-          <div class="meend-photo case-sleeve" transition:name={`sleeve-${track.id}`}>
-            <img
-              src={track.data.coverImage}
-              alt={`${track.data.title} cover artwork`}
-              width="420"
-              height="420"
-            />
-          </div>
-
+        <!-- NEED: Add real studio sleeve photography when v2 visual assets arrive -->
+        <div class="meend-grid case-hero">
           <div class="case-info">
             <h1 id="case-title" class="case-title" transition:name={`title-${track.id}`}>
               {track.data.title}
             </h1>
             <p class="case-liner">{track.data.linerNote}</p>
 
-            <!-- Crisp credit block (Father/DaHouse liner-note grammar) -->
-            <dl class="credit-block">
-              <div>
-                <dt class="mono">Artist</dt>
-                <dd>{track.data.artist}</dd>
-              </div>
-              <div>
-                <dt class="mono">Origin</dt>
-                <dd class="mono accent-val">{originLabels[track.data.originTag]}</dd>
-              </div>
-              <div>
-                <dt class="mono">Producer</dt>
-                <dd>{track.data.producerCredit}</dd>
-              </div>
-              <div>
-                <dt class="mono">Roles</dt>
-                <dd>{formatRoles(track.data.roleCredits)}</dd>
-              </div>
-              <div>
-                <dt class="mono">BPM / Key</dt>
-                <dd class="mono">{track.data.bpm} BPM · {track.data.keyOrMood}</dd>
-              </div>
-              <div>
-                <dt class="mono">Year</dt>
-                <dd class="mono">{track.data.year}</dd>
-              </div>
-            </dl>
-
             <div class="case-actions">
               <button
                 type="button"
-                class="mono case-play-btn"
+                class="meend-btn"
                 data-case-play={track.id}
                 data-track-title={track.data.title}
                 data-track-artist={track.data.artist}
@@ -105,18 +62,53 @@ function formatRoles(roles: string[]): string {
               </button>
 
               {track.data.externalUrl && (
-                <a class="mono stream-link" href={track.data.externalUrl} target="_blank" rel="noreferrer">
+                <a class="meend-link mono stream-link" href={track.data.externalUrl} target="_blank" rel="noreferrer">
                   Listen externally &rarr;
                 </a>
               )}
             </div>
           </div>
+
+          <dl class="credit-block">
+            <div>
+              <dt class="mono">Artist</dt>
+              <dd>{track.data.artist}</dd>
+            </div>
+            <div>
+              <dt class="mono">Origin</dt>
+              <dd class="origin-label" data-origin={track.data.originTag}>
+                {originLabels[track.data.originTag]}
+              </dd>
+            </div>
+            {track.data.category && (
+              <div>
+                <dt class="mono">Category</dt>
+                <dd>{track.data.category}</dd>
+              </div>
+            )}
+            <div>
+              <dt class="mono">Producer</dt>
+              <dd>{track.data.producerCredit}</dd>
+            </div>
+            <div>
+              <dt class="mono">Roles</dt>
+              <dd>{track.data.roleCredits.join(' / ')}</dd>
+            </div>
+            <div>
+              <dt class="mono">BPM / Key</dt>
+              <dd class="mono">{track.data.bpm} BPM · {track.data.keyOrMood}</dd>
+            </div>
+            <div>
+              <dt class="mono">Year</dt>
+              <dd class="mono">{track.data.year}</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- Band 02 · Arrangement Map & Interactive Craft Proof (Live Room / light) -->
-    <section class="case-band live-band" data-room="live" aria-label="Arrangement map and listening tools">
+    <!-- Band 02 · Arrangement Map & Listening Tools (Ebony) -->
+    <section class="band" data-room="ebony" aria-label="Arrangement map and listening tools">
       <div class="meend-container case-tools">
         <ArrangementMap
           client:visible
@@ -131,7 +123,7 @@ function formatRoles(roles: string[]): string {
         {track.data.abPair && (
           <ABToggle
             client:visible
-            title={`${track.data.title} — Sketch \\ Final`}
+            title={`${track.data.title} — Sketch / Final`}
             sketchUrl={track.data.abPair.sketchClip}
             finalUrl={track.data.abPair.finalClip}
           />
@@ -161,79 +153,38 @@ function formatRoles(roles: string[]): string {
 </BaseLayout>
 
 <style>
-  .case-band {
-    background-color: var(--bg);
-    color: var(--ink);
-    padding-top: clamp(4rem, 8vw, 6.5rem);
-    padding-bottom: clamp(4rem, 8vw, 6.5rem);
-  }
-
-  .case-band.first-band {
-    padding-top: calc(var(--header-height) + var(--space-12));
-  }
-
-  .live-band {
-    border-top: 1px solid var(--border);
+  .case-first-band {
+    padding-top: calc(var(--header-height) + clamp(48px, 7vw, 96px));
   }
 
   .back-link {
-    display: inline-block;
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
     color: var(--muted);
-    text-decoration-color: var(--border);
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-12);
   }
 
   .case-hero {
-    display: grid;
-    grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
     align-items: start;
+    row-gap: var(--space-12);
   }
 
-  .case-sleeve {
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
+  .case-info {
+    grid-column: 1 / 8;
   }
 
   .case-title {
-    font-size: clamp(2.6rem, 5.5vw, 4.75rem);
-    line-height: 0.98;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 0.96;
   }
 
   .case-liner {
-    margin-top: var(--space-4);
+    margin-top: var(--space-6);
     font-size: 1.0625rem;
+    line-height: 1.62;
     color: var(--muted);
-    max-width: 54ch;
-  }
-
-  .credit-block {
-    margin: var(--space-8) 0 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--border);
-  }
-
-  .credit-block > div {
-    padding: var(--space-3) var(--space-4) var(--space-3) 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .credit-block dt {
-    color: var(--muted);
-    margin-bottom: 0.2rem;
-  }
-
-  .credit-block dd {
-    margin: 0;
-    font-size: var(--text-small);
-    color: var(--ink);
-  }
-
-  .accent-val {
-    color: var(--accent) !important;
+    max-width: 52ch;
   }
 
   .case-actions {
@@ -244,37 +195,41 @@ function formatRoles(roles: string[]): string {
     margin-top: var(--space-8);
   }
 
-  .case-play-btn {
-    appearance: none;
-    background: transparent;
-    border: 1px solid var(--accent);
-    border-radius: var(--radius-pill);
-    color: var(--ink);
-    padding: 0.5rem 1.15rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    cursor: pointer;
-    transition:
-      background-color var(--duration-fast) var(--ease-meend),
-      color var(--duration-fast) var(--ease-meend),
-      transform 140ms var(--ease-meend);
-  }
-
-  .case-play-btn:active {
-    transform: scale(0.97);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .case-play-btn:hover {
-      background-color: rgba(194, 162, 109, 0.14);
-      color: var(--accent);
-    }
-  }
-
   .stream-link {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
     color: var(--muted);
-    text-decoration-color: var(--border);
+  }
+
+  .credit-block {
+    grid-column: 9 / 13;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .credit-block > div {
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .credit-block dt {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .credit-block dd {
+    margin: 0;
+    font-size: var(--text-small);
+    color: var(--ink);
+    text-align: right;
   }
 
   .case-tools {
@@ -287,7 +242,7 @@ function formatRoles(roles: string[]): string {
   :global(.arrangement-map) {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-6);
   }
 
   :global(.arr-head) {
@@ -317,13 +272,9 @@ function formatRoles(roles: string[]): string {
     overflow: visible;
   }
 
-  :global(.arr-axis) {
-    stroke: var(--border);
-    stroke-width: 1;
-  }
-
+  :global(.arr-axis),
   :global(.arr-divider) {
-    stroke: var(--border);
+    stroke: var(--rule);
     stroke-width: 1;
   }
 
@@ -333,18 +284,18 @@ function formatRoles(roles: string[]): string {
   }
 
   :global(.arr-zone.is-active) {
-    fill: rgba(140, 107, 55, 0.08);
+    fill: rgba(44, 122, 130, 0.14);
   }
 
   :global(.arr-contour) {
     fill: none;
     stroke: var(--ink);
-    stroke-opacity: 0.28;
-    stroke-width: 1.1;
+    stroke-opacity: 0.25;
+    stroke-width: 1;
   }
 
   :global(.arr-contour.is-active) {
-    stroke: var(--accent);
+    stroke: var(--brass);
     stroke-opacity: 1;
     stroke-width: 1.5;
   }
@@ -362,24 +313,23 @@ function formatRoles(roles: string[]): string {
   }
 
   :global(.arr-playhead) {
-    stroke: var(--accent);
+    stroke: var(--brass);
     stroke-width: 1.5;
   }
 
   :global(.arr-playhead-dot) {
-    fill: var(--accent);
+    fill: var(--brass);
     stroke: var(--bg);
     stroke-width: 1.5;
   }
 
-  /* Adjacent release pager */
   .case-pager {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-6);
     padding-top: var(--space-8);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--rule);
   }
 
   .pager-link {
@@ -395,39 +345,33 @@ function formatRoles(roles: string[]): string {
   }
 
   .pager-dir {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
     color: var(--muted);
   }
 
   .pager-title {
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.55rem;
     color: var(--ink);
     transition: color var(--duration-fast) var(--ease-meend);
   }
 
   .pager-link:hover .pager-title {
-    color: var(--accent);
+    color: var(--brass);
+  }
+
+  @media (max-width: 1023px) {
+    .case-info,
+    .credit-block {
+      grid-column: 1 / -1;
+    }
   }
 
   @media (max-width: 767px) {
-    .case-band.first-band {
+    .case-first-band {
       padding-top: calc(var(--header-height) + var(--mobile-strip-height) + var(--space-8));
-    }
-
-    .case-hero {
-      grid-template-columns: 1fr;
-    }
-
-    .case-sleeve {
-      max-width: 16rem;
-    }
-
-    .credit-block {
-      grid-template-columns: 1fr;
-    }
-
-    .case-play-btn {
-      min-height: 44px;
     }
   }
 </style>

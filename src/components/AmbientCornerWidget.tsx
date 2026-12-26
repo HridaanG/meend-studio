@@ -3,41 +3,130 @@ import { getAudioStore, getSharedAudioContext } from '../lib/audioStore';
 
 const STORAGE_KEY = 'meend:ambient-enabled';
 const FADE_IN_SEC = 0.35;
-const FADE_OUT_SEC = 0.15; // crisp 150ms auto-duck when main AudioRail plays
+const FADE_OUT_SEC = 0.15;
 const TARGET_GAIN = 0.085;
+const BAR_COUNT = 28;
+
+// Pure Meend circular visualizer palette — ebony disc, peacock teal & warm brass spectrum
+const EBONY_DISC = '#161412';
+const EBONY_CORE = '#1F1C19';
+const PEACOCK_TEAL = '#2C7A82';
+const WARM_BRASS = '#DBA94E';
+const IDLE_TICK = 'rgba(240, 234, 224, 0.28)';
 
 /**
- * Corner Ambient Audio & Visualizer Widget (`transition:persist="meend-ambient"`).
- * Synthesizes a gentle, warm tanpura-inspired fifth + octave harmonic pad drone
- * (no harsh sine beeps!) plus an optional soft plucked harmonic slide SFX on route changes.
- * Strictly zero autoplay; persists preference in sessionStorage; auto-fades out when
- * main AudioRail plays.
+ * Circular NCS-style acoustic canvas visualizer (`transition:persist="meend-ambient"`).
+ * Renders an ebony center disc surrounded by peacock teal / warm brass radial spectrum
+ * ticks driven by Web Audio AnalyserNode when ambient tanpura drone is enabled.
+ * Strictly zero autoplay; auto-ducks cleanly when the main AudioRail plays.
  */
 export default function AmbientCornerWidget() {
   const store = getAudioStore();
   const [enabled, setEnabled] = useState(false);
   const [ducked, setDucked] = useState(false);
-  const [phase, setPhase] = useState(0);
 
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const masterGainRef = useRef<GainNode | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
   const droneRunningRef = useRef(false);
-  const nodesRef = useRef<{ oscs: OscillatorNode[]; lfo: OscillatorNode; filter: BiquadFilterNode } | null>(null);
   const rafRef = useRef<number | null>(null);
   const enabledRef = useRef(false);
   const duckedRef = useRef(false);
+
+  function drawFrame(active: boolean) {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const size = canvas.clientWidth || 56;
+    if (canvas.width !== Math.round(size * dpr) || canvas.height !== Math.round(size * dpr)) {
+      canvas.width = Math.round(size * dpr);
+      canvas.height = Math.round(size * dpr);
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+
+    const cx = size / 2;
+    const cy = size / 2;
+    const outerR = size * 0.45;
+    const innerR = size * 0.26;
+
+    // Ebony center disc
+    ctx.beginPath();
+    ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+    ctx.fillStyle = EBONY_DISC;
+    ctx.fill();
+    ctx.strokeStyle = active ? WARM_BRASS : 'rgba(240, 234, 224, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Small inner core indicator
+    ctx.beginPath();
+    ctx.arc(cx, cy, active ? 3 : 2.2, 0, Math.PI * 2);
+    ctx.fillStyle = active ? WARM_BRASS : PEACOCK_TEAL;
+    ctx.fill();
+
+    // Radial spectrum ticks
+    let freqData: Uint8Array | null = null;
+    if (active && analyserRef.current) {
+      freqData = new Uint8Array(analyserRef.current.frequencyBinCount);
+      analyserRef.current.getByteFrequencyData(freqData as Uint8Array<ArrayBuffer>);
+    }
+
+    const now = performance.now() * 0.0022;
+    for (let i = 0; i < BAR_COUNT; i++) {
+      const angle = (i / BAR_COUNT) * Math.PI * 2 - Math.PI / 2;
+      let amp = 0.14;
+      if (active) {
+        const bin = freqData ? freqData[i % Math.min(freqData.length, 32)] / 255 : 0;
+        const gentleWave = 0.28 + 0.24 * Math.sin(now + i * 0.55) + 0.14 * Math.cos(now * 0.7 - i * 0.3);
+        amp = Math.max(0.18, Math.min(1, bin * 0.65 + gentleWave * 0.55));
+      }
+
+      const r0 = innerR + 2.5;
+      const r1 = r0 + Math.max(2.5, (outerR - r0) * amp);
+
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(angle) * r0, cy + Math.sin(angle) * r0);
+      ctx.lineTo(cx + Math.cos(angle) * r1, cy + Math.sin(angle) * r1);
+      ctx.lineWidth = active ? 1.5 : 1;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = active
+        ? i % 3 === 0
+          ? WARM_BRASS
+          : PEACOCK_TEAL
+        : IDLE_TICK;
+      ctx.stroke();
+    }
+
+    // Subtle ebony center ring accent when muted
+    if (!active) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, innerR - 3, 0, Math.PI * 2);
+      ctx.strokeStyle = EBONY_CORE;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
 
   function stopVisualizer() {
     if (rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
+    drawFrame(false);
   }
 
   function startVisualizer() {
     stopVisualizer();
-    const tick = (now: number) => {
-      if (!enabledRef.current || duckedRef.current) return;
-      setPhase(now * 0.003);
+    const tick = () => {
+      if (!enabledRef.current || duckedRef.current) {
+        drawFrame(false);
+        return;
+      }
+      drawFrame(true);
       rafRef.current = requestAnimationFrame(tick);
     };
     rafRef.current = requestAnimationFrame(tick);
@@ -48,12 +137,15 @@ export default function AmbientCornerWidget() {
     const master = ctx.createGain();
     master.gain.setValueAtTime(0, ctx.currentTime);
 
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 128;
+    analyser.smoothingTimeConstant = 0.82;
+
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
     filter.frequency.setValueAtTime(420, ctx.currentTime);
     filter.Q.setValueAtTime(0.7, ctx.currentTime);
 
-    // Subtle slow breathing filter sweep (tanpura resonance shimmer)
     const lfo = ctx.createOscillator();
     const lfoGain = ctx.createGain();
     lfo.type = 'sine';
@@ -62,7 +154,7 @@ export default function AmbientCornerWidget() {
     lfo.connect(lfoGain).connect(filter.frequency);
     lfo.start();
 
-    // Warm D2 / A2 / D3 / F#3 gentle tanpura chord bed with subtle beating detune
+    // Warm D2 / A2 / D3 / A3 tanpura drone bed
     const specs: Array<{ f: number; type: OscillatorType; g: number; detune: number }> = [
       { f: 73.42, type: 'sine', g: 0.42, detune: -2 },
       { f: 73.42, type: 'triangle', g: 0.16, detune: 3 },
@@ -71,7 +163,7 @@ export default function AmbientCornerWidget() {
       { f: 220.0, type: 'sine', g: 0.09, detune: 4 },
     ];
 
-    const oscs = specs.map((spec) => {
+    specs.forEach((spec) => {
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
       osc.type = spec.type;
@@ -80,12 +172,11 @@ export default function AmbientCornerWidget() {
       g.gain.setValueAtTime(spec.g, ctx.currentTime);
       osc.connect(g).connect(filter);
       osc.start();
-      return osc;
     });
 
-    filter.connect(master).connect(ctx.destination);
+    filter.connect(master).connect(analyser).connect(ctx.destination);
     masterGainRef.current = master;
-    nodesRef.current = { oscs, lfo, filter };
+    analyserRef.current = analyser;
     droneRunningRef.current = true;
   }
 
@@ -103,7 +194,6 @@ export default function AmbientCornerWidget() {
     if (!enabledRef.current || duckedRef.current) return;
     const ctx = getSharedAudioContext();
     if (ctx.state === 'suspended') return;
-    // Soft plucked harmonic meend slide mapped to the 4 strings (Sa, Ga, Pa, Ni)
     const freqs = [293.66, 369.99, 440.0, 554.37];
     const targetF = freqs[routeIdx % freqs.length] ?? 293.66;
     const now = ctx.currentTime;
@@ -119,7 +209,7 @@ export default function AmbientCornerWidget() {
     osc.frequency.exponentialRampToValueAtTime(targetF, now + 0.16);
 
     g.gain.setValueAtTime(0, now);
-    g.gain.linearRampToValueAtTime(0.05, now + 0.018);
+    g.gain.linearRampToValueAtTime(0.045, now + 0.018);
     g.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
 
     osc.connect(filter).connect(g).connect(ctx.destination);
@@ -152,8 +242,8 @@ export default function AmbientCornerWidget() {
   }
 
   useEffect(() => {
-    // Restore visual preference from sessionStorage without violating autoplay policy
-    // (AudioContext only starts/resumes on explicit user gesture).
+    drawFrame(false);
+
     let wantsResume = false;
     try {
       wantsResume = sessionStorage.getItem(STORAGE_KEY) === '1';
@@ -191,7 +281,6 @@ export default function AmbientCornerWidget() {
       playSlideChime(idx);
     };
 
-    // If user had ambient enabled earlier in this session, resume smoothly on next gesture
     const onFirstGesture = () => {
       if (wantsResume && !enabledRef.current) {
         wantsResume = false;
@@ -223,37 +312,25 @@ export default function AmbientCornerWidget() {
   }, []);
 
   const isActive = enabled && !ducked;
-  const bars = [0, 1, 2, 3, 4].map((i) => {
-    if (!isActive) return 0.22;
-    const wave =
-      0.5 +
-      0.32 * Math.sin(phase * (1.2 + i * 0.28) + i * 1.15) +
-      0.18 * Math.cos(phase * (0.7 + i * 0.19) + i * 2.3);
-    return Math.max(0.24, Math.min(1, wave));
-  });
 
   return (
     <button
       type="button"
-      className="ambient-widget"
+      className="ambient-disc-btn"
       data-active={isActive ? 'true' : 'false'}
       data-ducked={ducked ? 'true' : 'false'}
       aria-pressed={enabled}
-      aria-label={enabled ? 'Mute ambient studio drone' : 'Play ambient studio drone'}
+      aria-label={enabled ? 'Mute ambient tanpura drone' : 'Play ambient tanpura drone'}
+      title={enabled ? (ducked ? 'Ambient paused during playback' : 'Ambient drone on') : 'Play ambient drone'}
       onClick={toggleAmbient}
     >
-      <span className="ambient-bars" aria-hidden="true">
-        {bars.map((scale, i) => (
-          <span
-            key={i}
-            className="ambient-bar"
-            style={{ transform: `scaleY(${scale.toFixed(3)})` }}
-          />
-        ))}
-      </span>
-      <span className="mono ambient-label">
-        {enabled ? (ducked ? 'Sound · Paused' : 'Sound · On') : 'Sound · Off'}
-      </span>
+      <canvas
+        ref={canvasRef}
+        className="ambient-disc-canvas"
+        width="112"
+        height="112"
+        aria-hidden="true"
+      />
     </button>
   );
 }

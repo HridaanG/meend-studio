@@ -21,7 +21,7 @@ import { SITE } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
-  room?: 'control' | 'live';
+  room?: 'paper' | 'ebony';
   ogImage?: string;
 }
 
@@ -35,7 +35,7 @@ const {
 const pageTitle = title === SITE.name ? `${SITE.name} — ${SITE.city}` : `${title} — ${SITE.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://meend.studio').href;
 const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://meend.studio').href;
-const themeColor = room === 'live' ? '#F3EDE2' : '#0B1020';
+const themeColor = room === 'ebony' ? '#161412' : '#F2EDE3';
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
 
@@ -104,10 +104,10 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
           <span class="topbar-slur" data-header-slur aria-hidden="true">
             <svg viewBox="0 0 64 10" preserveAspectRatio="none" width="64" height="10">
               <path
-                d="M 2 2 C 20 9.5, 44 9.5, 62 2"
+                d="M 2 2 C 20 9, 44 9, 62 2"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.35"
+                stroke-width="1.25"
                 stroke-linecap="round"
               />
             </svg>
@@ -123,7 +123,7 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
     <FourStringRail />
 
     <script>
-      type RoomPolarity = 'control' | 'live';
+      type RoomPolarity = 'paper' | 'ebony';
 
       function normalizeNavPath(path: string): string {
         return path.replace(/\/+$/, '') || '/';
@@ -154,7 +154,7 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
         const navRect = navList.parentElement?.getBoundingClientRect();
         if (activeLink && navRect) {
           const r = (activeLink as HTMLAnchorElement).getBoundingClientRect();
-          slur.style.width = `${Math.max(28, r.width).toFixed(1)}px`;
+          slur.style.width = `${Math.max(24, r.width).toFixed(1)}px`;
           slur.style.transform = `translateX(${(r.left - navRect.left).toFixed(1)}px)`;
           slur.style.opacity = '1';
         } else {
@@ -171,7 +171,7 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
         win.__meendRoomEngineInit = true;
 
         let lastActiveRoom: RoomPolarity =
-          (document.documentElement.dataset.activeRoom as RoomPolarity) || 'control';
+          (document.documentElement.dataset.activeRoom as RoomPolarity) || 'paper';
 
         function applyRoom(room: RoomPolarity) {
           if (document.documentElement.dataset.activeRoom !== room) {
@@ -179,23 +179,23 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
           }
           const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
           if (themeMeta) {
-            themeMeta.setAttribute('content', room === 'live' ? '#F3EDE2' : '#0B1020');
+            themeMeta.setAttribute('content', room === 'ebony' ? '#161412' : '#F2EDE3');
           }
           lastActiveRoom = room;
         }
 
         function resolveCenterRoom(): RoomPolarity {
           const bands = Array.from(
-            document.querySelectorAll<HTMLElement>('section[data-room="control"], section[data-room="live"]')
+            document.querySelectorAll<HTMLElement>('section[data-room="paper"], section[data-room="ebony"]')
           );
           if (bands.length === 0) {
-            return (document.documentElement.dataset.room as RoomPolarity) || 'control';
+            return (document.documentElement.dataset.room as RoomPolarity) || 'paper';
           }
           const midY = window.innerHeight * 0.5;
           for (const band of bands) {
             const rect = band.getBoundingClientRect();
             if (rect.top <= midY && rect.bottom >= midY) {
-              return (band.dataset.room as RoomPolarity) || 'control';
+              return (band.dataset.room as RoomPolarity) || 'paper';
             }
           }
           let closest = bands[0];
@@ -208,7 +208,7 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
               closest = band;
             }
           }
-          return (closest.dataset.room as RoomPolarity) || 'control';
+          return (closest.dataset.room as RoomPolarity) || 'paper';
         }
 
         function observePageBands() {
@@ -218,7 +218,7 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
           }
 
           const bands = Array.from(
-            document.querySelectorAll<HTMLElement>('section[data-room="control"], section[data-room="live"]')
+            document.querySelectorAll<HTMLElement>('section[data-room="paper"], section[data-room="ebony"]')
           );
 
           applyRoom(resolveCenterRoom());
@@ -232,7 +232,7 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
               if (intersecting.length === 0) return;
               const target = intersecting[intersecting.length - 1].target as HTMLElement;
               const nextRoom = target.dataset.room as RoomPolarity | undefined;
-              if (nextRoom === 'control' || nextRoom === 'live') {
+              if (nextRoom === 'paper' || nextRoom === 'ebony') {
                 applyRoom(nextRoom);
               }
             },
@@ -269,11 +269,9 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
     position: fixed;
     top: 0;
     inset-inline: 0;
-    z-index: 50;
+    z-index: var(--z-header);
     background-color: var(--chrome-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--chrome-border);
+    border-bottom: 1px solid var(--chrome-rule);
     transition:
       background-color var(--duration-room) var(--ease-meend),
       border-color var(--duration-room) var(--ease-meend),
@@ -290,7 +288,7 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
   .topbar-wordmark {
     font-family: var(--font-display);
-    font-size: 1.7rem;
+    font-size: 1.75rem;
     line-height: 1;
     letter-spacing: -0.02em;
     color: var(--chrome-ink);
@@ -299,7 +297,11 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
   }
 
   .topbar-wordmark:hover {
-    color: var(--chrome-accent-bright);
+    color: var(--chrome-accent);
+  }
+
+  :global([data-active-room='ebony']) .topbar-wordmark:hover {
+    color: var(--chrome-brass);
   }
 
   .topbar-nav {
@@ -314,7 +316,7 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
     list-style: none;
     display: flex;
     align-items: center;
-    gap: clamp(0.85rem, 2.4vw, 1.85rem);
+    gap: clamp(1rem, 2.6vw, 2.25rem);
   }
 
   .topbar-nav-link {
@@ -322,10 +324,11 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-family: var(--font-body);
-    font-size: 0.875rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
     font-weight: 400;
-    letter-spacing: 0.01em;
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
     color: var(--chrome-muted);
     text-decoration: none;
     transition: color var(--duration-fast) var(--ease-meend);
@@ -336,30 +339,34 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
   }
 
   .topbar-nav-link:focus-visible {
-    outline: 1.5px solid var(--chrome-accent-bright);
+    outline: 1.5px solid var(--chrome-accent);
     outline-offset: 2px;
     border-radius: var(--radius-sm);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .topbar-nav-link:hover {
-      color: var(--chrome-accent-bright);
+      color: var(--chrome-ink);
     }
   }
 
   .topbar-slur {
     position: absolute;
     left: 0;
-    bottom: 6px;
-    height: 10px;
+    bottom: 8px;
+    height: 9px;
     color: var(--chrome-accent);
     pointer-events: none;
     opacity: 0;
     transition:
-      transform 420ms var(--ease-meend),
-      width 420ms var(--ease-meend),
-      opacity 220ms var(--ease-meend),
+      transform 380ms var(--ease-meend),
+      width 380ms var(--ease-meend),
+      opacity 180ms var(--ease-meend),
       color var(--duration-room) var(--ease-meend);
+  }
+
+  :global([data-active-room='ebony']) .topbar-slur {
+    color: var(--chrome-brass);
   }
 
   .topbar-slur svg {
@@ -370,17 +377,13 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
   @media (min-width: 768px) {
     .topbar-inner {
-      padding-right: max(var(--container-gutter), var(--rail-clearance-desktop));
+      padding-right: calc(var(--rail-clearance-desktop) + clamp(24px, 3.5vw, 48px));
     }
   }
 
   @media (max-width: 480px) {
     .topbar-nav-list {
-      gap: 0.85rem;
-    }
-
-    .topbar-nav-link {
-      font-size: 0.8125rem;
+      gap: 0.9rem;
     }
   }
 
