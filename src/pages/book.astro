@@ -1,110 +1,528 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
+import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
 ---
 
-<BaseLayout title="Book" description="Start a conversation or book listening time with Meend." room="control">
+<BaseLayout
+  title="Book"
+  description="Start a session or share a rough demo with Meend. We listen together and typically reply within 48 hours."
+  room="control"
+>
   <main>
-    <section class="test-band first-band" data-room="control" aria-labelledby="book-title">
+    <!-- Band 01 · Inquiry Form + Direct Channels (Control Room / dark) -->
+    <section class="book-band first-band" data-room="control" aria-labelledby="book-title">
       <div class="meend-container">
-        <h1 id="book-title" class="band-title">Book <em>a session</em></h1>
-        <p class="band-copy">
-          Placeholder route anchored to the fourth and finest string (0.85px) for cross-page transition testing. Reach out directly below while the full booking flow is staged.
-        </p>
-        <p class="mono band-meta">04 · Ni · Control Room</p>
+        <div class="book-header">
+          <h1 id="book-title" class="book-title">
+            Start a <em>session.</em>
+          </h1>
+          <p class="book-intro">
+            Tell us where the song stands right now. A rough phone voice memo or private link is more than enough.
+          </p>
+        </div>
+
+        <div class="book-grid">
+          <form class="inquiry-form" data-inquiry-form novalidate>
+            <!-- Honeypot spam trap (invisible to real visitors and screen readers) -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="company_url">Leave this field empty</label>
+              <input id="company_url" name="company_url" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="field-row">
+              <label class="mono field-label" for="inq-name">Name</label>
+              <input
+                id="inq-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Your name or artist project"
+                class="field-input"
+              />
+              <p class="field-error" data-error-for="name" role="alert"></p>
+            </div>
+
+            <div class="field-row">
+              <label class="mono field-label" for="inq-email">Email</label>
+              <input
+                id="inq-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@domain.com"
+                class="field-input"
+              />
+              <p class="field-error" data-error-for="email" role="alert"></p>
+            </div>
+
+            <div class="field-split">
+              <div class="field-row">
+                <label class="mono field-label" for="inq-service">Service Scope</label>
+                <select id="inq-service" name="service" required class="field-input">
+                  {SERVICE_SCOPES.map((scope) => (
+                    <option value={scope}>{scope}</option>
+                  ))}
+                </select>
+                <p class="field-error" data-error-for="service" role="alert"></p>
+              </div>
+
+              <div class="field-row">
+                <label class="mono field-label" for="inq-budget">Budget (Optional)</label>
+                <select id="inq-budget" name="budget" class="field-input">
+                  {BUDGET_OPTIONS.map((opt) => (
+                    <option value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="mono field-label" for="inq-demo">Demo / Reference Link</label>
+              <input
+                id="inq-demo"
+                name="demoLink"
+                type="url"
+                placeholder="https://drive.google.com/... or private SoundCloud link"
+                class="field-input"
+              />
+              <p class="field-error" data-error-for="demoLink" role="alert"></p>
+            </div>
+
+            <div class="field-row">
+              <label class="mono field-label" for="inq-notes">Timeline &amp; Notes</label>
+              <textarea
+                id="inq-notes"
+                name="notes"
+                rows="4"
+                required
+                placeholder="Target release window, references, or what still feels unfinished."
+                class="field-input field-textarea"
+              ></textarea>
+              <p class="field-error" data-error-for="notes" role="alert"></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="mono submit-btn" data-submit-btn>
+                Send note
+              </button>
+              <span class="mono form-hint">Validated via src/lib/inquiry.ts (static stub ready for adapter)</span>
+            </div>
+
+            <div class="confirm-panel" data-confirm-panel hidden aria-live="polite">
+              <p class="confirm-title">Note received &mdash; we&rsquo;ll listen together.</p>
+              <p class="confirm-copy">
+                We typically reply within 48 hours. Reference: <span class="mono" data-confirm-ref></span>.
+              </p>
+              <p class="mono confirm-footnote">
+                v0.5 preview stub: connect an Astro SSR adapter endpoint to deliver emails in v2.
+              </p>
+            </div>
+          </form>
+
+          <aside class="direct-block" aria-labelledby="direct-title">
+            <h2 id="direct-title" class="direct-heading">Direct lines</h2>
+            <p class="direct-promise">
+              We listen together and typically reply within 48 hours.
+            </p>
+
+            <ul class="direct-list">
+              {SITE.contact.map((item) => (
+                <li>
+                  <a class="direct-link" href={item.href}>
+                    <span class="mono direct-label">{item.id === 'instagram' ? 'Instagram DM' : item.label}</span>
+                    <span class="direct-handle">{item.handle}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <p class="mono direct-city">{SITE.city}, {SITE.region} (placeholder location)</p>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section class="test-band alt-band" data-room="live" aria-labelledby="book-contact-title">
-      <div class="meend-container">
-        <h2 id="book-contact-title" class="band-heading">Direct channels</h2>
-        <ul class="book-links">
-          {SITE.contact.map((item) => (
-            <li>
-              <a class="book-link" href={item.href}>
-                <span class="mono book-label">{item.label}</span>
-                <span class="book-handle">{item.handle}</span>
-              </a>
-            </li>
-          ))}
+    <!-- Band 02 · Expectations (Live Room / light) -->
+    <section class="book-band live-band" data-room="live" aria-labelledby="prep-title">
+      <div class="meend-container prep-inner">
+        <h2 id="prep-title" class="prep-heading">Before you write</h2>
+        <ul class="prep-list">
+          <li>
+            <span class="mono prep-num">01</span>
+            <span>Rough is welcome. A voice memo hummed into a kitchen wall tells us more than a polished deck.</span>
+          </li>
+          <li>
+            <span class="mono prep-num">02</span>
+            <span>Honest timelines help. Mention any fixed release dates or film lock windows upfront.</span>
+          </li>
+          <li>
+            <span class="mono prep-num">03</span>
+            <span>One or two references beat ten. Name a record whose space or vocal intimacy feels close.</span>
+          </li>
         </ul>
-        <p class="mono band-meta">Live Room · Contact placeholders</p>
+        <a class="prep-work-link" href="/work">Listen to the ledger first &rarr;</a>
       </div>
     </section>
   </main>
 </BaseLayout>
 
 <style>
-  .test-band {
+  .book-band {
     background-color: var(--bg);
     color: var(--ink);
-    min-height: 76svh;
-    display: flex;
-    align-items: center;
-    padding-block: var(--space-16);
+    padding-top: clamp(4.5rem, 9vw, 7rem);
+    padding-bottom: clamp(4.5rem, 9vw, 7rem);
   }
 
-  .first-band {
-    padding-top: calc(var(--header-height) + var(--space-16));
-    min-height: 82svh;
+  .book-band.first-band {
+    padding-top: calc(var(--header-height) + var(--space-12));
   }
 
-  .alt-band {
+  .live-band {
     border-top: 1px solid var(--border);
   }
 
-  .band-meta {
-    color: var(--muted);
-    margin-top: var(--space-6);
+  .book-header {
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--border);
   }
 
-  .band-title {
-    font-size: var(--text-display);
-    line-height: var(--leading-display);
+  .book-title {
+    font-size: clamp(2.8rem, 6vw, 5.25rem);
+    line-height: 0.96;
   }
 
-  .band-title em {
+  .book-title em {
     color: var(--accent);
   }
 
-  .band-heading {
-    font-size: var(--text-h1);
-  }
-
-  .band-copy {
+  .book-intro {
     margin-top: var(--space-4);
     color: var(--muted);
-    max-width: 56ch;
+    max-width: 50ch;
   }
 
-  .book-links {
+  .book-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.75fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+    margin-top: var(--space-10);
+  }
+
+  .inquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .field-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .field-label {
+    color: var(--muted);
+  }
+
+  .field-input {
+    appearance: none;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 0.65rem 0;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: border-color var(--duration-fast) var(--ease-meend);
+  }
+
+  select.field-input option {
+    background-color: #141311;
+    color: #ECE8DF;
+  }
+
+  .field-input::placeholder {
+    color: var(--muted);
+    opacity: 0.7;
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+  }
+
+  .field-textarea {
+    resize: vertical;
+    min-height: 5.5rem;
+    line-height: 1.55;
+  }
+
+  .field-error {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--accent);
+    min-height: 0;
+  }
+
+  .field-error:empty {
+    display: none;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    padding-top: var(--space-2);
+  }
+
+  .submit-btn {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    padding: 0.6rem 1.6rem;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-meend),
+      color var(--duration-fast) var(--ease-meend),
+      transform 140ms var(--ease-meend);
+  }
+
+  .submit-btn:active {
+    transform: scale(0.97);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.55;
+    cursor: wait;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .submit-btn:hover:not(:disabled) {
+      background-color: rgba(194, 162, 109, 0.14);
+      color: var(--accent);
+    }
+  }
+
+  .form-hint {
+    color: var(--muted);
+    font-size: 0.6875rem;
+  }
+
+  .confirm-panel {
+    margin-top: var(--space-2);
+    padding: var(--space-6);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-elevated);
+  }
+
+  .confirm-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--ink);
+  }
+
+  .confirm-copy {
+    margin-top: var(--space-2);
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .confirm-footnote {
+    margin-top: var(--space-3);
+    font-size: 0.6875rem;
+    color: var(--muted);
+  }
+
+  /* Direct Contact Block */
+  .direct-block {
+    padding-top: var(--space-2);
+  }
+
+  .direct-heading {
+    font-size: 2rem;
+  }
+
+  .direct-promise {
+    margin-top: var(--space-3);
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .direct-list {
     margin: var(--space-8) 0 0;
     padding: 0;
     list-style: none;
-    max-width: 34rem;
+    border-top: 1px solid var(--border);
   }
 
-  .book-link {
+  .direct-link {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
+    flex-direction: column;
+    gap: 0.15rem;
     padding-block: var(--space-4);
     border-bottom: 1px solid var(--border);
     text-decoration: none;
   }
 
-  .book-link:hover .book-handle {
+  .direct-link:hover .direct-handle {
     color: var(--accent);
   }
 
-  .book-label {
+  .direct-label {
     color: var(--muted);
   }
 
-  .book-handle {
+  .direct-handle {
     font-family: var(--font-display);
     font-size: 1.5rem;
+    color: var(--ink);
     transition: color var(--duration-fast) var(--ease-meend);
   }
+
+  .direct-city {
+    margin-top: var(--space-6);
+    color: var(--muted);
+  }
+
+  /* Band 02 Expectations */
+  .prep-heading {
+    font-size: var(--text-h1);
+  }
+
+  .prep-list {
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 48rem;
+  }
+
+  .prep-list li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+
+  .prep-num {
+    color: var(--accent);
+  }
+
+  .prep-work-link {
+    display: inline-block;
+    margin-top: var(--space-8);
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+  }
+
+  @media (max-width: 900px) {
+    .book-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .field-split {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
+
+<script>
+  import { submitInquiryStub, validateInquiry } from '../lib/inquiry';
+
+  function bindBookingForm() {
+    const form = document.querySelector<HTMLFormElement>('[data-inquiry-form]');
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = 'true';
+
+    const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+    const confirmPanel = form.querySelector<HTMLElement>('[data-confirm-panel]');
+    const confirmRef = form.querySelector<HTMLElement>('[data-confirm-ref]');
+
+    function clearErrors() {
+      form!.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => {
+        el.textContent = '';
+      });
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearErrors();
+      if (confirmPanel) confirmPanel.hidden = true;
+
+      const data = new FormData(form);
+      const result = validateInquiry({
+        name: String(data.get('name') ?? ''),
+        email: String(data.get('email') ?? ''),
+        service: String(data.get('service') ?? ''),
+        demoLink: String(data.get('demoLink') ?? ''),
+        budget: String(data.get('budget') ?? ''),
+        notes: String(data.get('notes') ?? ''),
+        honeypot: String(data.get('company_url') ?? ''),
+      });
+
+      if (result.isSpam) {
+        form.reset();
+        return;
+      }
+
+      if (!result.ok) {
+        Object.entries(result.errors).forEach(([field, msg]) => {
+          const errEl = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+          if (errEl && msg) errEl.textContent = msg;
+        });
+        const firstErr = Object.keys(result.errors)[0];
+        form.querySelector<HTMLElement>(`[name="${firstErr}"]`)?.focus();
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+      }
+
+      try {
+        const res = await submitInquiryStub(result.sanitized);
+        form.reset();
+        if (confirmRef) confirmRef.textContent = res.referenceId;
+        if (confirmPanel) confirmPanel.hidden = false;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send note';
+        }
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', bindBookingForm);
+</script>

@@ -46,7 +46,7 @@
   --container-gutter: clamp(1.25rem, 4vw, 3rem);
   --measure-body: 66ch;
   --header-height: 3.5rem;
-  --rail-clearance-desktop: 4.5rem;
+  --rail-clearance-desktop: 6rem;
   /* Reserve bottom clearance for mobile 4-string bar (and future v0.4 audio bar) */
   --audio-bar-clearance: 1rem;
   --mobile-nav-clearance: 7rem;

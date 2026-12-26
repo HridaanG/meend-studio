@@ -1,0 +1,517 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const tracks = (await getCollection('tracks')).sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  return b.data.year - a.data.year;
+});
+
+const originLabels = {
+  catalog: 'Catalog',
+  study: 'Study',
+  wip: 'WIP',
+} as const;
+
+const filters = [
+  { key: 'all', label: 'All' },
+  { key: 'catalog', label: 'Catalog' },
+  { key: 'study', label: 'Studies' },
+  { key: 'wip', label: 'WIP' },
+] as const;
+
+const firstTrack = tracks[0];
+---
+
+<BaseLayout
+  title="Work"
+  description="Filterable listening ledger of solo catalog releases, studies, and in-progress sessions at Meend."
+  room="control"
+>
+  <main>
+    <section class="work-band first-band" data-room="control" aria-labelledby="work-title">
+      <div class="meend-container">
+        <div class="work-header">
+          <div>
+            <h1 id="work-title" class="work-title">Work <em>ledger</em></h1>
+            <p class="work-intro">
+              Solo releases from Kabir&rsquo;s catalog, university-room studies from Aarav, and early shared sketches &mdash; labeled honestly.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter tracks by origin">
+            {filters.map((f, i) => (
+              <button
+                type="button"
+                class="mono filter-btn"
+                data-filter-btn={f.key}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {f.label}
+              </button>
+            ))}
+            <span class="mono filter-count" aria-live="polite" data-filter-count>
+              {tracks.length} entries
+            </span>
+          </div>
+        </div>
+
+        <div class="work-split">
+          <div class="ledger-col">
+            <ul class="work-list" data-work-list>
+              {tracks.map((track, idx) => {
+                const num = String(idx + 1).padStart(2, '0');
+                return (
+                  <li
+                    class="work-row"
+                    data-origin={track.data.originTag}
+                    data-preview-cover={track.data.coverImage}
+                    data-preview-title={track.data.title}
+                    data-preview-meta={`${track.data.bpm} BPM · ${track.data.keyOrMood}`}
+                    data-preview-credit={track.data.producerCredit}
+                    data-preview-note={track.data.linerNote}
+                  >
+                    <a class="work-row-link" href={`/work/${track.id}`}>
+                      <span class="mono work-idx">{idx % 2 === 1 ? `·${num}` : `${num}·`}</span>
+                      <span class="work-title-cell">
+                        <span
+                          class="work-track-name"
+                          transition:name={`title-${track.id}`}
+                        >
+                          {track.data.title}
+                        </span>
+                        <span class="work-track-artist">{track.data.artist}</span>
+                      </span>
+                      <span class="mono work-origin" data-origin={track.data.originTag}>
+                        {originLabels[track.data.originTag]}
+                      </span>
+                      <span class="mono work-year">{track.data.year}</span>
+                      <span class="mono work-dur">{track.data.duration}</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      class="mono work-play"
+                      data-work-play={track.id}
+                      data-track-title={track.data.title}
+                      data-track-artist={track.data.artist}
+                      data-track-origin={track.data.originTag}
+                      data-track-audio={track.data.audioClip}
+                      aria-label={`Play ${track.data.title}`}
+                    >
+                      Play
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <aside class="preview-pane" aria-label="Selected release sleeve preview">
+            <div class="preview-sticky" data-preview-pane>
+              <div class="meend-photo preview-sleeve">
+                <img
+                  src={firstTrack.data.coverImage}
+                  alt={`${firstTrack.data.title} cover preview`}
+                  width="320"
+                  height="320"
+                  data-preview-img
+                />
+              </div>
+              <p class="preview-title" data-preview-title-out>{firstTrack.data.title}</p>
+              <p class="mono preview-meta" data-preview-meta-out>
+                {firstTrack.data.bpm} BPM · {firstTrack.data.keyOrMood}
+              </p>
+              <p class="preview-credit" data-preview-credit-out>
+                Produced by {firstTrack.data.producerCredit}
+              </p>
+              <p class="preview-note" data-preview-note-out>{firstTrack.data.linerNote}</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-band live-band" data-room="live" aria-labelledby="work-bridge-title">
+      <div class="meend-container bridge-inner">
+        <div>
+          <h2 id="work-bridge-title" class="bridge-heading">
+            Hear how a track <em>settles.</em>
+          </h2>
+          <p class="bridge-copy">
+            Open any entry above for its full credit block, arrangement map, and interactive Sketch \ Final or stem isolation controls where stems exist.
+          </p>
+        </div>
+        <a class="bridge-link" href="/book">Bring a rough demo &rarr;</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .work-band {
+    background-color: var(--bg);
+    color: var(--ink);
+    padding-top: clamp(4.5rem, 9vw, 7rem);
+    padding-bottom: clamp(4.5rem, 9vw, 7rem);
+  }
+
+  .work-band.first-band {
+    padding-top: calc(var(--header-height) + var(--space-12));
+    min-height: 88svh;
+  }
+
+  .live-band {
+    border-top: 1px solid var(--border);
+  }
+
+  .work-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-8);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .work-title {
+    font-size: clamp(2.8rem, 6vw, 5.25rem);
+    line-height: 0.96;
+  }
+
+  .work-title em,
+  .bridge-heading em {
+    color: var(--accent);
+  }
+
+  .work-intro {
+    margin-top: var(--space-4);
+    color: var(--muted);
+    max-width: 48ch;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .filter-btn {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 1.5px solid transparent;
+    padding: 0.25rem 0.1rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      color var(--duration-fast) var(--ease-meend),
+      border-color var(--duration-fast) var(--ease-meend);
+  }
+
+  .filter-btn[aria-pressed='true'] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .filter-btn:hover {
+      color: var(--ink);
+    }
+  }
+
+  .filter-count {
+    color: var(--muted);
+    margin-left: var(--space-2);
+  }
+
+  .work-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+    margin-top: var(--space-6);
+  }
+
+  .work-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .work-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-4);
+    border-bottom: 1px solid var(--border);
+    transition: border-color var(--duration-fast) var(--ease-meend);
+  }
+
+  .work-row[hidden] {
+    display: none;
+  }
+
+  .work-row-link {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    text-decoration: none;
+    min-width: 0;
+  }
+
+  .work-row-link:hover .work-track-name {
+    color: var(--accent);
+  }
+
+  .work-idx {
+    color: var(--muted);
+  }
+
+  .work-title-cell {
+    min-width: 0;
+  }
+
+  .work-track-name {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    line-height: 1.15;
+    color: var(--ink);
+    transition: color var(--duration-fast) var(--ease-meend);
+  }
+
+  .work-track-artist {
+    display: block;
+    font-size: var(--text-small);
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+
+  .work-origin {
+    display: inline-block;
+    padding: 0.12rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .work-origin[data-origin='study'] {
+    color: var(--ink);
+  }
+
+  .work-origin[data-origin='wip'] {
+    color: var(--muted);
+    border-style: dashed;
+  }
+
+  .work-year,
+  .work-dur {
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .work-play {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    padding: 0.25rem 0.7rem;
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-meend),
+      color var(--duration-fast) var(--ease-meend);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .work-play:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+
+  /* Calm sticky preview pane on desktop */
+  .preview-pane {
+    position: relative;
+  }
+
+  .preview-sticky {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-8));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .preview-sleeve {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .preview-sleeve img {
+    transition: opacity 220ms var(--ease-meend);
+  }
+
+  .preview-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.15;
+    margin-top: var(--space-2);
+  }
+
+  .preview-meta {
+    color: var(--accent);
+  }
+
+  .preview-credit {
+    font-size: var(--text-small);
+    color: var(--ink);
+  }
+
+  .preview-note {
+    font-size: var(--text-small);
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .bridge-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .bridge-heading {
+    font-size: var(--text-h1);
+  }
+
+  .bridge-copy {
+    margin-top: var(--space-3);
+    color: var(--muted);
+    max-width: 50ch;
+  }
+
+  .bridge-link {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+  }
+
+  @media (max-width: 1024px) {
+    .work-split {
+      grid-template-columns: 1fr;
+    }
+
+    .preview-pane {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .work-row-link {
+      grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+      gap: 0.5rem 0.65rem;
+      padding-block: var(--space-4);
+    }
+
+    .work-year {
+      display: none;
+    }
+
+    .work-origin {
+      grid-column: 2;
+      justify-self: start;
+    }
+
+    .work-dur {
+      grid-column: 3;
+      grid-row: 1;
+      font-size: 0.7rem;
+    }
+  }
+</style>
+
+<script>
+  function initWorkLedger() {
+    const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]'));
+    const rows = Array.from(document.querySelectorAll<HTMLLIElement>('.work-row'));
+    const countEl = document.querySelector<HTMLElement>('[data-filter-count]');
+
+    const previewImg = document.querySelector<HTMLImageElement>('[data-preview-img]');
+    const previewTitle = document.querySelector<HTMLElement>('[data-preview-title-out]');
+    const previewMeta = document.querySelector<HTMLElement>('[data-preview-meta-out]');
+    const previewCredit = document.querySelector<HTMLElement>('[data-preview-credit-out]');
+    const previewNote = document.querySelector<HTMLElement>('[data-preview-note-out]');
+
+    function updatePreview(row: HTMLLIElement) {
+      if (!previewImg) return;
+      const nextSrc = row.dataset.previewCover ?? '';
+      if (nextSrc && previewImg.getAttribute('src') !== nextSrc) {
+        previewImg.setAttribute('src', nextSrc);
+        previewImg.setAttribute('alt', `${row.dataset.previewTitle ?? 'Track'} cover preview`);
+      }
+      if (previewTitle) previewTitle.textContent = row.dataset.previewTitle ?? '';
+      if (previewMeta) previewMeta.textContent = row.dataset.previewMeta ?? '';
+      if (previewCredit) previewCredit.textContent = `Produced by ${row.dataset.previewCredit ?? ''}`;
+      if (previewNote) previewNote.textContent = row.dataset.previewNote ?? '';
+    }
+
+    filterBtns.forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.filterBtn ?? 'all';
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        let visible = 0;
+        let firstVisible: HTMLLIElement | null = null;
+        rows.forEach((row) => {
+          const match = key === 'all' || row.dataset.origin === key;
+          row.hidden = !match;
+          if (match) {
+            visible++;
+            if (!firstVisible) firstVisible = row;
+          }
+        });
+        if (countEl) countEl.textContent = `${visible} ${visible === 1 ? 'entry' : 'entries'}`;
+        if (firstVisible) updatePreview(firstVisible);
+      });
+    });
+
+    rows.forEach((row) => {
+      if (row.dataset.hoverBound) return;
+      row.dataset.hoverBound = 'true';
+      row.addEventListener('pointerenter', () => updatePreview(row));
+      row.addEventListener('focusin', () => updatePreview(row));
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-work-play]').forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        window.dispatchEvent(
+          new CustomEvent('meend:play-track', {
+            detail: {
+              id: btn.dataset.workPlay ?? '',
+              title: btn.dataset.trackTitle ?? '',
+              subtitle: btn.dataset.trackArtist ?? '',
+              originTag: btn.dataset.trackOrigin ?? '',
+              audioUrl: btn.dataset.trackAudio ?? '',
+            },
+          })
+        );
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initWorkLedger);
+</script>

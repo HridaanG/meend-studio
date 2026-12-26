@@ -1,0 +1,448 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArrangementMap from '../../components/ArrangementMap';
+import ABToggle from '../../components/ABToggle';
+import StemSoloBar from '../../components/StemSoloBar';
+
+export async function getStaticPaths() {
+  const tracks = (await getCollection('tracks')).sort((a, b) => {
+    if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+    return b.data.year - a.data.year;
+  });
+
+  return tracks.map((track, idx) => ({
+    params: { slug: track.id },
+    props: {
+      track,
+      prevTrack: tracks[(idx - 1 + tracks.length) % tracks.length],
+      nextTrack: tracks[(idx + 1) % tracks.length],
+    },
+  }));
+}
+
+const { track, prevTrack, nextTrack } = Astro.props;
+
+const originLabels = {
+  catalog: 'Catalog',
+  study: 'Study',
+  wip: 'WIP',
+} as const;
+
+function formatRoles(roles: string[]): string {
+  return roles.reduce((acc, role, i) => {
+    if (i === 0) return role;
+    return `${acc}${i % 2 === 1 ? ' / ' : ' \\ '}${role}`;
+  }, '');
+}
+---
+
+<BaseLayout title={track.data.title} description={track.data.linerNote} room="control">
+  <main>
+    <!-- Band 01 · Liner Note Header & Credit Block (Control Room / dark) -->
+    <section class="case-band first-band" data-room="control" aria-labelledby="case-title">
+      <div class="meend-container">
+        <a class="mono back-link" href="/work">&larr; Work ledger</a>
+
+        <div class="case-hero">
+          <div class="meend-photo case-sleeve" transition:name={`sleeve-${track.id}`}>
+            <img
+              src={track.data.coverImage}
+              alt={`${track.data.title} cover artwork`}
+              width="420"
+              height="420"
+            />
+          </div>
+
+          <div class="case-info">
+            <h1 id="case-title" class="case-title" transition:name={`title-${track.id}`}>
+              {track.data.title}
+            </h1>
+            <p class="case-liner">{track.data.linerNote}</p>
+
+            <!-- Crisp credit block (Father/DaHouse liner-note grammar) -->
+            <dl class="credit-block">
+              <div>
+                <dt class="mono">Artist</dt>
+                <dd>{track.data.artist}</dd>
+              </div>
+              <div>
+                <dt class="mono">Origin</dt>
+                <dd class="mono accent-val">{originLabels[track.data.originTag]}</dd>
+              </div>
+              <div>
+                <dt class="mono">Producer</dt>
+                <dd>{track.data.producerCredit}</dd>
+              </div>
+              <div>
+                <dt class="mono">Roles</dt>
+                <dd>{formatRoles(track.data.roleCredits)}</dd>
+              </div>
+              <div>
+                <dt class="mono">BPM / Key</dt>
+                <dd class="mono">{track.data.bpm} BPM · {track.data.keyOrMood}</dd>
+              </div>
+              <div>
+                <dt class="mono">Year</dt>
+                <dd class="mono">{track.data.year}</dd>
+              </div>
+            </dl>
+
+            <div class="case-actions">
+              <button
+                type="button"
+                class="mono case-play-btn"
+                data-case-play={track.id}
+                data-track-title={track.data.title}
+                data-track-artist={track.data.artist}
+                data-track-origin={track.data.originTag}
+                data-track-audio={track.data.audioClip}
+              >
+                <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                  <path d="M 2 1.2 L 10.6 6 L 2 10.8 Z" fill="currentColor" />
+                </svg>
+                <span>Play clip · {track.data.duration}</span>
+              </button>
+
+              {track.data.externalUrl && (
+                <a class="mono stream-link" href={track.data.externalUrl} target="_blank" rel="noreferrer">
+                  Listen externally &rarr;
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 02 · Arrangement Map & Interactive Craft Proof (Live Room / light) -->
+    <section class="case-band live-band" data-room="live" aria-label="Arrangement map and listening tools">
+      <div class="meend-container case-tools">
+        <ArrangementMap
+          client:visible
+          trackId={track.id}
+          title={track.data.title}
+          artist={track.data.artist}
+          originTag={track.data.originTag}
+          audioUrl={track.data.audioClip}
+          sections={track.data.arrangementMap}
+        />
+
+        {track.data.abPair && (
+          <ABToggle
+            client:visible
+            title={`${track.data.title} — Sketch \\ Final`}
+            sketchUrl={track.data.abPair.sketchClip}
+            finalUrl={track.data.abPair.finalClip}
+          />
+        )}
+
+        {track.data.stems && track.data.stems.length > 0 && (
+          <StemSoloBar
+            client:visible
+            title={`${track.data.title} — Stems`}
+            stems={track.data.stems}
+          />
+        )}
+
+        <nav class="case-pager" aria-label="Adjacent releases">
+          <a class="pager-link" href={`/work/${prevTrack.id}`}>
+            <span class="mono pager-dir">&larr; Previous</span>
+            <span class="pager-title">{prevTrack.data.title}</span>
+          </a>
+          <a class="pager-link pager-next" href={`/work/${nextTrack.id}`}>
+            <span class="mono pager-dir">Next &rarr;</span>
+            <span class="pager-title">{nextTrack.data.title}</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .case-band {
+    background-color: var(--bg);
+    color: var(--ink);
+    padding-top: clamp(4rem, 8vw, 6.5rem);
+    padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .case-band.first-band {
+    padding-top: calc(var(--header-height) + var(--space-12));
+  }
+
+  .live-band {
+    border-top: 1px solid var(--border);
+  }
+
+  .back-link {
+    display: inline-block;
+    color: var(--muted);
+    text-decoration-color: var(--border);
+    margin-bottom: var(--space-8);
+  }
+
+  .case-hero {
+    display: grid;
+    grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .case-sleeve {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .case-title {
+    font-size: clamp(2.6rem, 5.5vw, 4.75rem);
+    line-height: 0.98;
+  }
+
+  .case-liner {
+    margin-top: var(--space-4);
+    font-size: 1.0625rem;
+    color: var(--muted);
+    max-width: 54ch;
+  }
+
+  .credit-block {
+    margin: var(--space-8) 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+  }
+
+  .credit-block > div {
+    padding: var(--space-3) var(--space-4) var(--space-3) 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .credit-block dt {
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .credit-block dd {
+    margin: 0;
+    font-size: var(--text-small);
+    color: var(--ink);
+  }
+
+  .accent-val {
+    color: var(--accent) !important;
+  }
+
+  .case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+  }
+
+  .case-play-btn {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    padding: 0.5rem 1.15rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-meend),
+      color var(--duration-fast) var(--ease-meend),
+      transform 140ms var(--ease-meend);
+  }
+
+  .case-play-btn:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .case-play-btn:hover {
+      background-color: rgba(194, 162, 109, 0.14);
+      color: var(--accent);
+    }
+  }
+
+  .stream-link {
+    color: var(--muted);
+    text-decoration-color: var(--border);
+  }
+
+  .case-tools {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  /* Arrangement Map */
+  :global(.arrangement-map) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  :global(.arr-head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  :global(.arr-title) {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.08;
+  }
+
+  :global(.arr-sub) {
+    margin-top: 0.25rem;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  :global(.arr-svg) {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  :global(.arr-axis) {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  :global(.arr-divider) {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  :global(.arr-zone) {
+    fill: transparent;
+    transition: fill var(--duration-fast) var(--ease-meend);
+  }
+
+  :global(.arr-zone.is-active) {
+    fill: rgba(140, 107, 55, 0.08);
+  }
+
+  :global(.arr-contour) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-opacity: 0.28;
+    stroke-width: 1.1;
+  }
+
+  :global(.arr-contour.is-active) {
+    stroke: var(--accent);
+    stroke-opacity: 1;
+    stroke-width: 1.5;
+  }
+
+  :global(.arr-label) {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  :global(.arr-label.is-active) {
+    fill: var(--ink);
+    font-weight: 500;
+  }
+
+  :global(.arr-playhead) {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
+  :global(.arr-playhead-dot) {
+    fill: var(--accent);
+    stroke: var(--bg);
+    stroke-width: 1.5;
+  }
+
+  /* Adjacent release pager */
+  .case-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--border);
+  }
+
+  .pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-decoration: none;
+  }
+
+  .pager-next {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .pager-dir {
+    color: var(--muted);
+  }
+
+  .pager-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--ink);
+    transition: color var(--duration-fast) var(--ease-meend);
+  }
+
+  .pager-link:hover .pager-title {
+    color: var(--accent);
+  }
+
+  @media (max-width: 767px) {
+    .case-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .case-sleeve {
+      max-width: 16rem;
+    }
+
+    .credit-block {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  function bindCasePlay() {
+    const btn = document.querySelector<HTMLButtonElement>('[data-case-play]');
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', () => {
+      window.dispatchEvent(
+        new CustomEvent('meend:play-track', {
+          detail: {
+            id: btn.dataset.casePlay ?? '',
+            title: btn.dataset.trackTitle ?? '',
+            subtitle: btn.dataset.trackArtist ?? '',
+            originTag: btn.dataset.trackOrigin ?? '',
+            audioUrl: btn.dataset.trackAudio ?? '',
+          },
+        })
+      );
+    });
+  }
+
+  document.addEventListener('astro:page-load', bindCasePlay);
+</script>

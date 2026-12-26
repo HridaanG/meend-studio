@@ -1,81 +1,509 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const founders = (await getCollection('founders')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const listeningNotes = await getCollection('listeningNotes');
+
+const capabilities = [
+  {
+    index: '01',
+    title: 'Full Record Production',
+    outcome: 'Shaping a voice memo or chord loop into a finished arrangement built around your phrasing and dynamics.',
+  },
+  {
+    index: '02',
+    title: 'Demo-to-Master Finishing',
+    outcome: 'Tightening pacing, low-end clarity, and transitions on promising self-recorded demos without losing their first-take spirit.',
+  },
+  {
+    index: '03',
+    title: 'Mixing & Vocal Production',
+    outcome: 'Vocal-forward depth and honest translation across earbuds, car speakers, and small rooms.',
+  },
+  {
+    index: '04',
+    title: 'Custom Score & Sonic Design',
+    outcome: 'Restrained original beds, tactile textures, and motif writing for independent film, essays, and brand work.',
+  },
+] as const;
+
+const workflowSteps = [
+  { num: '01', label: 'Voice note / brief', note: 'Share a raw take, lyric, or mood reference.' },
+  { num: '02', label: 'Palette & sketch', note: 'We answer with one honest tonal direction.' },
+  { num: '03', label: 'Joint session', note: 'Arrange, cut vocals, and refine side by side.' },
+  { num: '04', label: 'Print & stems', note: 'Mastered delivery plus clean archived stems.' },
+] as const;
 ---
 
-<BaseLayout title="Studio" description="Two producers, complementary ears, and a quiet room." room="live">
+<BaseLayout
+  title="Studio"
+  description="Two complementary producers, sound-first capabilities, and a calm hybrid workflow at Meend."
+  room="control"
+>
   <main>
-    <section class="test-band first-band" data-room="live" aria-labelledby="studio-title">
-      <div class="meend-container">
-        <h1 id="studio-title" class="band-title">Studio <em>ethos</em></h1>
-        <p class="band-copy">
-          Placeholder route opening directly on Live Room polarity to verify cross-route chrome inversion as the bead arcs onto the third string.
+    <!-- Band 01 · Intro (Control Room / dark) -->
+    <section class="studio-band first-band" data-room="control" aria-labelledby="studio-title">
+      <div class="meend-container intro-inner">
+        <h1 id="studio-title" class="studio-title">
+          Two ears,<br /><em>one room.</em>
+        </h1>
+        <p class="studio-lead">
+          No rack-unit gallery and no borrowed credits. Meend pairs one producer&rsquo;s released solo discipline with another&rsquo;s restless sketch desk &mdash; focused on how a record actually feels when the lights are off.
         </p>
-        <p class="mono band-meta">03 · Pa · Live Room</p>
       </div>
     </section>
 
-    <section class="test-band alt-band" data-room="control" aria-labelledby="studio-desk-title">
+    <!-- Band 02 · The Duo (Live Room / light) -->
+    <section class="studio-band live-band" data-room="live" aria-labelledby="duo-title">
       <div class="meend-container">
-        <h2 id="studio-desk-title" class="band-heading">Two ears, zero gear posturing</h2>
-        <p class="band-copy">
-          Scrolling into this dark band inverts the persistent top bar, rail strings, and brass bead back to Control Room tokens over 600ms.
-        </p>
-        <p class="mono band-meta">Control Room · Polarity flip check</p>
+        <div class="band-head">
+          <h2 id="duo-title" class="band-heading">The Duo</h2>
+          <span class="mono muted-text">Zero joint releases yet · Building first slate</span>
+        </div>
+
+        <div class="duo-grid">
+          {founders.map((founder, i) => (
+            <article class="duo-card">
+              <figure class="meend-photo duo-photo">
+                <img
+                  src={founder.data.photo}
+                  alt={`${founder.data.name} portrait`}
+                  width="360"
+                  height="450"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="duo-copy">
+                <div class="duo-title-row">
+                  <h3>{founder.data.name}</h3>
+                  <span class="mono duo-edge">{founder.data.edgeTag}</span>
+                </div>
+                <p class="duo-role">{founder.data.role}</p>
+                <p class="duo-bio">{founder.data.bio}</p>
+                <div class="duo-foot">
+                  <span class="mono muted-text">
+                    {i === 0 ? 'Finishes records without sanding them flat.' : 'Finds unexpected turns before structure locks.'}
+                  </span>
+                  <a class="mono duo-link" href={founder.data.externalLink} target="_blank" rel="noreferrer">
+                    Profile &rarr;
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
-    <section class="test-band alt-band" data-room="live" aria-labelledby="studio-notes-title">
+    <!-- Band 03 · Capabilities (Control Room / dark) -->
+    <section class="studio-band" data-room="control" aria-labelledby="cap-title">
       <div class="meend-container">
-        <h2 id="studio-notes-title" class="band-heading">Listening notes &amp; lineage</h2>
-        <p class="band-copy">
-          A shared shelf of records that teach restraint, phrasing, and low-end space.
+        <div class="band-head">
+          <h2 id="cap-title" class="band-heading">Capabilities</h2>
+          <span class="mono muted-text">Sound outcomes, not plugin lists</span>
+        </div>
+
+        <div class="cap-grid">
+          {capabilities.map((cap) => (
+            <article class="cap-item">
+              <span class="mono cap-idx">{cap.index}</span>
+              <h3 class="cap-name">{cap.title}</h3>
+              <p class="cap-outcome">{cap.outcome}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 04 · How We Work (Live Room / light) -->
+    <section class="studio-band live-band" data-room="live" aria-labelledby="workflow-title">
+      <div class="meend-container">
+        <div class="band-head">
+          <h2 id="workflow-title" class="band-heading">How We Work</h2>
+          <span class="mono muted-text">Four calm stages</span>
+        </div>
+
+        <svg
+          class="workflow-svg"
+          viewBox="0 0 920 120"
+          role="img"
+          aria-label="Four-step workflow: Voice note or brief, Palette and sketch, Joint session, Print and stems"
+        >
+          <!-- Baseline hairline -->
+          <line x1="60" y1="62" x2="860" y2="62" class="wf-line" />
+          <!-- Bhatkhande-style arc connectors between steps -->
+          <path d="M 60 62 Q 193 20 326 62" class="wf-arc" />
+          <path d="M 326 62 Q 460 104 593 62" class="wf-arc" />
+          <path d="M 593 62 Q 726 20 860 62" class="wf-arc" />
+          {[60, 326, 593, 860].map((cx, idx) => (
+            <g>
+              <circle cx={cx} cy="62" r="6" class="wf-node-ring" />
+              <circle cx={cx} cy="62" r="3" class="wf-node" />
+              <text x={cx} y="96" text-anchor="middle" class="wf-label">
+                {String(idx + 1).padStart(2, '0')} · {workflowSteps[idx].label}
+              </text>
+            </g>
+          ))}
+        </svg>
+
+        <ol class="workflow-list">
+          {workflowSteps.map((step) => (
+            <li class="workflow-item">
+              <span class="mono wf-item-num">{step.num}</span>
+              <span class="wf-item-label">{step.label}</span>
+              <span class="wf-item-note">{step.note}</span>
+            </li>
+          ))}
+        </ol>
+
+        <p class="hybrid-note">
+          Lean hybrid workflow &mdash; we work between both desks and book trusted live session musicians only when the song genuinely calls for real wood, breath, or strings.
         </p>
-        <p class="mono band-meta">Live Room · Return check</p>
+      </div>
+    </section>
+
+    <!-- Band 05 · Listening Notes (Control Room / dark) -->
+    <section class="studio-band notes-band" data-room="control" aria-labelledby="notes-title">
+      <div class="meend-container">
+        <details class="notes-drawer" open>
+          <summary class="notes-summary">
+            <h2 id="notes-title" class="band-heading">Listening Notes</h2>
+            <span class="mono muted-text">Active references shaping our ear</span>
+          </summary>
+
+          <ul class="notes-list">
+            {listeningNotes.map((entry) => (
+              <li class="note-row">
+                <a class="note-title" href={entry.data.url} target="_blank" rel="noreferrer">
+                  {entry.data.title}
+                </a>
+                <span class="note-artist">{entry.data.artist}</span>
+                <span class="note-copy">{entry.data.note}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </section>
   </main>
 </BaseLayout>
 
 <style>
-  .test-band {
+  .studio-band {
     background-color: var(--bg);
     color: var(--ink);
-    min-height: 76svh;
-    display: flex;
-    align-items: center;
-    padding-block: var(--space-16);
+    padding-top: clamp(4.5rem, 9vw, 7.5rem);
+    padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
   }
 
-  .first-band {
+  .studio-band.first-band {
     padding-top: calc(var(--header-height) + var(--space-16));
-    min-height: 82svh;
+    padding-bottom: clamp(4rem, 8vw, 6.5rem);
   }
 
-  .alt-band {
+  .live-band {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .notes-band {
     border-top: 1px solid var(--border);
   }
 
-  .band-meta {
-    color: var(--muted);
-    margin-top: var(--space-6);
+  .intro-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: end;
   }
 
-  .band-title {
-    font-size: var(--text-display);
-    line-height: var(--leading-display);
+  .studio-title {
+    font-size: clamp(3rem, 6.8vw, 6.2rem);
+    line-height: 0.96;
   }
 
-  .band-title em {
+  .studio-title em {
     color: var(--accent);
   }
 
-  .band-heading {
-    font-size: var(--text-h1);
+  .studio-lead {
+    color: var(--muted);
+    font-size: 1.0625rem;
+    max-width: 44ch;
   }
 
-  .band-copy {
-    margin-top: var(--space-4);
+  .band-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .band-heading {
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  }
+
+  .muted-text {
     color: var(--muted);
-    max-width: 56ch;
+  }
+
+  /* The Duo */
+  .duo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    margin-top: var(--space-12);
+  }
+
+  .duo-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .duo-photo {
+    width: 100%;
+    max-width: 22rem;
+    aspect-ratio: 4 / 5;
+    margin: 0;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .duo-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .duo-title-row h3 {
+    font-size: 2rem;
+  }
+
+  .duo-edge {
+    color: var(--ink);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 0.1rem;
+  }
+
+  .duo-role {
+    margin-top: 0.25rem;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .duo-bio {
+    margin-top: var(--space-4);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .duo-foot {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .duo-link {
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+  }
+
+  /* Capabilities */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .cap-item {
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cap-idx {
+    color: var(--accent);
+  }
+
+  .cap-name {
+    margin-top: var(--space-2);
+    font-size: 1.75rem;
+  }
+
+  .cap-outcome {
+    margin-top: var(--space-3);
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 44ch;
+  }
+
+  /* How We Work SVG */
+  .workflow-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: var(--space-8);
+    overflow: visible;
+  }
+
+  .wf-line {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  .wf-arc {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.15;
+    stroke-opacity: 0.85;
+  }
+
+  .wf-node-ring {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 1.25;
+  }
+
+  .wf-node {
+    fill: var(--accent);
+  }
+
+  .wf-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--ink);
+    letter-spacing: 0.03em;
+  }
+
+  .workflow-list {
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .workflow-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .wf-item-num {
+    color: var(--accent);
+  }
+
+  .wf-item-label {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  .wf-item-note {
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .hybrid-note {
+    margin-top: var(--space-10);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+    font-size: var(--text-small);
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  /* Listening Notes drawer */
+  .notes-drawer {
+    width: 100%;
+  }
+
+  .notes-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .notes-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .notes-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .note-row {
+    display: grid;
+    grid-template-columns: minmax(11rem, 1.2fr) minmax(9rem, 1fr) minmax(0, 2fr);
+    gap: var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .note-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    text-decoration-color: var(--accent);
+  }
+
+  .note-artist {
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .note-copy {
+    font-size: var(--text-small);
+  }
+
+  @media (max-width: 900px) {
+    .intro-inner,
+    .duo-grid,
+    .cap-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .workflow-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .workflow-svg {
+      display: none;
+    }
+
+    .workflow-list {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    .note-row {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
   }
 </style>
