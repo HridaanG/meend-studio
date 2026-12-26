@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title="Book" description="Start a conversation or book listening time with Meend." room="control">
+  <main>
+    <section class="test-band first-band" data-room="control" aria-labelledby="book-title">
+      <div class="meend-container">
+        <h1 id="book-title" class="band-title">Book <em>a session</em></h1>
+        <p class="band-copy">
+          Placeholder route anchored to the fourth and finest string (0.85px) for cross-page transition testing. Reach out directly below while the full booking flow is staged.
+        </p>
+        <p class="mono band-meta">04 · Ni · Control Room</p>
+      </div>
+    </section>
+
+    <section class="test-band alt-band" data-room="live" aria-labelledby="book-contact-title">
+      <div class="meend-container">
+        <h2 id="book-contact-title" class="band-heading">Direct channels</h2>
+        <ul class="book-links">
+          {SITE.contact.map((item) => (
+            <li>
+              <a class="book-link" href={item.href}>
+                <span class="mono book-label">{item.label}</span>
+                <span class="book-handle">{item.handle}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mono band-meta">Live Room · Contact placeholders</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .test-band {
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 76svh;
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-16);
+  }
+
+  .first-band {
+    padding-top: calc(var(--header-height) + var(--space-16));
+    min-height: 82svh;
+  }
+
+  .alt-band {
+    border-top: 1px solid var(--border);
+  }
+
+  .band-meta {
+    color: var(--muted);
+    margin-top: var(--space-6);
+  }
+
+  .band-title {
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+  }
+
+  .band-title em {
+    color: var(--accent);
+  }
+
+  .band-heading {
+    font-size: var(--text-h1);
+  }
+
+  .band-copy {
+    margin-top: var(--space-4);
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  .book-links {
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 34rem;
+  }
+
+  .book-link {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+  }
+
+  .book-link:hover .book-handle {
+    color: var(--accent);
+  }
+
+  .book-label {
+    color: var(--muted);
+  }
+
+  .book-handle {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    transition: color var(--duration-fast) var(--ease-meend);
+  }
+</style>

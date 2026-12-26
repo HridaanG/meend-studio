@@ -17,6 +17,7 @@ export interface SiteConfig {
   readonly name: string;
   readonly legalName: string;
   readonly city: string;
+  readonly statusLabel: string;
   readonly region: string;
   readonly tagline: string;
   readonly description: string;
@@ -32,7 +33,8 @@ export interface SiteConfig {
 export const SITE: SiteConfig = {
   name: 'Meend',
   legalName: 'Meend Sound Room',
-  city: 'Pune', // placeholder city — replace in v2
+  city: 'Mumbai', // placeholder city — replace in v2
+  statusLabel: 'Studio', // renders as "MUMBAI · STUDIO" in top bar
   region: 'India',
   tagline: 'Two ears, two rooms, one bend between the notes.',
   description:

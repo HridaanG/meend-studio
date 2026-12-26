@@ -45,6 +45,11 @@
   --container-max: 76rem;
   --container-gutter: clamp(1.25rem, 4vw, 3rem);
   --measure-body: 66ch;
+  --header-height: 3.5rem;
+  --rail-clearance-desktop: 4.5rem;
+  /* Reserve bottom clearance for mobile 4-string bar (and future v0.4 audio bar) */
+  --audio-bar-clearance: 1rem;
+  --mobile-nav-clearance: 7rem;
 
   /* Shapes & Radii */
   --radius-none: 0px;
@@ -56,7 +61,8 @@
   --ease-meend: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 180ms;
   --duration-base: 340ms;
-  --duration-room: 520ms;
+  --duration-meend: 550ms;
+  --duration-room: 600ms;
 
   /* Tactile Film Grain */
   --grain-opacity: 0.02;
@@ -114,4 +120,25 @@
   --photo-shadow: #171614;
   --photo-tint: rgba(140, 107, 55, 0.18);
   --photo-filter: grayscale(1) contrast(1.04) sepia(0.2) brightness(0.98);
+}
+
+/* Synchronized persistent chrome polarity driven by Room Polarity Engine
+   on <html data-active-room="control" | "live">. */
+:root,
+[data-active-room='control'] {
+  --chrome-bg: rgba(20, 19, 17, 0.88);
+  --chrome-solid: #141311;
+  --chrome-ink: #ECE8DF;
+  --chrome-muted: #8E887E;
+  --chrome-accent: #C2A26D;
+  --chrome-border: rgba(236, 232, 223, 0.12);
+}
+
+[data-active-room='live'] {
+  --chrome-bg: rgba(239, 235, 226, 0.9);
+  --chrome-solid: #EFEBE2;
+  --chrome-ink: #171614;
+  --chrome-muted: #6E685F;
+  --chrome-accent: #8C6B37;
+  --chrome-border: rgba(23, 22, 20, 0.12);
 }

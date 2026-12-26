@@ -22,42 +22,57 @@ const originLabels = {
 ---
 
 <BaseLayout title={SITE.name} description={SITE.description} room="control">
-  <header class="site-header">
-    <div class="meend-container header-inner">
-      <a class="brand" href="/">
-        <span class="brand-name">{SITE.name}</span>
-        <span class="mono brand-city">{SITE.city}</span>
-      </a>
-      <nav aria-label="Primary navigation">
-        <ul class="nav-list">
-          {SITE.nav.map((item) => (
-            <li>
-              <a class="nav-link" href={item.href}>
-                <span class="mono nav-index">{item.index}</span>
-                <span class="nav-swara">{item.swara}</span>
-                <span class="nav-label">{item.label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
-  </header>
-
   <main>
-    <!-- Control Room: Dark Listening Surface -->
-    <section class="room-band" data-room="control" aria-labelledby="hero-title">
+    <!-- Band 1: Control Room -->
+    <section class="room-band first-band" data-room="control" aria-labelledby="hero-title">
       <div class="meend-container hero">
         <h1 id="hero-title" class="hero-title">
           {SITE.name}<span class="hero-italic"> — {SITE.tagline}</span>
         </h1>
         <p class="hero-copy">{SITE.description}</p>
         <p class="mono hero-meta">
-          v0.1 Foundation · Zero-JS default · {tracks.length} seeded tracks · {founders.length} founders · {listeningNotes.length} listening notes
+          v0.2 Shell · Control Room → Live Room polarity check · {tracks.length} tracks · {founders.length} founders · {listeningNotes.length} notes
         </p>
       </div>
+    </section>
 
-      <div class="meend-container section-block" aria-labelledby="tracks-heading">
+    <!-- Band 2: Live Room -->
+    <section class="room-band live-band" data-room="live" aria-labelledby="founders-heading">
+      <div class="meend-container">
+        <div class="section-head">
+          <h2 id="founders-heading">Two Ears, One Room</h2>
+          <span class="mono muted-text">Live Room · Polarity test band</span>
+        </div>
+
+        <div class="founders-grid">
+          {founders.map((founder) => (
+            <article class="founder-entry">
+              <figure class="meend-photo founder-photo">
+                <img
+                  src={founder.data.photo}
+                  alt={`${founder.data.name} portrait placeholder`}
+                  width="320"
+                  height="400"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="founder-body">
+                <div class="founder-head">
+                  <h3>{founder.data.name}</h3>
+                  <span class="mono origin-tag">{founder.data.edgeTag}</span>
+                </div>
+                <p class="founder-role">{founder.data.role}</p>
+                <p class="founder-bio">{founder.data.bio}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Control Room -->
+    <section class="room-band" data-room="control" aria-labelledby="tracks-heading">
+      <div class="meend-container">
         <div class="section-head">
           <h2 id="tracks-heading">Seeded Tracks</h2>
           <span class="mono muted-text">Control Room · src/content/tracks/</span>
@@ -70,8 +85,8 @@ const originLabels = {
                 <img
                   src={track.data.coverImage}
                   alt={`${track.data.title} cover placeholder`}
-                  width="96"
-                  height="96"
+                  width="88"
+                  height="88"
                   loading="lazy"
                 />
               </div>
@@ -94,46 +109,12 @@ const originLabels = {
       </div>
     </section>
 
-    <!-- Live Room: Warm Daylight Paper Surface -->
-    <section class="room-band live-band" data-room="live" aria-labelledby="founders-heading">
-      <div class="meend-container section-block">
-        <div class="section-head">
-          <h2 id="founders-heading">Two Ears, One Room</h2>
-          <span class="mono muted-text">Live Room · src/content/founders/</span>
-        </div>
-
-        <div class="founders-grid">
-          {founders.map((founder) => (
-            <article class="founder-entry">
-              <figure class="meend-photo founder-photo">
-                <img
-                  src={founder.data.photo}
-                  alt={`${founder.data.name} portrait placeholder`}
-                  width="320"
-                  height="400"
-                  loading="lazy"
-                />
-              </figure>
-              <div class="founder-body">
-                <div class="founder-head">
-                  <h3>{founder.data.name}</h3>
-                  <span class="mono origin-tag">{founder.data.edgeTag}</span>
-                </div>
-                <p class="founder-role">{founder.data.role}</p>
-                <p class="founder-bio">{founder.data.bio}</p>
-                <a class="mono founder-link" href={founder.data.externalLink} target="_blank" rel="noreferrer">
-                  External profile
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-
-      <div class="meend-container section-block listening-section" aria-labelledby="listening-heading">
+    <!-- Band 4: Live Room -->
+    <section class="room-band live-band" data-room="live" aria-labelledby="listening-heading">
+      <div class="meend-container">
         <div class="section-head">
           <h2 id="listening-heading">Listening Notes</h2>
-          <span class="mono muted-text">src/content/listening-notes/</span>
+          <span class="mono muted-text">Live Room · Curated taste strip</span>
         </div>
 
         <ul class="notes-list">
@@ -153,10 +134,7 @@ const originLabels = {
 
   <footer class="site-footer" data-room="control">
     <div class="meend-container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-name">{SITE.legalName}</span>
-        <span class="mono muted-text">{SITE.city}, {SITE.region} (placeholder)</span>
-      </div>
+      <span class="footer-brand">{SITE.legalName}</span>
       <ul class="contact-list">
         {SITE.contact.map((item) => (
           <li>
@@ -171,91 +149,23 @@ const originLabels = {
 </BaseLayout>
 
 <style>
-  .site-header {
-    background-color: var(--bg);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .header-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding-block: var(--space-4);
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: baseline;
-    gap: var(--space-3);
-    text-decoration: none;
-  }
-
-  .brand-name {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    letter-spacing: var(--tracking-display);
-  }
-
-  .brand-city {
-    color: var(--muted);
-  }
-
-  .nav-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-6);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .nav-link {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.45rem;
-    text-decoration: none;
-    padding-block: 0.15rem;
-    border-bottom: 1px solid transparent;
-    transition:
-      color var(--duration-fast) var(--ease-meend),
-      border-color var(--duration-fast) var(--ease-meend);
-  }
-
-  .nav-link:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  .nav-index {
-    color: var(--muted);
-  }
-
-  .nav-swara {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.05rem;
-    color: var(--accent);
-  }
-
-  .nav-label {
-    font-size: var(--text-small);
-  }
-
   .room-band {
     background-color: var(--bg);
     color: var(--ink);
     padding-block: var(--space-16);
+    min-height: 70svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .first-band {
+    padding-top: calc(var(--header-height) + var(--space-16));
+    min-height: 82svh;
   }
 
   .live-band {
     border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .hero {
-    padding-block: var(--space-8) var(--space-16);
     border-bottom: 1px solid var(--border);
   }
 
@@ -274,16 +184,12 @@ const originLabels = {
     margin-top: var(--space-6);
     color: var(--muted);
     font-size: 1.0625rem;
-    max-width: 58ch;
+    max-width: 56ch;
   }
 
   .hero-meta {
     margin-top: var(--space-6);
     color: var(--muted);
-  }
-
-  .section-block {
-    padding-top: var(--space-12);
   }
 
   .section-head {
@@ -312,7 +218,7 @@ const originLabels = {
 
   .track-row {
     display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    grid-template-columns: 5.25rem minmax(0, 1fr) auto;
     gap: var(--space-6);
     align-items: start;
     padding-block: var(--space-6);
@@ -320,7 +226,7 @@ const originLabels = {
   }
 
   .track-cover {
-    width: 5.5rem;
+    width: 5.25rem;
     aspect-ratio: 1;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border);
@@ -381,7 +287,7 @@ const originLabels = {
 
   .founder-entry {
     display: grid;
-    grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr);
+    grid-template-columns: minmax(7rem, 8.5rem) minmax(0, 1fr);
     gap: var(--space-6);
     align-items: start;
   }
@@ -413,17 +319,6 @@ const originLabels = {
   .founder-bio {
     margin-top: var(--space-3);
     font-size: var(--text-small);
-  }
-
-  .founder-link {
-    display: inline-block;
-    margin-top: var(--space-4);
-    color: var(--ink);
-    text-decoration-color: var(--accent);
-  }
-
-  .listening-section {
-    margin-top: var(--space-8);
   }
 
   .notes-list {
@@ -472,9 +367,8 @@ const originLabels = {
   }
 
   .footer-brand {
-    display: inline-flex;
-    align-items: baseline;
-    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
   }
 
   .contact-list {

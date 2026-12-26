@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Work" description="Selected catalog, studies, and in-progress sessions at Meend." room="control">
+  <main>
+    <section class="test-band first-band" data-room="control" aria-labelledby="work-title">
+      <div class="meend-container">
+        <h1 id="work-title" class="band-title">Work <em>archive</em></h1>
+        <p class="band-copy">
+          Placeholder route for verifying the second string glide and vertical scroll tracking. Full catalog index and listening views arrive next.
+        </p>
+        <p class="mono band-meta">02 · Ga · Control Room</p>
+      </div>
+    </section>
+
+    <section class="test-band alt-band" data-room="live" aria-labelledby="work-study-title">
+      <div class="meend-container">
+        <h2 id="work-study-title" class="band-heading">Solo studies &amp; rough sketches</h2>
+        <p class="band-copy">
+          Scrolling this band past the viewport center flips the top bar and 4-string rail from Control Room dark into Live Room daylight paper.
+        </p>
+        <p class="mono band-meta">Live Room · Polarity flip check</p>
+      </div>
+    </section>
+
+    <section class="test-band" data-room="control" aria-labelledby="work-wip-title">
+      <div class="meend-container">
+        <h2 id="work-wip-title" class="band-heading">Works in progress</h2>
+        <p class="band-copy">
+          Unfinished shared sessions prepared honestly as open sketches for vocalists and collaborators.
+        </p>
+        <p class="mono band-meta">Control Room · Return check</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .test-band {
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 76svh;
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-16);
+  }
+
+  .first-band {
+    padding-top: calc(var(--header-height) + var(--space-16));
+    min-height: 82svh;
+  }
+
+  .alt-band {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .band-meta {
+    color: var(--muted);
+    margin-top: var(--space-6);
+  }
+
+  .band-title {
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+  }
+
+  .band-title em {
+    color: var(--accent);
+  }
+
+  .band-heading {
+    font-size: var(--text-h1);
+  }
+
+  .band-copy {
+    margin-top: var(--space-4);
+    color: var(--muted);
+    max-width: 56ch;
+  }
+</style>

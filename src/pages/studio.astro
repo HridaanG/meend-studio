@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Studio" description="Two producers, complementary ears, and a quiet room." room="live">
+  <main>
+    <section class="test-band first-band" data-room="live" aria-labelledby="studio-title">
+      <div class="meend-container">
+        <h1 id="studio-title" class="band-title">Studio <em>ethos</em></h1>
+        <p class="band-copy">
+          Placeholder route opening directly on Live Room polarity to verify cross-route chrome inversion as the bead arcs onto the third string.
+        </p>
+        <p class="mono band-meta">03 · Pa · Live Room</p>
+      </div>
+    </section>
+
+    <section class="test-band alt-band" data-room="control" aria-labelledby="studio-desk-title">
+      <div class="meend-container">
+        <h2 id="studio-desk-title" class="band-heading">Two ears, zero gear posturing</h2>
+        <p class="band-copy">
+          Scrolling into this dark band inverts the persistent top bar, rail strings, and brass bead back to Control Room tokens over 600ms.
+        </p>
+        <p class="mono band-meta">Control Room · Polarity flip check</p>
+      </div>
+    </section>
+
+    <section class="test-band alt-band" data-room="live" aria-labelledby="studio-notes-title">
+      <div class="meend-container">
+        <h2 id="studio-notes-title" class="band-heading">Listening notes &amp; lineage</h2>
+        <p class="band-copy">
+          A shared shelf of records that teach restraint, phrasing, and low-end space.
+        </p>
+        <p class="mono band-meta">Live Room · Return check</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .test-band {
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 76svh;
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-16);
+  }
+
+  .first-band {
+    padding-top: calc(var(--header-height) + var(--space-16));
+    min-height: 82svh;
+  }
+
+  .alt-band {
+    border-top: 1px solid var(--border);
+  }
+
+  .band-meta {
+    color: var(--muted);
+    margin-top: var(--space-6);
+  }
+
+  .band-title {
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+  }
+
+  .band-title em {
+    color: var(--accent);
+  }
+
+  .band-heading {
+    font-size: var(--text-h1);
+  }
+
+  .band-copy {
+    margin-top: var(--space-4);
+    color: var(--muted);
+    max-width: 56ch;
+  }
+</style>
