@@ -1,178 +1,316 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MeendTraveler from '../components/MeendTraveler.astro';
 import { SITE } from '../data/site';
 
-const tracks = (await getCollection('tracks')).sort((a, b) => {
-  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
-  return b.data.year - a.data.year;
-});
+const featuredTracks = (await getCollection('tracks', ({ data }) => data.featured)).sort(
+  (a, b) => b.data.year - a.data.year
+);
 
 const founders = (await getCollection('founders')).sort(
   (a, b) => a.data.order - b.data.order
 );
-
-const listeningNotes = await getCollection('listeningNotes');
 
 const originLabels = {
   catalog: 'Catalog',
   study: 'Study',
   wip: 'WIP',
 } as const;
+
+// Format role credits with alternating `/` and `\` typographic separators
+function formatRoles(roles: string[]): string {
+  return roles.reduce((acc, role, i) => {
+    if (i === 0) return role;
+    const sep = i % 2 === 1 ? ' / ' : ' \\ ';
+    return `${acc}${sep}${role}`;
+  }, '');
+}
 ---
 
 <BaseLayout title={SITE.name} description={SITE.description} room="control">
-  <main>
-    <!-- Band 1: Control Room -->
-    <section class="room-band first-band" data-room="control" aria-labelledby="hero-title">
-      <div class="meend-container hero">
-        <h1 id="hero-title" class="hero-title">
-          {SITE.name}<span class="hero-italic"> — {SITE.tagline}</span>
-        </h1>
-        <p class="hero-copy">{SITE.description}</p>
-        <p class="mono hero-meta">
-          v0.2 Shell · Control Room → Live Room polarity check · {tracks.length} tracks · {founders.length} founders · {listeningNotes.length} notes
-        </p>
+  <MeendTraveler />
+
+  <main class="home-main">
+    <!-- Band 01 · Hero (Control Room / dark) -->
+    <section class="band band-hero" data-room="control" aria-labelledby="hero-title">
+      <div class="meend-container hero-grid">
+        <div class="hero-headline-wrap">
+          <h1 id="hero-title" class="hero-headline">
+            <span class="hero-upright">Sound built</span>
+            <em class="hero-italic">in the glide.</em>
+          </h1>
+        </div>
+
+        <div class="hero-slot-wrap" aria-hidden="true">
+          <div
+            class="glyph-slot glyph-slot-hero"
+            data-glyph-slot="hero"
+            data-glyph-scale="1"
+            data-glyph-rotate="0"
+            data-glyph-opacity="1"
+          ></div>
+        </div>
+
+        <div class="hero-bottom">
+          <p class="hero-intro">
+            Two producers — one released catalog, one university sketch desk — meeting between discipline and instinct.
+          </p>
+
+          <div class="hero-actions">
+            <button
+              type="button"
+              class="reel-trigger"
+              data-play-reel
+              aria-label="Play studio reel, 45 seconds"
+            >
+              <span class="mono reel-text">Play reel · 0:45</span>
+              <svg
+                class="reel-arc"
+                viewBox="0 0 176 14"
+                width="176"
+                height="14"
+                aria-hidden="true"
+              >
+                <path
+                  d="M 2 3 C 42 13, 134 13, 174 3"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <a class="hero-secondary-link" href="/book">Book a track &rarr;</a>
+            <span class="sr-only" aria-live="polite" data-reel-status></span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Band 2: Live Room -->
-    <section class="room-band live-band" data-room="live" aria-labelledby="founders-heading">
-      <div class="meend-container">
-        <div class="section-head">
-          <h2 id="founders-heading">Two Ears, One Room</h2>
-          <span class="mono muted-text">Live Room · Polarity test band</span>
+    <!-- Band 02 · The Pairing (Live Room / light) -->
+    <section class="band band-pairing" data-room="live" aria-labelledby="pairing-title">
+      <div class="meend-container pairing-layout">
+        <div class="pairing-gutter" aria-hidden="true">
+          <div
+            class="glyph-slot glyph-slot-pairing"
+            data-glyph-slot="pairing"
+            data-glyph-scale="0.48"
+            data-glyph-rotate="-12"
+            data-glyph-opacity="1"
+          ></div>
         </div>
 
-        <div class="founders-grid">
-          {founders.map((founder) => (
-            <article class="founder-entry">
-              <figure class="meend-photo founder-photo">
-                <img
-                  src={founder.data.photo}
-                  alt={`${founder.data.name} portrait placeholder`}
-                  width="320"
-                  height="400"
-                  loading="lazy"
-                />
-              </figure>
-              <div class="founder-body">
-                <div class="founder-head">
+        <div class="pairing-content">
+          <h2 id="pairing-title" class="section-heading">
+            Finishing discipline <em>meets</em> unfiltered ear.
+          </h2>
+
+          <div class="pairing-columns">
+            {founders.map((founder, i) => (
+              <article class="pairing-col">
+                <figure class="meend-photo pairing-photo">
+                  <img
+                    src={founder.data.photo}
+                    alt={`${founder.data.name} portrait placeholder`}
+                    width="320"
+                    height="400"
+                    loading="lazy"
+                  />
+                </figure>
+                <div class="pairing-head">
                   <h3>{founder.data.name}</h3>
-                  <span class="mono origin-tag">{founder.data.edgeTag}</span>
+                  <span class="mono pairing-edge">{founder.data.edgeTag}</span>
                 </div>
-                <p class="founder-role">{founder.data.role}</p>
-                <p class="founder-bio">{founder.data.bio}</p>
-              </div>
-            </article>
-          ))}
+                <p class="pairing-role">{founder.data.role}</p>
+                <p class="pairing-bio">{founder.data.bio}</p>
+                <p class="mono pairing-note">
+                  {i === 0 ? 'Anchor · Arrangement & translation' : 'Spark · Sketches & timbre tests'}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Band 3: Control Room -->
-    <section class="room-band" data-room="control" aria-labelledby="tracks-heading">
-      <div class="meend-container">
-        <div class="section-head">
-          <h2 id="tracks-heading">Seeded Tracks</h2>
-          <span class="mono muted-text">Control Room · src/content/tracks/</span>
+    <!-- Band 03 · Founding Listening Ledger (Control Room / dark) -->
+    <section class="band band-ledger" data-room="control" aria-labelledby="ledger-title">
+      <div class="meend-container ledger-layout">
+        <div class="ledger-main">
+          <div class="ledger-header">
+            <h2 id="ledger-title" class="section-heading">Founding Listening Ledger</h2>
+            <a class="mono ledger-all-link" href="/work">All entries &rarr;</a>
+          </div>
+
+          <div class="ledger-scroll">
+            <table class="ledger-table">
+              <thead>
+                <tr class="mono">
+                  <th scope="col" class="col-index">#</th>
+                  <th scope="col" class="col-release">Release</th>
+                  <th scope="col" class="col-origin">Origin</th>
+                  <th scope="col" class="col-role">Role</th>
+                  <th scope="col" class="col-duration">Duration</th>
+                  <th scope="col" class="col-play"><span class="sr-only">Play</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {featuredTracks.map((track, idx) => {
+                  const num = String(idx + 1).padStart(2, '0');
+                  const registerLeft = idx % 2 === 1;
+                  return (
+                    <tr class="ledger-row">
+                      <td class="mono col-index">
+                        {registerLeft ? (
+                          <span class="register-num">·{num}</span>
+                        ) : (
+                          <span class="register-num">{num}·</span>
+                        )}
+                      </td>
+                      <td class="col-release">
+                        <span class="release-title">{track.data.title}</span>
+                        <span class="release-artist">{track.data.artist}</span>
+                      </td>
+                      <td class="mono col-origin">
+                        <span class="origin-pill" data-origin={track.data.originTag}>
+                          {originLabels[track.data.originTag]}
+                        </span>
+                      </td>
+                      <td class="col-role">{formatRoles(track.data.roleCredits)}</td>
+                      <td class="mono col-duration">{track.data.duration}</td>
+                      <td class="col-play">
+                        <button
+                          type="button"
+                          class="mono play-btn"
+                          data-play-track={track.id}
+                          data-track-title={track.data.title}
+                          aria-label={`Play ${track.data.title}`}
+                        >
+                          <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                            <path d="M 2 1.2 L 10.6 6 L 2 10.8 Z" fill="currentColor" />
+                          </svg>
+                          <span>Play</span>
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <ul class="track-list">
-          {tracks.map((track) => (
-            <li class="track-row">
-              <div class="meend-photo track-cover">
-                <img
-                  src={track.data.coverImage}
-                  alt={`${track.data.title} cover placeholder`}
-                  width="88"
-                  height="88"
-                  loading="lazy"
-                />
-              </div>
-              <div class="track-main">
-                <div class="track-title-line">
-                  <h3 class="track-title">{track.data.title}</h3>
-                  <span class="mono origin-tag">{originLabels[track.data.originTag]}</span>
-                </div>
-                <p class="track-artist">{track.data.artist} — {track.data.producerCredit}</p>
-                <p class="track-note">{track.data.linerNote}</p>
-              </div>
-              <div class="mono track-stats">
-                <span>{track.data.year}</span>
-                <span>{track.data.bpm} BPM</span>
-                <span>{track.data.duration}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div class="ledger-edge-slot" aria-hidden="true">
+          <div
+            class="glyph-slot glyph-slot-ledger"
+            data-glyph-slot="ledger"
+            data-glyph-scale="0.32"
+            data-glyph-rotate="0"
+            data-glyph-opacity="0.45"
+          ></div>
+        </div>
       </div>
     </section>
 
-    <!-- Band 4: Live Room -->
-    <section class="room-band live-band" data-room="live" aria-labelledby="listening-heading">
-      <div class="meend-container">
-        <div class="section-head">
-          <h2 id="listening-heading">Listening Notes</h2>
-          <span class="mono muted-text">Live Room · Curated taste strip</span>
+    <!-- Band 04 · First Joint Slate / Close (Live Room / light) -->
+    <section class="band band-close" data-room="live" aria-labelledby="close-title">
+      <div class="meend-container close-layout">
+        <div class="close-slot-wrap" aria-hidden="true">
+          <div
+            class="glyph-slot glyph-slot-close"
+            data-glyph-slot="close"
+            data-glyph-scale="0.65"
+            data-glyph-rotate="0"
+            data-glyph-opacity="1"
+          ></div>
         </div>
 
-        <ul class="notes-list">
-          {listeningNotes.map((entry) => (
-            <li class="note-row">
-              <a class="note-title" href={entry.data.url} target="_blank" rel="noreferrer">
-                {entry.data.title}
-              </a>
-              <span class="note-artist">{entry.data.artist}</span>
-              <span class="note-copy">{entry.data.note}</span>
-            </li>
-          ))}
-        </ul>
+        <div class="close-content">
+          <h2 id="close-title" class="close-heading">
+            Booking our first joint slate <span class="mono close-year">· 2027</span>
+          </h2>
+
+          <blockquote class="close-quote">
+            <p>
+              &ldquo;They didn&rsquo;t rush to dress the demo up — we spent the first afternoon stripping it back until the vocal stood on its own.&rdquo;
+            </p>
+            <footer class="mono close-attribution">
+              &mdash; Placeholder collaborator note (swap in v2)
+            </footer>
+          </blockquote>
+
+          <a class="close-cta" href="/book">
+            Start a conversation &rarr;
+          </a>
+
+          <footer class="close-footer">
+            <span class="close-brand">{SITE.legalName}</span>
+            <ul class="close-contact">
+              {SITE.contact.map((item) => (
+                <li>
+                  <a class="mono close-contact-link" href={item.href}>
+                    {item.handle}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </footer>
+        </div>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer" data-room="control">
-    <div class="meend-container footer-inner">
-      <span class="footer-brand">{SITE.legalName}</span>
-      <ul class="contact-list">
-        {SITE.contact.map((item) => (
-          <li>
-            <a class="mono contact-link" href={item.href}>
-              {item.label}: {item.handle}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </footer>
 </BaseLayout>
 
 <style>
-  .room-band {
+  .home-main {
+    position: relative;
+  }
+
+  .band {
     background-color: var(--bg);
     color: var(--ink);
-    padding-block: var(--space-16);
-    min-height: 70svh;
+    position: relative;
+  }
+
+  /* ========================================================================
+     Band 01 · Hero (Control Room / dark)
+     ======================================================================== */
+  .band-hero {
+    min-height: 94svh;
+    padding-top: calc(var(--header-height) + var(--space-12));
+    padding-bottom: var(--space-12);
+    display: flex;
+    align-items: stretch;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    gap: var(--space-8);
+    width: 100%;
+  }
+
+  .hero-headline-wrap {
+    align-self: center;
+    padding-top: var(--space-8);
+    z-index: 30;
+  }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 7.5vw, 7rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
     display: flex;
     flex-direction: column;
-    justify-content: center;
   }
 
-  .first-band {
-    padding-top: calc(var(--header-height) + var(--space-16));
-    min-height: 82svh;
-  }
-
-  .live-band {
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .hero-title {
-    font-size: var(--text-display);
-    line-height: var(--leading-display);
-    max-width: 18ch;
+  .hero-upright {
+    font-style: normal;
   }
 
   .hero-italic {
@@ -180,239 +318,638 @@ const originLabels = {
     color: var(--accent);
   }
 
-  .hero-copy {
-    margin-top: var(--space-6);
-    color: var(--muted);
-    font-size: 1.0625rem;
-    max-width: 56ch;
+  .hero-slot-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 11rem;
   }
 
-  .hero-meta {
-    margin-top: var(--space-6);
-    color: var(--muted);
+  .glyph-slot-hero {
+    width: 220px;
+    height: 76px;
   }
 
-  .section-head {
+  .hero-bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-8);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--border);
+    z-index: 30;
+  }
+
+  .hero-intro {
+    font-size: clamp(0.95rem, 1.2vw, 1.0625rem);
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 34ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-3);
+  }
+
+  .reel-trigger {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0 0 0.2rem;
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    transition:
+      color var(--duration-fast) var(--ease-meend),
+      transform 150ms var(--ease-meend);
+  }
+
+  .reel-trigger:active {
+    transform: scale(0.98);
+  }
+
+  .reel-text {
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+  }
+
+  .reel-arc {
+    color: var(--accent);
+    width: 11rem;
+    height: 14px;
+    transition: transform 240ms var(--ease-meend);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .reel-trigger:hover {
+      color: var(--accent);
+    }
+
+    .reel-trigger:hover .reel-arc {
+      transform: translateY(1px) scaleX(1.03);
+    }
+  }
+
+  .hero-secondary-link {
+    font-size: var(--text-small);
+    color: var(--muted);
+    text-decoration-color: var(--border);
+  }
+
+  /* ========================================================================
+     Band 02 · The Pairing (Live Room / light)
+     ======================================================================== */
+  .band-pairing {
+    padding-block: clamp(5rem, 11vw, 8.5rem);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pairing-layout {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 8.5rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .pairing-gutter {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-8);
+  }
+
+  .glyph-slot-pairing {
+    width: 112px;
+    height: 44px;
+  }
+
+  .section-heading {
+    font-size: clamp(2rem, 3.8vw, 3.25rem);
+    line-height: 1.06;
+    max-width: 20ch;
+  }
+
+  .section-heading em {
+    color: var(--accent);
+  }
+
+  .pairing-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 5vw, 4.5rem);
+    margin-top: var(--space-12);
+    position: relative;
+    z-index: 30;
+  }
+
+  .pairing-col {
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+  }
+
+  .pairing-photo {
+    width: min(100%, 15rem);
+    aspect-ratio: 4 / 5;
+    margin: 0 0 var(--space-6);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .pairing-head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: var(--space-3);
-    padding-bottom: var(--space-4);
-    border-bottom: 1px solid var(--border);
+    gap: var(--space-2);
   }
 
-  .section-head h2 {
-    font-size: var(--text-h2);
+  .pairing-head h3 {
+    font-size: 1.875rem;
   }
 
-  .muted-text {
-    color: var(--muted);
-  }
-
-  .track-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .track-row {
-    display: grid;
-    grid-template-columns: 5.25rem minmax(0, 1fr) auto;
-    gap: var(--space-6);
-    align-items: start;
-    padding-block: var(--space-6);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .track-cover {
-    width: 5.25rem;
-    aspect-ratio: 1;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-  }
-
-  .track-title-line {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .track-title {
-    font-size: var(--text-h3);
-  }
-
-  .origin-tag {
-    display: inline-block;
-    padding: 0.15rem 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    color: var(--accent);
-    line-height: 1.3;
-  }
-
-  [data-room='live'] .origin-tag {
+  .pairing-edge {
     color: var(--ink);
-    border-color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 0.1rem;
   }
 
-  .track-artist {
-    margin-top: 0.2rem;
-    font-size: var(--text-small);
-    color: var(--muted);
-  }
-
-  .track-note {
-    margin-top: var(--space-2);
-    font-size: var(--text-small);
-    max-width: 60ch;
-  }
-
-  .track-stats {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.25rem;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-
-  .founders-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
-    gap: var(--space-12);
-    margin-top: var(--space-8);
-  }
-
-  .founder-entry {
-    display: grid;
-    grid-template-columns: minmax(7rem, 8.5rem) minmax(0, 1fr);
-    gap: var(--space-6);
-    align-items: start;
-  }
-
-  .founder-photo {
-    margin: 0;
-    aspect-ratio: 4 / 5;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-  }
-
-  .founder-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .founder-head h3 {
-    font-size: 1.75rem;
-  }
-
-  .founder-role {
+  .pairing-role {
     margin-top: 0.25rem;
     font-size: var(--text-small);
     color: var(--muted);
   }
 
-  .founder-bio {
-    margin-top: var(--space-3);
-    font-size: var(--text-small);
+  .pairing-bio {
+    margin-top: var(--space-4);
+    font-size: 0.9375rem;
+    line-height: 1.62;
   }
 
-  .notes-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .note-row {
-    display: grid;
-    grid-template-columns: minmax(11rem, 1.2fr) minmax(9rem, 1fr) minmax(0, 2fr);
-    gap: var(--space-4);
-    align-items: baseline;
-    padding-block: var(--space-4);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .note-title {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    text-decoration-color: var(--accent);
-  }
-
-  .note-artist {
-    font-size: var(--text-small);
+  .pairing-note {
+    margin-top: var(--space-6);
     color: var(--muted);
   }
 
-  .note-copy {
-    font-size: var(--text-small);
+  /* ========================================================================
+     Band 03 · Founding Listening Ledger (Control Room / dark)
+     ======================================================================== */
+  .band-ledger {
+    padding-block: clamp(5rem, 11vw, 8.5rem);
   }
 
-  .site-footer {
-    background-color: var(--bg);
-    color: var(--ink);
-    border-top: 1px solid var(--border);
-    padding-block: var(--space-8);
+  .ledger-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5.5rem;
+    gap: var(--space-6);
+    align-items: center;
   }
 
-  .footer-inner {
+  .ledger-main {
+    position: relative;
+    z-index: 30;
+    min-width: 0;
+  }
+
+  .ledger-header {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
     gap: var(--space-4);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
   }
 
-  .footer-brand {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-  }
-
-  .contact-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-6);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .contact-link {
+  .ledger-all-link {
     color: var(--muted);
     text-decoration-color: var(--border);
   }
 
-  @media (max-width: 720px) {
-    .track-row {
+  .ledger-scroll {
+    overflow-x: auto;
+    min-width: 0;
+  }
+
+  .ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .ledger-table thead th {
+    font-weight: 400;
+    color: var(--muted);
+    padding: var(--space-4) var(--space-3) var(--space-3) 0;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .ledger-row td {
+    padding: var(--space-6) var(--space-3) var(--space-6) 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .col-index {
+    width: 3.5rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .register-num {
+    letter-spacing: 0.06em;
+  }
+
+  .col-release {
+    min-width: 12rem;
+  }
+
+  .release-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .release-artist {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .origin-pill {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .origin-pill[data-origin='study'] {
+    color: var(--ink);
+  }
+
+  .origin-pill[data-origin='wip'] {
+    color: var(--muted);
+    border-style: dashed;
+  }
+
+  .col-role {
+    font-size: var(--text-small);
+    color: var(--muted);
+    min-width: 11rem;
+  }
+
+  .col-duration {
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .col-play {
+    text-align: right;
+    padding-right: 0 !important;
+    white-space: nowrap;
+  }
+
+  .play-btn {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0.35rem 0.5rem;
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-bottom: 1px solid transparent;
+    transition:
+      color var(--duration-fast) var(--ease-meend),
+      border-color var(--duration-fast) var(--ease-meend),
+      transform 140ms var(--ease-meend);
+  }
+
+  .play-btn:active {
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .play-btn:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+  }
+
+  .ledger-edge-slot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .glyph-slot-ledger {
+    width: 78px;
+    height: 30px;
+  }
+
+  /* ========================================================================
+     Band 04 · First Joint Slate / Close (Live Room / light)
+     ======================================================================== */
+  .band-close {
+    min-height: 78svh;
+    padding-top: clamp(5rem, 11vw, 8.5rem);
+    padding-bottom: var(--space-12);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+  }
+
+  .close-layout {
+    display: grid;
+    grid-template-columns: minmax(9rem, 0.42fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    width: 100%;
+  }
+
+  .close-slot-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 7rem;
+  }
+
+  .glyph-slot-close {
+    width: 150px;
+    height: 54px;
+  }
+
+  .close-content {
+    position: relative;
+    z-index: 30;
+  }
+
+  .close-heading {
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    line-height: 1.08;
+    max-width: 18ch;
+  }
+
+  .close-year {
+    font-size: 0.45em;
+    color: var(--accent);
+    vertical-align: middle;
+    letter-spacing: 0.06em;
+  }
+
+  .close-quote {
+    margin: var(--space-8) 0 0;
+    padding: var(--space-6) 0 0;
+    border-top: 1px solid var(--border);
+    max-width: 48ch;
+  }
+
+  .close-quote p {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+    line-height: 1.38;
+    color: var(--ink);
+  }
+
+  .close-attribution {
+    margin-top: var(--space-3);
+    color: var(--muted);
+  }
+
+  .close-cta {
+    display: inline-block;
+    margin-top: var(--space-8);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.25em;
+  }
+
+  .close-footer {
+    margin-top: var(--space-16);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .close-brand {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  .close-contact {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+  }
+
+  .close-contact-link {
+    color: var(--muted);
+    text-decoration-color: var(--border);
+  }
+
+  /* ========================================================================
+     Responsive Layout (1024px / 768px / 390px)
+     ======================================================================== */
+  @media (max-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.7fr);
+    }
+
+    .pairing-layout {
       grid-template-columns: 4.5rem minmax(0, 1fr);
     }
 
-    .track-cover {
-      width: 4.5rem;
+    .ledger-layout {
+      grid-template-columns: minmax(0, 1fr) 3.5rem;
     }
 
-    .track-stats {
-      grid-column: 2;
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: var(--space-4);
+    .close-layout {
+      grid-template-columns: 7rem minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .band-hero {
+      min-height: 86svh;
+      padding-top: calc(var(--header-height) + var(--space-8));
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto;
+    }
+
+    .hero-headline-wrap {
+      padding-top: var(--space-4);
+    }
+
+    .hero-slot-wrap {
+      justify-content: flex-end;
+      min-height: 4.5rem;
+    }
+
+    .hero-actions {
+      align-items: flex-start;
+    }
+
+    .reel-trigger {
+      align-items: flex-start;
+    }
+
+    .pairing-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .pairing-gutter {
+      justify-content: flex-end;
+      padding-top: 0;
+      min-height: 2.5rem;
+    }
+
+    .pairing-columns {
+      grid-template-columns: 1fr;
+      margin-top: var(--space-8);
+    }
+
+    .ledger-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .ledger-edge-slot {
+      justify-content: flex-end;
+      min-height: 2rem;
+    }
+
+    /* Compact zero-overflow mobile vinyl row layout */
+    .ledger-table thead {
+      display: none;
+    }
+
+    .ledger-table,
+    .ledger-table tbody {
+      display: block;
+      width: 100%;
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        'idx release play'
+        'idx origin duration';
       align-items: center;
+      gap: 0.35rem 0.75rem;
+      padding-block: var(--space-4);
+      border-bottom: 1px solid var(--border);
     }
 
-    .founder-entry {
+    .ledger-row td {
+      padding: 0;
+      border-bottom: 0;
+    }
+
+    .ledger-row .col-index {
+      grid-area: idx;
+      width: auto;
+      align-self: start;
+      padding-top: 0.25rem;
+    }
+
+    .ledger-row .col-release {
+      grid-area: release;
+      min-width: 0;
+    }
+
+    .ledger-row .release-title {
+      font-size: 1.3rem;
+    }
+
+    .ledger-row .col-origin {
+      grid-area: origin;
+    }
+
+    .ledger-row .col-role {
+      display: none;
+    }
+
+    .ledger-row .col-duration {
+      grid-area: duration;
+      justify-self: end;
+      font-size: 0.7rem;
+    }
+
+    .ledger-row .col-play {
+      grid-area: play;
+      justify-self: end;
+    }
+
+    .close-layout {
       grid-template-columns: 1fr;
+      gap: var(--space-6);
     }
 
-    .founder-photo {
-      max-width: 11rem;
-    }
-
-    .note-row {
-      grid-template-columns: 1fr;
-      gap: var(--space-1);
+    .close-slot-wrap {
+      justify-content: flex-start;
+      min-height: 3.25rem;
     }
   }
 </style>
+
+<script>
+  function bindHomeAudioEvents() {
+    const reelBtn = document.querySelector<HTMLButtonElement>('[data-play-reel]');
+    const statusEl = document.querySelector<HTMLElement>('[data-reel-status]');
+
+    if (reelBtn && !reelBtn.dataset.bound) {
+      reelBtn.dataset.bound = 'true';
+      reelBtn.addEventListener('click', () => {
+        window.dispatchEvent(
+          new CustomEvent('meend:play-reel', { detail: { duration: '0:45' } })
+        );
+        if (statusEl) {
+          statusEl.textContent = 'Reel playback will connect in v0.4.';
+        }
+      });
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-play-track]').forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        window.dispatchEvent(
+          new CustomEvent('meend:play-track', {
+            detail: { id: btn.dataset.playTrack, title: btn.dataset.trackTitle },
+          })
+        );
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', bindHomeAudioEvents);
+</script>

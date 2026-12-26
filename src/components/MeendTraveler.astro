@@ -1,0 +1,414 @@
+---
+/**
+ * Traveling Pitch Point + Slur mark (Meend).
+ * Mounted ONLY on Home (src/pages/index.astro) so subpages keep calm breathing room.
+ *
+ * Uses two clipped SVG layers (Control Room bone/brass, Live Room graphite/bronze)
+ * clipped dynamically to each visible <section data-room="..."> band so crossing
+ * a dark/light seam splits ink polarity in real time without mix-blend-mode: difference.
+ */
+---
+
+<div
+  id="meend-traveler"
+  class="meend-traveler-layer"
+  aria-hidden="true"
+>
+  <svg
+    id="meend-traveler-svg"
+    class="meend-traveler-svg"
+    width="100%"
+    height="100%"
+  >
+    <defs>
+      <clipPath id="meend-clip-control" clipPathUnits="userSpaceOnUse"></clipPath>
+      <clipPath id="meend-clip-live" clipPathUnits="userSpaceOnUse"></clipPath>
+    </defs>
+
+    <!-- Control Room layer (dark bands: raw brass origin dot + warm chalk slur) -->
+    <g clip-path="url(#meend-clip-control)">
+      <path
+        class="traveler-trail traveler-trail-control"
+        d=""
+        fill="none"
+        stroke="#C2A26D"
+        stroke-width="0.9"
+        stroke-linecap="round"
+        opacity="0"
+      />
+      <g class="traveler-glyph traveler-glyph-control" transform="translate(-300 -300)">
+        <ellipse
+          cx="28"
+          cy="49"
+          rx="11.5"
+          ry="7.6"
+          transform="rotate(-15 28 49)"
+          fill="#C2A26D"
+        />
+        <path
+          d="M 34 45.2 C 68 18, 124 8, 210 26 C 128 11.4, 72 22.8, 37.2 49.4 Z"
+          fill="#ECE8DF"
+        />
+      </g>
+    </g>
+
+    <!-- Live Room layer (light bands: burnished bronze origin dot + carbon ink slur) -->
+    <g clip-path="url(#meend-clip-live)">
+      <path
+        class="traveler-trail traveler-trail-live"
+        d=""
+        fill="none"
+        stroke="#8C6B37"
+        stroke-width="0.9"
+        stroke-linecap="round"
+        opacity="0"
+      />
+      <g class="traveler-glyph traveler-glyph-live" transform="translate(-300 -300)">
+        <ellipse
+          cx="28"
+          cy="49"
+          rx="11.5"
+          ry="7.6"
+          transform="rotate(-15 28 49)"
+          fill="#8C6B37"
+        />
+        <path
+          d="M 34 45.2 C 68 18, 124 8, 210 26 C 128 11.4, 72 22.8, 37.2 49.4 Z"
+          fill="#171614"
+        />
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .meend-traveler-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .meend-traveler-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .traveler-trail {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  interface GlyphStop {
+    el: HTMLElement;
+    docX: number;
+    docY: number;
+    scrollAt: number;
+    scale: number;
+    rotate: number;
+    opacity: number;
+  }
+
+  const GLYPH_CX = 110;
+  const GLYPH_CY = 38;
+  const LERP_TAU_SEC = 0.12; // ~120ms weighted settle, zero bounce
+  const MAX_TRAIL = 16;
+
+  let cleanupFn: (() => void) | null = null;
+
+  function smoothstep(t: number): number {
+    const c = Math.max(0, Math.min(1, t));
+    return c * c * (3 - 2 * c);
+  }
+
+  function mountTraveler() {
+    if (cleanupFn) {
+      cleanupFn();
+      cleanupFn = null;
+    }
+
+    const root = document.getElementById('meend-traveler');
+    if (!root) return;
+
+    const svg = root.querySelector<SVGSVGElement>('#meend-traveler-svg');
+    const clipControl = root.querySelector<SVGClipPathElement>('#meend-clip-control');
+    const clipLive = root.querySelector<SVGClipPathElement>('#meend-clip-live');
+    const glyphControl = root.querySelector<SVGGElement>('.traveler-glyph-control');
+    const glyphLive = root.querySelector<SVGGElement>('.traveler-glyph-live');
+    const trailControl = root.querySelector<SVGPathElement>('.traveler-trail-control');
+    const trailLive = root.querySelector<SVGPathElement>('.traveler-trail-live');
+    const slotEls = Array.from(document.querySelectorAll<HTMLElement>('[data-glyph-slot]'));
+    const bandEls = Array.from(document.querySelectorAll<HTMLElement>('section[data-room]'));
+
+    if (!svg || !clipControl || !clipLive || !glyphControl || !glyphLive || slotEls.length === 0) {
+      return;
+    }
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobileQuery = window.matchMedia('(max-width: 767px)');
+
+    let stops: GlyphStop[] = [];
+    let rafId: number | null = null;
+    let lastTime = performance.now();
+    let trail: Array<{ x: number; y: number }> = [];
+    let trailOpacity = 0;
+
+    // Live interpolated state in viewport coordinates
+    const state = { x: 0, y: 0, scale: 1, rotate: 0, opacity: 1 };
+    let initialized = false;
+
+    function measureStops() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      const sy = window.scrollY;
+      const sx = window.scrollX;
+
+      stops = slotEls.map((el, idx) => {
+        const rect = el.getBoundingClientRect();
+        const docX = rect.left + sx + rect.width * 0.5;
+        const docY = rect.top + sy + rect.height * 0.5;
+        const rawScale = Number(el.dataset.glyphScale ?? '1');
+        const rawRotate = Number(el.dataset.glyphRotate ?? '0');
+        const rawOpacity = Number(el.dataset.glyphOpacity ?? '1');
+
+        // Place each stop at natural viewport arrival; anchor first/last to top/bottom
+        let scrollAt = docY - vh * 0.48;
+        if (idx === 0) scrollAt = 0;
+        if (idx === slotEls.length - 1) scrollAt = maxScroll;
+        scrollAt = Math.max(0, Math.min(maxScroll, scrollAt));
+
+        // On mobile, simplify scale & keep X tucked safely near right edge / slot center
+        const scale = mobileQuery.matches ? Math.min(rawScale, 0.52) : rawScale;
+        const clampedX = mobileQuery.matches ? Math.min(vw - 64, Math.max(64, docX)) : docX;
+
+        return { el, docX: clampedX, docY, scrollAt, scale, rotate: rawRotate, opacity: rawOpacity };
+      });
+    }
+
+    function updateClips() {
+      const vw = window.innerWidth;
+      const controlRects: string[] = [];
+      const liveRects: string[] = [];
+
+      for (const band of bandEls) {
+        const rect = band.getBoundingClientRect();
+        if (rect.bottom <= 0 || rect.top >= window.innerHeight) continue;
+        const y = Math.max(0, rect.top).toFixed(1);
+        const h = (Math.min(window.innerHeight, rect.bottom) - Math.max(0, rect.top)).toFixed(1);
+        const el = `<rect x="0" y="${y}" width="${vw}" height="${h}"/>`;
+        if (band.dataset.room === 'live') liveRects.push(el);
+        else controlRects.push(el);
+      }
+
+      clipControl!.innerHTML = controlRects.join('');
+      clipLive!.innerHTML = liveRects.join('');
+    }
+
+    function computeTarget(): { x: number; y: number; scale: number; rotate: number; opacity: number } {
+      const sy = window.scrollY;
+      const reduced = motionQuery.matches;
+      const isMobile = mobileQuery.matches;
+
+      // On reduced motion or mobile, follow the active slot cleanly with minimal lateral travel
+      if (reduced || isMobile) {
+        let nearest = stops[0];
+        let minDist = Infinity;
+        for (const s of stops) {
+          const dist = Math.abs(s.scrollAt - sy);
+          if (dist < minDist) {
+            minDist = dist;
+            nearest = s;
+          }
+        }
+        const rect = nearest.el.getBoundingClientRect();
+        const vy = rect.top + rect.height * 0.5;
+        // Fade cleanly out if a mobile slot crosses behind the fixed top bar or bottom 4-string bar
+        const inMobileChrome =
+          isMobile && (vy < 72 || vy > window.innerHeight - 122);
+        return {
+          x: isMobile ? nearest.docX : rect.left + rect.width * 0.5,
+          y: vy,
+          scale: nearest.scale,
+          rotate: reduced ? nearest.rotate : nearest.rotate * 0.5,
+          opacity: inMobileChrome
+            ? 0
+            : isMobile
+              ? Math.min(nearest.opacity, 0.42)
+              : nearest.opacity,
+        };
+      }
+
+      if (stops.length === 1) {
+        return {
+          x: stops[0].docX,
+          y: stops[0].docY - sy,
+          scale: stops[0].scale,
+          rotate: stops[0].rotate,
+          opacity: stops[0].opacity,
+        };
+      }
+
+      let a = stops[0];
+      let b = stops[stops.length - 1];
+      for (let i = 0; i < stops.length - 1; i++) {
+        if (sy >= stops[i].scrollAt && sy <= stops[i + 1].scrollAt) {
+          a = stops[i];
+          b = stops[i + 1];
+          break;
+        }
+      }
+
+      const span = Math.max(1, b.scrollAt - a.scrollAt);
+      const t = smoothstep((sy - a.scrollAt) / span);
+      const inv = 1 - t;
+
+      // Viewport Y of endpoints anchored directly to their DOM slots
+      const ay = a.docY - sy;
+      const by = b.docY - sy;
+
+      // Curved quadratic Bezier bow sweeping gently between horizontal positions
+      const dx = b.docX - a.docX;
+      const bow = Math.sign(dx || 1) * Math.min(90, Math.abs(dx) * 0.22);
+      const cx = (a.docX + b.docX) * 0.5 + bow;
+      const cy = (ay + by) * 0.5;
+
+      return {
+        x: inv * inv * a.docX + 2 * inv * t * cx + t * t * b.docX,
+        y: inv * inv * ay + 2 * inv * t * cy + t * t * by,
+        scale: a.scale + (b.scale - a.scale) * t,
+        rotate: a.rotate + (b.rotate - a.rotate) * t,
+        opacity: a.opacity + (b.opacity - a.opacity) * t,
+      };
+    }
+
+    function applyVisuals() {
+      const transform = `translate(${state.x.toFixed(2)} ${state.y.toFixed(2)}) rotate(${state.rotate.toFixed(2)}) scale(${state.scale.toFixed(3)}) translate(${-GLYPH_CX} ${-GLYPH_CY})`;
+      glyphControl!.setAttribute('transform', transform);
+      glyphLive!.setAttribute('transform', transform);
+      glyphControl!.setAttribute('opacity', state.opacity.toFixed(3));
+      glyphLive!.setAttribute('opacity', state.opacity.toFixed(3));
+
+      if (!motionQuery.matches && !mobileQuery.matches && trail.length > 2 && trailOpacity > 0.01) {
+        const d = trail
+          .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`)
+          .join(' ');
+        const op = trailOpacity.toFixed(3);
+        trailControl?.setAttribute('d', d);
+        trailLive?.setAttribute('d', d);
+        trailControl?.setAttribute('opacity', op);
+        trailLive?.setAttribute('opacity', op);
+      } else {
+        trailControl?.setAttribute('opacity', '0');
+        trailLive?.setAttribute('opacity', '0');
+      }
+    }
+
+    function frame(now: number) {
+      rafId = null;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      updateClips();
+      const target = computeTarget();
+
+      if (!initialized || motionQuery.matches) {
+        state.x = target.x;
+        state.y = target.y;
+        state.scale = target.scale;
+        state.rotate = target.rotate;
+        state.opacity = target.opacity;
+        initialized = true;
+        trail = [];
+        trailOpacity = 0;
+        applyVisuals();
+        return;
+      }
+
+      const alpha = 1 - Math.exp(-dt / LERP_TAU_SEC);
+      const prevX = state.x;
+      const prevY = state.y;
+
+      state.x += (target.x - state.x) * alpha;
+      state.y += (target.y - state.y) * alpha;
+      state.scale += (target.scale - state.scale) * alpha;
+      state.rotate += (target.rotate - state.rotate) * alpha;
+      state.opacity += (target.opacity - state.opacity) * alpha;
+
+      const moved = Math.hypot(state.x - prevX, state.y - prevY);
+      const remaining = Math.hypot(target.x - state.x, target.y - state.y);
+
+      // Build fading hairline arc behind traveler while in motion
+      if (moved > 0.6) {
+        trail.push({ x: state.x, y: state.y });
+        if (trail.length > MAX_TRAIL) trail.shift();
+        trailOpacity = Math.min(0.32, moved * 0.018 + 0.06);
+      } else {
+        trailOpacity *= Math.exp(-dt / 0.16);
+        if (trailOpacity < 0.01) trail = [];
+      }
+
+      applyVisuals();
+
+      if (remaining > 0.25 || trailOpacity > 0.015) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+        state.x = target.x;
+        state.y = target.y;
+        state.scale = target.scale;
+        state.rotate = target.rotate;
+        state.opacity = target.opacity;
+        trailOpacity = 0;
+        trail = [];
+        applyVisuals();
+      }
+    }
+
+    function scheduleFrame() {
+      if (rafId !== null) return;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
+
+    let lastWasMobile = mobileQuery.matches;
+
+    function onResize() {
+      const nowMobile = mobileQuery.matches;
+      measureStops();
+      if (nowMobile !== lastWasMobile) {
+        lastWasMobile = nowMobile;
+        initialized = false; // snap cleanly across mobile/desktop breakpoint
+      }
+      scheduleFrame();
+    }
+
+    const ro = new ResizeObserver(onResize);
+    ro.observe(document.body);
+    window.addEventListener('scroll', scheduleFrame, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    measureStops();
+    frame(performance.now());
+
+    cleanupFn = () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      ro.disconnect();
+      window.removeEventListener('scroll', scheduleFrame);
+      window.removeEventListener('resize', onResize);
+    };
+  }
+
+  document.addEventListener('astro:page-load', mountTraveler);
+  document.addEventListener('astro:before-swap', () => {
+    if (cleanupFn) {
+      cleanupFn();
+      cleanupFn = null;
+    }
+  });
+</script>
