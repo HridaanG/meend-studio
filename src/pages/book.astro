@@ -9,7 +9,7 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
   description="Start a session or share a rough demo with Meend. We listen together and typically reply within 48 hours."
   room="control"
 >
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- Band 01 · Inquiry Form + Direct Channels (Control Room / dark) -->
     <section class="book-band first-band" data-room="control" aria-labelledby="book-title">
       <div class="meend-container">
@@ -52,6 +52,7 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
                 type="email"
                 required
                 autocomplete="email"
+                spellcheck="false"
                 placeholder="you@domain.com"
                 class="field-input"
               />
@@ -85,7 +86,9 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
                 id="inq-demo"
                 name="demoLink"
                 type="url"
-                placeholder="https://drive.google.com/... or private SoundCloud link"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="https://drive.google.com/… or private SoundCloud link"
                 class="field-input"
               />
               <p class="field-error" data-error-for="demoLink" role="alert"></p>
@@ -267,8 +270,9 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
     opacity: 0.7;
   }
 
-  .field-input:focus {
-    outline: none;
+  .field-input:focus-visible {
+    outline: 1.5px solid var(--accent);
+    outline-offset: 4px;
     border-bottom-color: var(--accent);
   }
 
@@ -431,7 +435,7 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
   }
 
   .prep-num {
-    color: var(--accent);
+    color: var(--ink);
   }
 
   .prep-work-link {
@@ -452,6 +456,10 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
   @media (max-width: 640px) {
     .field-split {
       grid-template-columns: 1fr;
+    }
+
+    .submit-btn {
+      min-height: 44px;
     }
   }
 </style>

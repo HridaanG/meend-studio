@@ -38,7 +38,7 @@ function formatRoles(roles: string[]): string {
 ---
 
 <BaseLayout title={track.data.title} description={track.data.linerNote} room="control">
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- Band 01 · Liner Note Header & Credit Block (Control Room / dark) -->
     <section class="case-band first-band" data-room="control" aria-labelledby="case-title">
       <div class="meend-container">
@@ -420,6 +420,10 @@ function formatRoles(roles: string[]): string {
 
     .credit-block {
       grid-template-columns: 1fr;
+    }
+
+    .case-play-btn {
+      min-height: 44px;
     }
   }
 </style>

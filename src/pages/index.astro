@@ -31,7 +31,7 @@ function formatRoles(roles: string[]): string {
 <BaseLayout title={SITE.name} description={SITE.description} room="control">
   <MeendTraveler />
 
-  <main class="home-main">
+  <main id="main-content" tabindex="-1" class="home-main">
     <!-- Band 01 · Hero (Control Room / dark) -->
     <section class="band band-hero" data-room="control" aria-labelledby="hero-title">
       <div class="meend-container hero-grid">
@@ -721,7 +721,7 @@ function formatRoles(roles: string[]): string {
 
   .close-year {
     font-size: 0.45em;
-    color: var(--accent);
+    color: var(--muted);
     vertical-align: middle;
     letter-spacing: 0.06em;
   }
@@ -930,6 +930,20 @@ function formatRoles(roles: string[]): string {
     .close-slot-wrap {
       justify-content: flex-start;
       min-height: 3.25rem;
+    }
+
+    .reel-trigger,
+    .play-btn,
+    .hero-secondary-link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .reel-trigger {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
     }
   }
 </style>

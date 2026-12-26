@@ -47,9 +47,11 @@
   --measure-body: 66ch;
   --header-height: 3.5rem;
   --rail-clearance-desktop: 6rem;
-  /* Reserve bottom clearance for mobile 4-string bar (and future v0.4 audio bar) */
+  /* Reserve bottom clearance for mobile 4-string bar and active AudioRail */
   --audio-bar-clearance: 1rem;
-  --mobile-nav-clearance: 7rem;
+  --mobile-nav-clearance: 7.75rem;
+  --mobile-audio-open-clearance: 15.5rem;
+  --desktop-audio-open-clearance: 5.25rem;
 
   /* Shapes & Radii */
   --radius-none: 0px;
@@ -62,7 +64,8 @@
   --duration-fast: 180ms;
   --duration-base: 340ms;
   --duration-meend: 550ms;
-  --duration-room: 600ms;
+  /* Snappy chrome polarity flip so foreground ink never lingers at 1:1 mid-gray */
+  --duration-room: 240ms;
 
   /* Tactile Film Grain */
   --grain-opacity: 0.02;

@@ -244,7 +244,10 @@ export default function AudioRail() {
   }
 
   useEffect(() => {
-    const unsub = store.subscribe(setState);
+    const unsub = store.subscribe((next) => {
+      setState(next);
+      document.documentElement.dataset.audioOpen = next.isVisible ? 'true' : 'false';
+    });
 
     const onPlayReel = () => {
       void playPayload({

@@ -28,7 +28,7 @@ const firstTrack = tracks[0];
   description="Filterable listening ledger of solo catalog releases, studies, and in-progress sessions at Meend."
   room="control"
 >
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="work-band first-band" data-room="control" aria-labelledby="work-title">
       <div class="meend-container">
         <div class="work-header">
@@ -452,6 +452,15 @@ const firstTrack = tracks[0];
       grid-column: 3;
       grid-row: 1;
       font-size: 0.7rem;
+    }
+
+    .filter-btn,
+    .work-play {
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
   }
 </style>

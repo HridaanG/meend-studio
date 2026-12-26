@@ -21,16 +21,21 @@ interface Props {
   title?: string;
   description?: string;
   room?: 'control' | 'live';
+  ogImage?: string;
 }
 
 const {
   title = SITE.name,
   description = SITE.description,
   room = SITE.defaultRoom,
+  ogImage = '/og-card.svg',
 } = Astro.props;
 
 const pageTitle = title === SITE.name ? `${SITE.name} — ${SITE.city}` : `${title} — ${SITE.name}`;
 const statusText = `${SITE.city.toUpperCase()} · ${SITE.statusLabel.toUpperCase()}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://meend.studio').href;
+const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://meend.studio').href;
+const themeColor = room === 'live' ? '#EFEBE2' : '#141311';
 ---
 
 <!doctype html>
@@ -39,12 +44,33 @@ const statusText = `${SITE.city.toUpperCase()} · ${SITE.statusLabel.toUpperCase
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content={themeColor} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={`${SITE.name} — ${SITE.tagline}`} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
     <title>{pageTitle}</title>
     <ClientRouter />
   </head>
   <body>
+    <a class="skip-link mono" href="#main-content">Skip to content</a>
+
     <header class="meend-topbar" transition:persist="meend-header">
       <div class="meend-container topbar-inner">
         <a class="topbar-wordmark" href="/" aria-label={`${SITE.name} home`}>
@@ -77,6 +103,10 @@ const statusText = `${SITE.city.toUpperCase()} · ${SITE.statusLabel.toUpperCase
           if (document.documentElement.dataset.activeRoom !== room) {
             document.documentElement.dataset.activeRoom = room;
           }
+          const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+          if (themeMeta) {
+            themeMeta.setAttribute('content', room === 'live' ? '#EFEBE2' : '#141311');
+          }
           lastActiveRoom = room;
         }
 
@@ -94,7 +124,6 @@ const statusText = `${SITE.city.toUpperCase()} · ${SITE.statusLabel.toUpperCase
               return (band.dataset.room as RoomPolarity) || 'control';
             }
           }
-          // Fallback to closest band to center
           let closest = bands[0];
           let minDist = Infinity;
           for (const band of bands) {
@@ -118,7 +147,6 @@ const statusText = `${SITE.city.toUpperCase()} · ${SITE.statusLabel.toUpperCase
             document.querySelectorAll<HTMLElement>('section[data-room="control"], section[data-room="live"]')
           );
 
-          // Set immediately for the new page's initial scroll position
           applyRoom(resolveCenterRoom());
 
           if (bands.length === 0) return;
@@ -134,7 +162,6 @@ const statusText = `${SITE.city.toUpperCase()} · ${SITE.statusLabel.toUpperCase
               }
             },
             {
-              // Narrow horizontal band at the exact vertical center of the viewport
               rootMargin: '-49% 0px -49% 0px',
               threshold: 0,
             }
@@ -144,7 +171,6 @@ const statusText = `${SITE.city.toUpperCase()} · ${SITE.statusLabel.toUpperCase
           win.__meendRoomObserver = observer;
         }
 
-        // Preserve polarity seamlessly across DOM swaps to avoid flash
         document.addEventListener('astro:before-swap', (event) => {
           event.newDocument.documentElement.dataset.activeRoom = lastActiveRoom;
           if (win.__meendRoomObserver) {
@@ -209,7 +235,6 @@ const statusText = `${SITE.city.toUpperCase()} · ${SITE.statusLabel.toUpperCase
 
   @media (min-width: 768px) {
     .topbar-inner {
-      /* Align cleanly without colliding with the pinned vertical rail */
       padding-right: max(var(--container-gutter), var(--rail-clearance-desktop));
     }
   }

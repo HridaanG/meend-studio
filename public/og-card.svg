@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Meend — Sound built in the glide">
+  <defs>
+    <radialGradient id="warm-glow" cx="76%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#C2A26D" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#141311" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#141311"/>
+  <rect width="1200" height="630" fill="url(#warm-glow)"/>
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#ECE8DF" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- Top chrome -->
+  <text x="92" y="108" fill="#ECE8DF" font-family="Georgia, serif" font-size="34" letter-spacing="-0.6">meend</text>
+  <text x="1108" y="104" text-anchor="end" fill="#8E887E" font-family="monospace" font-size="16" letter-spacing="2">MUMBAI · STUDIO</text>
+  <line x1="92" y1="136" x2="1108" y2="136" stroke="#ECE8DF" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- Headline -->
+  <text x="92" y="318" fill="#ECE8DF" font-family="Georgia, serif" font-size="96" letter-spacing="-2">Sound built</text>
+  <text x="92" y="416" fill="#C2A26D" font-family="Georgia, serif" font-style="italic" font-size="96" letter-spacing="-2">in the glide.</text>
+
+  <!-- Bespoke Pitch Point + Slur mark -->
+  <g transform="translate(760 282) scale(1.45)">
+    <ellipse cx="28" cy="49" rx="11.5" ry="7.6" transform="rotate(-15 28 49)" fill="#C2A26D"/>
+    <path d="M 34 45.2 C 68 18, 124 8, 210 26 C 128 11.4, 72 22.8, 37.2 49.4 Z" fill="#ECE8DF"/>
+  </g>
+
+  <!-- Bottom rule & framing -->
+  <line x1="92" y1="494" x2="1108" y2="494" stroke="#ECE8DF" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="92" y="538" fill="#8E887E" font-family="sans-serif" font-size="22">Two producers. Released solo craft meets fresh university sketches.</text>
+
+  <!-- Miniature 4-string signature on right -->
+  <g transform="translate(1038 494)">
+    <line x1="0" y1="16" x2="0" y2="54" stroke="#C2A26D" stroke-width="1.75"/>
+    <line x1="20" y1="16" x2="20" y2="54" stroke="#ECE8DF" stroke-opacity="0.22" stroke-width="1.4"/>
+    <line x1="40" y1="16" x2="40" y2="54" stroke="#ECE8DF" stroke-opacity="0.22" stroke-width="1.1"/>
+    <line x1="60" y1="16" x2="60" y2="54" stroke="#ECE8DF" stroke-opacity="0.22" stroke-width="0.85"/>
+    <circle cx="0" cy="28" r="4" fill="#C2A26D"/>
+  </g>
+</svg>
