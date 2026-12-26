@@ -52,7 +52,7 @@ const workflowSteps = [
           Two ears,<br /><em>one room.</em>
         </h1>
         <p class="studio-lead">
-          No rack-unit gallery and no borrowed credits. Meend pairs one producer&rsquo;s released solo discipline with another&rsquo;s restless sketch desk &mdash; focused on how a record actually feels when the lights are off.
+          Two desks, one shared ear. Meend pairs released solo production craft with an active university sketch library, focused on how a song holds up in a quiet room.
         </p>
       </div>
     </section>
@@ -62,7 +62,7 @@ const workflowSteps = [
       <div class="meend-container">
         <div class="band-head">
           <h2 id="duo-title" class="band-heading">The Duo</h2>
-          <span class="mono muted-text">Zero joint releases yet · Building first slate</span>
+          <span class="mono muted-text">Building our first joint slate</span>
         </div>
 
         <div class="duo-grid">
@@ -104,7 +104,7 @@ const workflowSteps = [
       <div class="meend-container">
         <div class="band-head">
           <h2 id="cap-title" class="band-heading">Capabilities</h2>
-          <span class="mono muted-text">Sound outcomes, not plugin lists</span>
+          <span class="mono muted-text">What leaves the room</span>
         </div>
 
         <div class="cap-grid">
@@ -161,7 +161,7 @@ const workflowSteps = [
         </ol>
 
         <p class="hybrid-note">
-          Lean hybrid workflow &mdash; we work between both desks and book trusted live session musicians only when the song genuinely calls for real wood, breath, or strings.
+          We track and mix between both desks, bringing in trusted live session players only when a song calls for real wood, breath, or strings.
         </p>
       </div>
     </section>
@@ -507,3 +507,19 @@ const workflowSteps = [
     }
   }
 </style>
+
+<script>
+  function bindStudioDrawerEscape() {
+    const drawer = document.querySelector<HTMLDetailsElement>('.notes-drawer');
+    if (!drawer || drawer.dataset.escBound) return;
+    drawer.dataset.escBound = 'true';
+    drawer.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && drawer.open) {
+        drawer.open = false;
+        drawer.querySelector('summary')?.focus();
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', bindStudioDrawerEscape);
+</script>

@@ -33,6 +33,7 @@ export default function AudioRail() {
   const rafRef = useRef<number | null>(null);
   const waveRef = useRef<HTMLDivElement | null>(null);
   const isPlayingRef = useRef(false);
+  const isDraggingRef = useRef(false);
   const activeUrlRef = useRef<string | null>(null);
   const tokenRef = useRef(0);
 
@@ -47,6 +48,10 @@ export default function AudioRail() {
     stopProgressLoop();
     const tick = () => {
       if (!isPlayingRef.current || !bufferRef.current) return;
+      if (isDraggingRef.current) {
+        rafRef.current = requestAnimationFrame(tick);
+        return;
+      }
       const ctx = getSharedAudioContext();
       const elapsed = offsetRef.current + (ctx.currentTime - startedAtCtxRef.current);
       const dur = bufferRef.current.duration;
@@ -265,15 +270,26 @@ export default function AudioRail() {
       }
     };
 
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      const target = event.target as HTMLElement | null;
+      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      if (store.getState().isVisible && !target?.closest('details[open]')) {
+        void dismissRail();
+      }
+    };
+
     window.addEventListener('meend:play-reel', onPlayReel);
     window.addEventListener('meend:play-track', onPlayTrack);
     window.addEventListener('meend:pause-others', onPauseOthers);
+    window.addEventListener('keydown', onEscape);
 
     return () => {
       unsub();
       window.removeEventListener('meend:play-reel', onPlayReel);
       window.removeEventListener('meend:play-track', onPlayTrack);
       window.removeEventListener('meend:pause-others', onPauseOthers);
+      window.removeEventListener('keydown', onEscape);
       stopProgressLoop();
     };
   }, []);
@@ -295,11 +311,41 @@ export default function AudioRail() {
       ? `M 0 ${WAVE_H - 2} Q ${(cursorX * 0.5).toFixed(1)} ${WAVE_H + 3.5} ${cursorX.toFixed(1)} ${WAVE_H - 2}`
       : '';
 
-  function handlePointerScrub(event: PointerEvent) {
-    if (!waveRef.current) return;
+  function ratioFromPointer(event: PointerEvent): number {
+    if (!waveRef.current) return 0;
     const rect = waveRef.current.getBoundingClientRect();
-    const ratio = (event.clientX - rect.left) / Math.max(1, rect.width);
-    void seekToRatio(ratio);
+    return Math.max(0, Math.min(1, (event.clientX - rect.left) / Math.max(1, rect.width)));
+  }
+
+  function handlePointerDown(event: PointerEvent) {
+    if (isDraggingRef.current) return;
+    isDraggingRef.current = true;
+    const target = event.currentTarget as HTMLElement | null;
+    try {
+      target?.setPointerCapture(event.pointerId);
+    } catch {
+      // ignore if unsupported
+    }
+    const ratio = ratioFromPointer(event);
+    store.setState({ currentTime: ratio * (bufferRef.current?.duration ?? state.duration) });
+  }
+
+  function handlePointerMove(event: PointerEvent) {
+    if (!isDraggingRef.current) return;
+    const ratio = ratioFromPointer(event);
+    store.setState({ currentTime: ratio * (bufferRef.current?.duration ?? state.duration) });
+  }
+
+  function handlePointerUp(event: PointerEvent) {
+    if (!isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    const target = event.currentTarget as HTMLElement | null;
+    try {
+      target?.releasePointerCapture(event.pointerId);
+    } catch {
+      // ignore
+    }
+    void seekToRatio(ratioFromPointer(event));
   }
 
   function handleKeyScrub(event: KeyboardEvent) {
@@ -362,7 +408,10 @@ export default function AudioRail() {
           aria-valuemax={Math.round(state.duration)}
           aria-valuenow={Math.round(state.currentTime)}
           aria-valuetext={`${formatTime(state.currentTime)} of ${formatTime(state.duration)}`}
-          onPointerDown={(e) => handlePointerScrub(e as unknown as PointerEvent)}
+          onPointerDown={(e) => handlePointerDown(e as unknown as PointerEvent)}
+          onPointerMove={(e) => handlePointerMove(e as unknown as PointerEvent)}
+          onPointerUp={(e) => handlePointerUp(e as unknown as PointerEvent)}
+          onPointerCancel={(e) => handlePointerUp(e as unknown as PointerEvent)}
           onKeyDown={(e) => handleKeyScrub(e as unknown as KeyboardEvent)}
         >
           <svg

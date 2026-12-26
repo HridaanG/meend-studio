@@ -83,9 +83,12 @@ h4 {
   margin: 0;
 }
 
-p {
+p,
+dd,
+blockquote p {
   margin: 0;
   max-width: var(--measure-body);
+  text-wrap: pretty;
 }
 
 a {
@@ -111,12 +114,14 @@ svg {
 }
 
 /* Tabular mono metadata utility */
-.mono {
+.mono,
+time {
   font-family: var(--font-mono);
   font-size: var(--text-mono);
   line-height: var(--leading-mono);
   letter-spacing: var(--tracking-mono);
   font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
 }
 
 /* Reusable warm desaturated duotone grading so mismatched v2 photos unify.

@@ -155,6 +155,8 @@
   color: var(--chrome-muted);
   white-space: nowrap;
   font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
 }
 
 .audio-close-btn {

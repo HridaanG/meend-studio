@@ -788,6 +788,13 @@ const mobileX = [40, 120, 200, 280];
     window.addEventListener('scroll', syncBeadToScroll, { passive: true });
     window.addEventListener('resize', syncBeadToScroll, { passive: true });
 
+    // Instant Escape-to-dismiss for focused rail tooltip
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const active = document.activeElement as HTMLElement | null;
+      if (active?.closest('#meend-rail')) active.blur();
+    });
+
     // Initial placement
     setActiveState(activeIndex);
     setDesktopBead(DESKTOP_X[activeIndex] ?? DESKTOP_X[0], getDesktopTargetY());

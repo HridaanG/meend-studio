@@ -35,7 +35,7 @@ const firstTrack = tracks[0];
           <div>
             <h1 id="work-title" class="work-title">Work <em>ledger</em></h1>
             <p class="work-intro">
-              Solo releases from Kabir&rsquo;s catalog, university-room studies from Aarav, and early shared sketches &mdash; labeled honestly.
+              Solo releases from Kabir&rsquo;s catalog, university-room studies from Aarav, and shared sketches still in progress.
             </p>
           </div>
 
@@ -208,7 +208,12 @@ const firstTrack = tracks[0];
     cursor: pointer;
     transition:
       color var(--duration-fast) var(--ease-meend),
-      border-color var(--duration-fast) var(--ease-meend);
+      border-color var(--duration-fast) var(--ease-meend),
+      transform 120ms var(--ease-meend);
+  }
+
+  .filter-btn:active {
+    transform: scale(0.97);
   }
 
   .filter-btn[aria-pressed='true'] {
@@ -357,7 +362,17 @@ const firstTrack = tracks[0];
   }
 
   .preview-sleeve img {
-    transition: opacity 220ms var(--ease-meend);
+    transition: opacity 180ms var(--ease-meend);
+  }
+
+  .preview-sleeve.is-swapping img {
+    opacity: 0.65;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preview-sleeve img {
+      transition-duration: 0.01ms;
+    }
   }
 
   .preview-title {
@@ -455,10 +470,15 @@ const firstTrack = tracks[0];
 
     function updatePreview(row: HTMLLIElement) {
       if (!previewImg) return;
+      const sleeve = previewImg.closest('.preview-sleeve');
       const nextSrc = row.dataset.previewCover ?? '';
       if (nextSrc && previewImg.getAttribute('src') !== nextSrc) {
-        previewImg.setAttribute('src', nextSrc);
-        previewImg.setAttribute('alt', `${row.dataset.previewTitle ?? 'Track'} cover preview`);
+        sleeve?.classList.add('is-swapping');
+        window.setTimeout(() => {
+          previewImg.setAttribute('src', nextSrc);
+          previewImg.setAttribute('alt', `${row.dataset.previewTitle ?? 'Track'} cover preview`);
+          sleeve?.classList.remove('is-swapping');
+        }, 70);
       }
       if (previewTitle) previewTitle.textContent = row.dataset.previewTitle ?? '';
       if (previewMeta) previewMeta.textContent = row.dataset.previewMeta ?? '';
