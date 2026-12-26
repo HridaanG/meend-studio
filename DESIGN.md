@@ -1,17 +1,23 @@
 ---
 name: Meend
-description: Dual-room editorial design system for a two-producer music production studio.
+description: Midnight Raga dual-room design system for a two-producer music production studio.
 colors:
-  control-bg: "#141311"
-  control-ink: "#ECE8DF"
-  control-muted: "#8E887E"
-  control-accent: "#C2A26D"
-  control-border: "rgba(236, 232, 223, 0.12)"
-  live-bg: "#EFEBE2"
-  live-ink: "#171614"
-  live-muted: "#6E685F"
-  live-accent: "#8C6B37"
-  live-border: "rgba(23, 22, 20, 0.12)"
+  control-bg: "#0B1020"
+  control-surface: "#121930"
+  control-ink: "#F2ECE1"
+  control-muted: "#8C96B4"
+  control-accent: "#E09F3E"
+  control-accent-bright: "#F4C16D"
+  control-shimmer: "#1B5E63"
+  control-border: "rgba(242, 236, 225, 0.12)"
+  live-bg: "#F3EDE2"
+  live-surface: "#E9E0D1"
+  live-ink: "#10172B"
+  live-muted: "#5A627A"
+  live-accent: "#B36F18"
+  live-accent-bright: "#D18A2E"
+  live-shimmer: "#1B5E63"
+  live-border: "rgba(16, 23, 43, 0.12)"
 typography:
   display:
     fontFamily: "Instrument Serif, Georgia, serif"
@@ -66,101 +72,63 @@ components:
     padding: "0.2rem 0.65rem"
 ---
 
-# Design System: Meend
+# Design System: Meend ("Midnight Raga")
 
 ## Overview
 
-**Creative North Star: "The Two-Room Acoustic Ledger"**
+**Creative North Star: "Midnight Raga — Two Rooms, Four Strings"**
 
-Meend moves between two physical listening spaces rather than a generic light/dark toggle. **Control Room** (`[data-room="control"]`) is the dim, focused desk surface where tracks, liner notes, and late-night mixes sit against warm charcoal obsidian and raw brass. **Live Room** (`[data-room="live"]`) is the daylight paper surface where context, studio philosophy, and portraits breathe against unbleached rag stock and burnished bronze.
+Meend shifts between two tactile listening surfaces inspired by late-night Indian classical acoustics. **Control Room** (`[data-room="control"]`) pairs deep midnight indigo (`#0B1020`, elevated `#121930`) with warm chalk ink and golden amber (`#E09F3E` / `#F4C16D`), accented sparingly by peacock teal shimmer (`#1B5E63`). **Live Room** (`[data-room="live"]`) answers with unbleached rag paper (`#F3EDE2`, elevated `#E9E0D1`), deep indigo ink (`#10172B`), and burnished amber (`#B36F18` / `#D18A2E`).
 
-Every surface stays flat, quiet, and materially grounded with a 2% pure-CSS tactile film-grain overlay, weighted glide motion (`--ease-meend`), and warm desaturated duotone photo grading (`.meend-photo`) so mismatched v2 photography reads as one deliberate contact sheet. There are no glossy cards, no physical gear racks, no spring bounce, and no decorative UI chrome.
-
-**Key Characteristics:**
-- Dual named room surfaces via `[data-room="control"]` and `[data-room="live"]`
-- High-contrast editorial serif (`Instrument Serif`, upright + italic) paired with utilitarian `Inter` and tabular `IBM Plex Mono`
-- Hairline structural rules (`0.12` alpha) instead of drop shadows
-- Weighted, non-bouncing glide curve (`--ease-meend: cubic-bezier(0.22, 1, 0.36, 1)`)
-- Built-in `.meend-photo` duotone grading utility for automatic v2 photo cohesion
+Navigation is decoupled clearly: the pinned frosted-indigo top header owns route links (`Home`, `Work`, `Studio`, `Book`) with a warm-amber Bhatkhande slur arc gliding beneath the active link, while the right-edge **4-string sitar rail** visualizes section progress and fires the golden *meend* slide arc on route changes.
 
 ## Colors
 
-A restrained acoustic palette pairing warm charcoal and raw brass with unbleached paper and burnished bronze.
-
 ### Control Room (`[data-room="control"]`, default)
-- **Obsidian Felt** (`#141311`): Primary dark canvas and photo shadow anchor.
-- **Warm Chalk** (`#ECE8DF`): Primary reading ink (~15.4:1 contrast on `#141311`).
-- **Tarnished Ash** (`#8E887E`): Secondary metadata and muted captions (~5.3:1 contrast).
-- **Raw Brass** (`#C2A26D`): Primary accent for active links, focus rings, origin markers, and hairline highlights (~7.6:1 contrast).
-- **Studio Rule** (`rgba(236, 232, 223, 0.12)`): Hairline structural dividers and subtle borders.
+- **Midnight Indigo** (`#0B1020`): Primary dark listening canvas and photo shadow anchor.
+- **Deep Indigo Surface** (`#121930`): Elevated panels, audio rail, and subtle tonal contrast.
+- **Warm Chalk** (`#F2ECE1`): Primary reading ink (~16.4:1 contrast).
+- **Twilight Slate** (`#8C96B4`): Secondary metadata and muted captions (~6.1:1 contrast).
+- **Warm Amber** (`#E09F3E`): Primary accent for active links, slur arcs, origin tags, and playheads (~8.5:1 contrast).
+- **Pale Gold** (`#F4C16D`): Luminous highlight for the sitar golden bead, glow, and focus rings (~11.8:1 contrast).
+- **Peacock Shimmer** (`#1B5E63`): Rare atmospheric tint in deepest shadows and visual artwork.
+- **Indigo Rule** (`rgba(242, 236, 225, 0.12)`): Hairline structural dividers.
 
 ### Live Room (`[data-room="live"]`)
-- **Rag Paper** (`#EFEBE2`): Primary light canvas.
-- **Carbon Ink** (`#171614`): Primary reading ink (~15.3:1 contrast on `#EFEBE2`).
-- **Graphite Mute** (`#6E685F`): Secondary metadata and muted captions (~4.8:1 contrast).
-- **Burnished Bronze** (`#8C6B37`): Primary accent for focus rings, underlines, large display accents, and UI borders (~4.1:1 contrast on `#EFEBE2`).
-- **Paper Rule** (`rgba(23, 22, 20, 0.12)`): Hairline structural dividers and subtle borders.
-
-### Named Rules
-**The Two-Room Semantic Rule.** Never hardcode hex values inside components; always reference `--bg`, `--ink`, `--muted`, `--accent`, and `--border` so every block transitions effortlessly between `[data-room="control"]` and `[data-room="live"]`.
-
-**The Bronze Contrast Rule.** On Live Room surfaces (`#EFEBE2`), Burnished Bronze (`#8C6B37`) sits at ~4.1:1 — use it for large text, borders, rules, focus outlines, and underlined links, while keeping small body copy in Carbon Ink (`#171614`) or Graphite Mute (`#6E685F`).
+- **Rag Paper** (`#F3EDE2`): Primary light canvas.
+- **Warm Stone Surface** (`#E9E0D1`): Elevated light panels and subtle banding.
+- **Deep Indigo Ink** (`#10172B`): Primary reading ink (~15.5:1 contrast).
+- **Slate Mute** (`#5A627A`): Secondary metadata (~5.2:1 contrast).
+- **Burnished Amber** (`#B36F18`) & **Bright Amber** (`#D18A2E`): Large display accents, underlines, and structural arcs. Keep small body text in Deep Indigo Ink (`#10172B`) or Slate Mute (`#5A627A`).
+- **Peacock Shimmer** (`#1B5E63`): Subtle secondary art accent.
+- **Paper Rule** (`rgba(16, 23, 43, 0.12)`): Hairline structural dividers.
 
 ## Typography
 
-**Display / Body / Mono Fonts:** `Instrument Serif` (upright + italic, self-hosted via `@fontsource/instrument-serif`), `Inter` (400/500/600 via `@fontsource/inter`), and `IBM Plex Mono` (400/500 via `@fontsource/ibm-plex-mono`).
+**Display / Body / Mono Fonts:** `Instrument Serif` (upright + italic), `Inter` (400/500/600), and `IBM Plex Mono` (400/500 with `font-variant-numeric: tabular-nums`).
 
-- **Display** (`Instrument Serif`, 400, `clamp(3rem, 7.2vw, 6rem)`, line-height `1.02`, tracking `-0.025em`): Hero statements and studio wordmark.
-- **Headings** (`Instrument Serif`, 400, `h1` `clamp(2.25rem, 4.5vw, 3.75rem)`, `h2` `clamp(1.75rem, 3vw, 2.5rem)`, line-height `1.12`): Section headers and track titles; italic reserved for musical nuance, song subtitles, or contrast phrases.
-- **Body** (`Inter`, 400, `1rem`, line-height `1.62`, measure `66ch`): Liner notes, founder bios, and readable prose.
-- **Metadata / Mono** (`IBM Plex Mono`, 400/500, `0.75rem`, line-height `1.45`, tracking `0.04em`, `font-variant-numeric: tabular-nums`): Strictly reserved for real numeric/index metadata — BPM, duration, year, swara nav index, and origin tags.
+- **Display** (`Instrument Serif`, 400, `clamp(3.2rem, 7.5vw, 7rem)`, line-height `0.95`, tracking `-0.025em`): Hero statements.
+- **Headings** (`Instrument Serif`, 400, `text-wrap: balance`): Section headers and track titles.
+- **Body** (`Inter`, 400, `1rem`, line-height `1.62`, `text-wrap: pretty`, measure `66ch`).
+- **Metadata / Mono** (`IBM Plex Mono`, 400/500, `0.75rem`, tabular numerals): Timestamps, BPM, years, indices, and status markers.
 
-### Named Rules
-**The Tabular Measurement Rule.** Always apply `.mono` (with `font-variant-numeric: tabular-nums`) to timestamps, BPMs, years, and nav indices so track rows align cleanly like a cue sheet.
+## Layout & Elevation
 
-## Layout
+- Flat acoustic hierarchy: tonal surface shifts (`--bg` / `--surface`), hairline rules (`--border`), and frosted-indigo chrome (`backdrop-filter: blur(12px)`).
+- Pinned header owns primary navigation (`meend` left, `Home / Work / Studio / Book` right with animated Bhatkhande slur arc).
+- Right-edge 4-string metallic sitar rail (vertical on desktop `>= 768px`, slim horizontal golden-slide strip under the header on mobile `< 768px`).
+- Corner `AmbientCornerWidget` anchored bottom-left (never collides with the main `AudioRail`).
 
-- Centered reading container (`.meend-container`) capped at `76rem` with fluid horizontal gutters `clamp(1.25rem, 4vw, 3rem)`.
-- Body prose capped at `66ch` for comfortable reading across breakpoints.
-- Spacing follows a calm 4px/8px-derived scale (`--space-1` `0.25rem` through `--space-24` `6rem`), prioritizing vertical silence between rooms and sections over dense box grids.
-- Multi-column sections collapse cleanly to a single column on narrow viewports with zero horizontal overflow.
+## Motion & Media
 
-## Elevation & Depth
-
-No drop shadows and no glassmorphism. Depth is communicated strictly through:
-1. Tonal surface shifts between `[data-room="control"]`, `[data-room="live"]`, and `--surface-elevated` (`3.5%` ink wash).
-2. Crisp `1px` hairline rules (`--border`).
-3. A subtle, fixed `2%` opacity pure-CSS film-grain overlay (`body::before`, `pointer-events: none`).
-
-### Named Rules
-**The Flat Acoustics Rule.** Declare separation once — use a hairline rule or a room surface shift, never a `box-shadow` under a border.
-
-## Shapes
-
-Sharp, architectural framing:
-- Media frames and placeholder plates: `--radius-sm` (`2px`) or `--radius-none` (`0px`).
-- Inline containers / subtle panels: `--radius-md` (`4px`).
-- Compact metadata tags (origin tags such as `catalog`, `study`, `wip`): `--radius-pill` (`9999px`).
-
-## Components
-
-- **`.meend-photo` (Signature Media Utility):** Warm desaturated duotone grading wrapper (`position: relative; overflow: hidden; isolation: isolate`) applying grayscale, subtle contrast/sepia shift, and a `soft-light` brass/bronze wash (`--photo-tint`) over `--photo-shadow`. Works cleanly on wrapper containers holding `<img>` and falls back to the tonal filter when applied directly to an `<img>`.
-- **Origin Tag (`.origin-tag`):** Compact pill using `.mono` styling to distinguish `catalog`, `study`, and `wip` honesty states with a `1px solid var(--border)` hairline border.
-- **Navigation Ledger:** 4-item navigation sourced exclusively from `src/data/site.ts` (`id`, `index`, `swara`, `label`, `href`). Tabular index + swara label anchor the route cleanly without decorative clutter.
-- **Links & Focus States:** Thin `1px` underlines offset by `0.22em` transitioning via `--ease-meend` (`180ms`) to `--accent`. Keyboard focus uses a crisp `1.5px solid var(--focus-ring)` outline offset by `3px`.
+- Weighted string-tension easing: `--ease-meend: cubic-bezier(0.22, 1, 0.36, 1)`.
+- Snappy chrome polarity flip (`--duration-room: 240ms`) prevents foreground ink from stalling at mid-gray during room transitions.
+- Traveling peacock feather (`MeendTraveler.astro`) runs purely on GPU-composited `transform: translate3d(...)` and `opacity` with damped `rAF` lerp (`0.08`) inside a fixed `pointer-events: none` layer on Home only.
+- `.meend-photo` harmonizes photography with deep indigo shadows (`#0B1020` / `#10172B`) and warm amber highlights (`#E09F3E` / `#D18A2E`).
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** use `--ease-meend: cubic-bezier(0.22, 1, 0.36, 1)` for every transition so UI movement glides like string tension.
-- **Do** wrap real v2 photography and portraits inside `.meend-photo` so disparate lighting and color temperatures unify automatically.
-- **Do** respect `prefers-reduced-motion: reduce` globally (already enforced in `src/styles/global.css`).
-- **Do** keep tabular numerals on all duration, BPM, year, and index columns.
-- **Do** label tracks honestly as `catalog`, `study`, or `wip`.
-
-### Don't:
-- **Don't** add spring/bounce easing curves, scattered scroll fades, or decorative animations.
-- **Don't** hardcode room colors outside `src/styles/tokens.css`.
-- **Don't** use `IBM Plex Mono` for long prose or decorative eyebrows above headings.
-- **Don't** introduce drop shadows, rounded SaaS card kits, Three.js, React, GSAP, or UI component libraries.
-- **Don't** use Burnished Bronze (`#8C6B37`) for small body copy on Live Room (`#EFEBE2`) surfaces.
+- **Do** use semantic CSS variables (`--bg`, `--surface`, `--ink`, `--muted`, `--accent`, `--accent-bright`, `--shimmer`, `--border`).
+- **Do** respect `prefers-reduced-motion: reduce` globally and keep ambient audio strictly opt-in (zero autoplay).
+- **Don't** place text inside generated artwork or reintroduce drop-shadow card kits.
+- **Don't** use Burnished Amber (`#B36F18`) for small body copy on Live Room (`#F3EDE2`).

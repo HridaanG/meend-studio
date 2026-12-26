@@ -15,6 +15,7 @@ import '../styles/audio.css';
 
 import FourStringRail from '../components/FourStringRail.astro';
 import AudioRail from '../components/AudioRail';
+import AmbientCornerWidget from '../components/AmbientCornerWidget';
 import { SITE } from '../data/site';
 
 interface Props {
@@ -32,10 +33,10 @@ const {
 } = Astro.props;
 
 const pageTitle = title === SITE.name ? `${SITE.name} — ${SITE.city}` : `${title} — ${SITE.name}`;
-const statusText = `${SITE.city.toUpperCase()} · ${SITE.statusLabel.toUpperCase()}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://meend.studio').href;
 const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://meend.studio').href;
-const themeColor = room === 'live' ? '#EFEBE2' : '#141311';
+const themeColor = room === 'live' ? '#F3EDE2' : '#0B1020';
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
 
 <!doctype html>
@@ -76,17 +77,90 @@ const themeColor = room === 'live' ? '#EFEBE2' : '#141311';
         <a class="topbar-wordmark" href="/" aria-label={`${SITE.name} home`}>
           {SITE.name.toLowerCase()}
         </a>
-        <span class="mono topbar-status">{statusText}</span>
+
+        <nav class="topbar-nav" aria-label="Primary navigation">
+          <ul class="topbar-nav-list" data-header-nav>
+            {SITE.nav.map((item) => {
+              const target = item.href.replace(/\/+$/, '') || '/';
+              const active =
+                target === '/'
+                  ? pathname === '/'
+                  : pathname === target || pathname.startsWith(`${target}/`);
+              return (
+                <li>
+                  <a
+                    class="topbar-nav-link"
+                    href={item.href}
+                    data-nav-href={target}
+                    data-active={active ? 'true' : 'false'}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <span class="topbar-slur" data-header-slur aria-hidden="true">
+            <svg viewBox="0 0 64 10" preserveAspectRatio="none" width="64" height="10">
+              <path
+                d="M 2 2 C 20 9.5, 44 9.5, 62 2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.35"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+        </nav>
       </div>
     </header>
 
     <slot />
 
+    <AmbientCornerWidget client:load transition:persist="meend-ambient" />
     <AudioRail client:load transition:persist="meend-audio" />
     <FourStringRail />
 
     <script>
       type RoomPolarity = 'control' | 'live';
+
+      function normalizeNavPath(path: string): string {
+        return path.replace(/\/+$/, '') || '/';
+      }
+
+      function updateHeaderNav() {
+        const navList = document.querySelector<HTMLElement>('[data-header-nav]');
+        const slur = document.querySelector<HTMLElement>('[data-header-slur]');
+        if (!navList || !slur) return;
+
+        const current = normalizeNavPath(window.location.pathname);
+        const links = Array.from(navList.querySelectorAll<HTMLAnchorElement>('.topbar-nav-link'));
+        let activeLink: HTMLAnchorElement | null = null;
+
+        links.forEach((link) => {
+          const target = normalizeNavPath(link.dataset.navHref || '/');
+          const isActive =
+            target === '/' ? current === '/' : current === target || current.startsWith(`${target}/`);
+          link.setAttribute('data-active', isActive ? 'true' : 'false');
+          if (isActive) {
+            link.setAttribute('aria-current', 'page');
+            activeLink = link;
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        const navRect = navList.parentElement?.getBoundingClientRect();
+        if (activeLink && navRect) {
+          const r = (activeLink as HTMLAnchorElement).getBoundingClientRect();
+          slur.style.width = `${Math.max(28, r.width).toFixed(1)}px`;
+          slur.style.transform = `translateX(${(r.left - navRect.left).toFixed(1)}px)`;
+          slur.style.opacity = '1';
+        } else {
+          slur.style.opacity = '0';
+        }
+      }
 
       function initRoomPolarityEngine() {
         const win = window as unknown as {
@@ -105,7 +179,7 @@ const themeColor = room === 'live' ? '#EFEBE2' : '#141311';
           }
           const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
           if (themeMeta) {
-            themeMeta.setAttribute('content', room === 'live' ? '#EFEBE2' : '#141311');
+            themeMeta.setAttribute('content', room === 'live' ? '#F3EDE2' : '#0B1020');
           }
           lastActiveRoom = room;
         }
@@ -148,6 +222,7 @@ const themeColor = room === 'live' ? '#EFEBE2' : '#141311';
           );
 
           applyRoom(resolveCenterRoom());
+          updateHeaderNav();
 
           if (bands.length === 0) return;
 
@@ -180,6 +255,7 @@ const themeColor = room === 'live' ? '#EFEBE2' : '#141311';
         });
 
         document.addEventListener('astro:page-load', observePageBands);
+        window.addEventListener('resize', updateHeaderNav, { passive: true });
       }
 
       initRoomPolarityEngine();
@@ -195,8 +271,8 @@ const themeColor = room === 'live' ? '#EFEBE2' : '#141311';
     inset-inline: 0;
     z-index: 50;
     background-color: var(--chrome-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--chrome-border);
     transition:
       background-color var(--duration-room) var(--ease-meend),
@@ -214,7 +290,7 @@ const themeColor = room === 'live' ? '#EFEBE2' : '#141311';
 
   .topbar-wordmark {
     font-family: var(--font-display);
-    font-size: 1.625rem;
+    font-size: 1.7rem;
     line-height: 1;
     letter-spacing: -0.02em;
     color: var(--chrome-ink);
@@ -223,19 +299,94 @@ const themeColor = room === 'live' ? '#EFEBE2' : '#141311';
   }
 
   .topbar-wordmark:hover {
-    color: var(--chrome-accent);
+    color: var(--chrome-accent-bright);
   }
 
-  .topbar-status {
+  .topbar-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .topbar-nav-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 2.4vw, 1.85rem);
+  }
+
+  .topbar-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
     color: var(--chrome-muted);
-    letter-spacing: 0.08em;
-    white-space: nowrap;
-    transition: color var(--duration-room) var(--ease-meend);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-meend);
+  }
+
+  .topbar-nav-link[data-active='true'] {
+    color: var(--chrome-ink);
+  }
+
+  .topbar-nav-link:focus-visible {
+    outline: 1.5px solid var(--chrome-accent-bright);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .topbar-nav-link:hover {
+      color: var(--chrome-accent-bright);
+    }
+  }
+
+  .topbar-slur {
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    height: 10px;
+    color: var(--chrome-accent);
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      transform 420ms var(--ease-meend),
+      width 420ms var(--ease-meend),
+      opacity 220ms var(--ease-meend),
+      color var(--duration-room) var(--ease-meend);
+  }
+
+  .topbar-slur svg {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
   @media (min-width: 768px) {
     .topbar-inner {
       padding-right: max(var(--container-gutter), var(--rail-clearance-desktop));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .topbar-nav-list {
+      gap: 0.85rem;
+    }
+
+    .topbar-nav-link {
+      font-size: 0.8125rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .topbar-slur {
+      transition-duration: 0.01ms;
     }
   }
 </style>

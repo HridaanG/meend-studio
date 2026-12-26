@@ -484,9 +484,110 @@
   color: var(--muted);
 }
 
+/* Corner Ambient Audio & Visualizer Widget */
+.ambient-widget {
+  position: fixed;
+  left: clamp(0.85rem, 2vw, 1.5rem);
+  bottom: calc(var(--audio-bar-clearance) + env(safe-area-inset-bottom, 0px));
+  z-index: 54;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.8rem;
+  background-color: var(--chrome-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--chrome-border);
+  border-radius: var(--radius-pill);
+  color: var(--chrome-ink);
+  cursor: pointer;
+  transition:
+    bottom 280ms var(--ease-meend),
+    background-color var(--duration-room) var(--ease-meend),
+    border-color var(--duration-fast) var(--ease-meend),
+    color var(--duration-fast) var(--ease-meend),
+    transform 140ms var(--ease-meend);
+}
+
+.ambient-widget:active {
+  transform: scale(0.97);
+}
+
+.ambient-widget[data-active='true'] {
+  border-color: var(--chrome-accent);
+  color: var(--chrome-ink);
+}
+
+.ambient-widget:focus-visible {
+  outline: 1.5px solid var(--chrome-accent-bright);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ambient-widget:hover {
+    border-color: var(--chrome-accent);
+    color: var(--chrome-ink);
+  }
+}
+
+.ambient-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.ambient-bar {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background-color: var(--chrome-muted);
+  transform-origin: center;
+  transition: background-color var(--duration-fast) var(--ease-meend);
+}
+
+.ambient-widget[data-active='true'] .ambient-bar {
+  background-color: var(--chrome-accent-bright);
+}
+
+.ambient-label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* Lift AmbientCornerWidget smoothly above AudioRail when open */
+html[data-audio-open='true'] .ambient-widget {
+  bottom: calc(4.45rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 767px) {
+  .ambient-widget {
+    min-height: 44px;
+    padding: 0.45rem 0.9rem;
+  }
+
+  .audio-rail {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: calc(var(--audio-bar-clearance) + env(safe-area-inset-bottom, 0px));
+    width: min(calc(100vw - 1.5rem), 26rem);
+    border: 1px solid var(--chrome-border);
+    border-radius: var(--radius-md);
+  }
+
+  html[data-audio-open='true'] .ambient-widget {
+    bottom: calc(var(--audio-bar-clearance) + 7.2rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .audio-rail,
   .audio-play-btn,
+  .ambient-widget,
   .craft-play-btn,
   .ab-option,
   .stem-btn,

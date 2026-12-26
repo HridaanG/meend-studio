@@ -12,7 +12,7 @@
   "linerNote": "Warm upright feel with brushed snare pockets left slightly behind the vocal breath. Released independently under Kabir's solo production credits.",
   "audioClip": "/media/test-audio/kagaz-ka-chand.wav",
   "peaksJson": "/src/data/peaks/kagaz-ka-chand.json",
-  "coverImage": "/media/placeholders/track-kagaz-ka-chand.svg",
+  "coverImage": "/media/art/sleeve-02.webp",
   "featured": true,
   "arrangementMap": [
     { "section": "Intro", "startPct": 0, "endPct": 12 },

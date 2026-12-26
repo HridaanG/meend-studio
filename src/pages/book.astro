@@ -113,6 +113,10 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
               </button>
               <span class="mono form-hint">Private &middot; Reply within 48 hours</span>
             </div>
+            <p class="consent-note">
+              By sending a note, you agree we use your details solely to reply to your inquiry. See our{' '}
+              <a href="/privacy">Privacy Policy</a>.
+            </p>
 
             <div class="confirm-panel" data-confirm-panel hidden aria-live="polite">
               <p class="confirm-title">Note received. We&rsquo;ll listen together.</p>
@@ -261,8 +265,8 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
   }
 
   select.field-input option {
-    background-color: #141311;
-    color: #ECE8DF;
+    background-color: #0B1020;
+    color: #F2ECE1;
   }
 
   .field-input::placeholder {
@@ -334,6 +338,17 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
   .form-hint {
     color: var(--muted);
     font-size: 0.6875rem;
+  }
+
+  .consent-note {
+    margin-top: -0.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .consent-note a {
+    color: var(--ink);
+    text-decoration-color: var(--accent);
   }
 
   .confirm-panel {
@@ -454,6 +469,10 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
   }
 
   @media (max-width: 640px) {
+    .book-band.first-band {
+      padding-top: calc(var(--header-height) + var(--mobile-strip-height) + var(--space-8));
+    }
+
     .field-split {
       grid-template-columns: 1fr;
     }

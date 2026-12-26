@@ -45,15 +45,27 @@ const workflowSteps = [
   room="control"
 >
   <main id="main-content" tabindex="-1">
-    <!-- Band 01 · Intro (Control Room / dark) -->
+    <!-- Band 01 · Intro (Control Room / Midnight Indigo) -->
     <section class="studio-band first-band" data-room="control" aria-labelledby="studio-title">
-      <div class="meend-container intro-inner">
-        <h1 id="studio-title" class="studio-title">
-          Two ears,<br /><em>one room.</em>
-        </h1>
-        <p class="studio-lead">
-          Two desks, one shared ear. Meend pairs released solo production craft with an active university sketch library, focused on how a song holds up in a quiet room.
-        </p>
+      <div class="meend-container">
+        <div class="intro-inner">
+          <h1 id="studio-title" class="studio-title">
+            Two ears,<br /><em>one room.</em>
+          </h1>
+          <p class="studio-lead">
+            Two desks, one shared ear. Meend pairs released solo production craft with an active university sketch library, focused on how a song holds up in a quiet room.
+          </p>
+        </div>
+
+        <figure class="meend-photo studio-atmosphere">
+          <img
+            src="/media/art/studio-atmosphere.webp"
+            alt="Warm amber lamp lighting a brass tuning peg and blank staff paper at night"
+            width="1600"
+            height="900"
+            loading="eager"
+          />
+        </figure>
       </div>
     </section>
 
@@ -187,6 +199,10 @@ const workflowSteps = [
             ))}
           </ul>
         </details>
+
+        <div class="studio-foot">
+          <a class="mono site-privacy-link" href="/privacy">Privacy Policy</a>
+        </div>
       </div>
     </section>
   </main>
@@ -219,6 +235,19 @@ const workflowSteps = [
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: clamp(2rem, 5vw, 4rem);
     align-items: end;
+  }
+
+  .studio-atmosphere {
+    margin: var(--space-12) 0 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 28rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .studio-foot {
+    margin-top: var(--space-10);
   }
 
   .studio-title {
@@ -492,6 +521,10 @@ const workflowSteps = [
   }
 
   @media (max-width: 767px) {
+    .studio-band.first-band {
+      padding-top: calc(var(--header-height) + var(--mobile-strip-height) + var(--space-8));
+    }
+
     .workflow-svg {
       display: none;
     }

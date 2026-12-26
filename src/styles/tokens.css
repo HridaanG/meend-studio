@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Meend Design Tokens — v0.1
+   Meend Design Tokens — "Midnight Raga" (Deep Indigo + Warm Amber)
    Normative visual source of truth paired with DESIGN.md.
    Surface switching uses [data-room="control"] (dark) and [data-room="live"] (light).
    ========================================================================== */
@@ -45,13 +45,14 @@
   --container-max: 76rem;
   --container-gutter: clamp(1.25rem, 4vw, 3rem);
   --measure-body: 66ch;
-  --header-height: 3.5rem;
-  --rail-clearance-desktop: 6rem;
-  /* Reserve bottom clearance for mobile 4-string bar and active AudioRail */
-  --audio-bar-clearance: 1rem;
-  --mobile-nav-clearance: 7.75rem;
-  --mobile-audio-open-clearance: 15.5rem;
-  --desktop-audio-open-clearance: 5.25rem;
+  --header-height: 3.75rem;
+  --mobile-strip-height: 1.25rem;
+  --rail-clearance-desktop: 5.5rem;
+  /* Reserve bottom clearance for active AudioRail and AmbientCornerWidget */
+  --audio-bar-clearance: 0.75rem;
+  --mobile-nav-clearance: 4.5rem;
+  --mobile-audio-open-clearance: 10.5rem;
+  --desktop-audio-open-clearance: 5.5rem;
 
   /* Shapes & Radii */
   --radius-none: 0px;
@@ -63,85 +64,104 @@
   --ease-meend: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 180ms;
   --duration-base: 340ms;
-  --duration-meend: 550ms;
+  --duration-meend: 600ms;
   /* Snappy chrome polarity flip so foreground ink never lingers at 1:1 mid-gray */
   --duration-room: 240ms;
 
   /* Tactile Film Grain */
-  --grain-opacity: 0.02;
+  --grain-opacity: 0.022;
 
-  /* Raw Palette Primitives */
-  --palette-control-bg: #141311;
-  --palette-control-ink: #ECE8DF;
-  --palette-control-muted: #8E887E;
-  --palette-control-accent: #C2A26D;
-  --palette-control-border: rgba(236, 232, 223, 0.12);
+  /* Raw "Midnight Raga" Palette Primitives */
+  --palette-control-bg: #0B1020;
+  --palette-control-surface: #121930;
+  --palette-control-ink: #F2ECE1;
+  --palette-control-muted: #8C96B4;
+  --palette-control-accent: #E09F3E;
+  --palette-control-accent-bright: #F4C16D;
+  --palette-control-shimmer: #1B5E63;
+  --palette-control-border: rgba(242, 236, 225, 0.12);
 
-  --palette-live-bg: #EFEBE2;
-  --palette-live-ink: #171614;
-  --palette-live-muted: #6E685F;
-  --palette-live-accent: #8C6B37;
-  --palette-live-border: rgba(23, 22, 20, 0.12);
+  --palette-live-bg: #F3EDE2;
+  --palette-live-surface: #E9E0D1;
+  --palette-live-ink: #10172B;
+  --palette-live-muted: #5A627A;
+  --palette-live-accent: #B36F18;
+  --palette-live-accent-bright: #D18A2E;
+  --palette-live-shimmer: #1B5E63;
+  --palette-live-border: rgba(16, 23, 43, 0.12);
 }
 
-/* Control Room — default dark listening surface */
+/* Control Room — Midnight Indigo dark listening surface */
 :root,
 [data-room='control'] {
   color-scheme: dark;
   --bg: var(--palette-control-bg);
+  --surface: var(--palette-control-surface);
   --ink: var(--palette-control-ink);
   --muted: var(--palette-control-muted);
   --accent: var(--palette-control-accent);
+  --accent-bright: var(--palette-control-accent-bright);
+  --shimmer: var(--palette-control-shimmer);
   --border: var(--palette-control-border);
 
-  --surface-elevated: rgba(236, 232, 223, 0.035);
-  --selection-bg: rgba(194, 162, 109, 0.28);
-  --selection-ink: #ECE8DF;
-  --focus-ring: #C2A26D;
+  --surface-elevated: rgba(18, 25, 48, 0.85);
+  --selection-bg: rgba(224, 159, 62, 0.28);
+  --selection-ink: #F2ECE1;
+  --focus-ring: #F4C16D;
 
-  /* Warm desaturated duotone grading tokens for .meend-photo */
-  --photo-shadow: #141311;
-  --photo-tint: rgba(194, 162, 109, 0.22);
-  --photo-filter: grayscale(1) contrast(1.06) sepia(0.22) brightness(0.92);
+  /* Indigo shadow + warm amber highlight grading for .meend-photo */
+  --photo-shadow: #0B1020;
+  --photo-tint-top: rgba(224, 159, 62, 0.16);
+  --photo-tint-bottom: rgba(11, 16, 32, 0.36);
+  --photo-filter: contrast(1.06) saturate(0.88) brightness(0.95);
 }
 
-/* Live Room — warm daylight paper surface */
+/* Live Room — Warm unbleached rag paper surface */
 [data-room='live'] {
   color-scheme: light;
   --bg: var(--palette-live-bg);
+  --surface: var(--palette-live-surface);
   --ink: var(--palette-live-ink);
   --muted: var(--palette-live-muted);
   --accent: var(--palette-live-accent);
+  --accent-bright: var(--palette-live-accent-bright);
+  --shimmer: var(--palette-live-shimmer);
   --border: var(--palette-live-border);
 
-  --surface-elevated: rgba(23, 22, 20, 0.035);
-  --selection-bg: rgba(140, 107, 55, 0.22);
-  --selection-ink: #171614;
-  --focus-ring: #8C6B37;
+  --surface-elevated: rgba(233, 224, 209, 0.72);
+  --selection-bg: rgba(179, 111, 24, 0.22);
+  --selection-ink: #10172B;
+  --focus-ring: #B36F18;
 
-  /* Warm desaturated duotone grading tokens for .meend-photo */
-  --photo-shadow: #171614;
-  --photo-tint: rgba(140, 107, 55, 0.18);
-  --photo-filter: grayscale(1) contrast(1.04) sepia(0.2) brightness(0.98);
+  /* Indigo shadow + warm amber highlight grading for .meend-photo */
+  --photo-shadow: #10172B;
+  --photo-tint-top: rgba(209, 138, 46, 0.12);
+  --photo-tint-bottom: rgba(16, 23, 43, 0.24);
+  --photo-filter: contrast(1.04) saturate(0.9) brightness(0.98);
 }
 
-/* Synchronized persistent chrome polarity driven by Room Polarity Engine
-   on <html data-active-room="control" | "live">. */
+/* Synchronized persistent chrome polarity driven by Room Polarity Engine */
 :root,
 [data-active-room='control'] {
-  --chrome-bg: rgba(20, 19, 17, 0.95);
-  --chrome-solid: #141311;
-  --chrome-ink: #ECE8DF;
-  --chrome-muted: #8E887E;
-  --chrome-accent: #C2A26D;
-  --chrome-border: rgba(236, 232, 223, 0.14);
+  --chrome-bg: rgba(11, 16, 32, 0.9);
+  --chrome-solid: #0B1020;
+  --chrome-surface: rgba(18, 25, 48, 0.94);
+  --chrome-ink: #F2ECE1;
+  --chrome-muted: #8C96B4;
+  --chrome-accent: #E09F3E;
+  --chrome-accent-bright: #F4C16D;
+  --chrome-shimmer: #1B5E63;
+  --chrome-border: rgba(242, 236, 225, 0.14);
 }
 
 [data-active-room='live'] {
-  --chrome-bg: rgba(239, 235, 226, 0.96);
-  --chrome-solid: #EFEBE2;
-  --chrome-ink: #171614;
-  --chrome-muted: #6E685F;
-  --chrome-accent: #8C6B37;
-  --chrome-border: rgba(23, 22, 20, 0.14);
+  --chrome-bg: rgba(243, 237, 226, 0.94);
+  --chrome-solid: #F3EDE2;
+  --chrome-surface: rgba(233, 224, 209, 0.95);
+  --chrome-ink: #10172B;
+  --chrome-muted: #5A627A;
+  --chrome-accent: #B36F18;
+  --chrome-accent-bright: #D18A2E;
+  --chrome-shimmer: #1B5E63;
+  --chrome-border: rgba(16, 23, 43, 0.16);
 }

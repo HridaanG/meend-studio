@@ -410,6 +410,10 @@ function formatRoles(roles: string[]): string {
   }
 
   @media (max-width: 767px) {
+    .case-band.first-band {
+      padding-top: calc(var(--header-height) + var(--mobile-strip-height) + var(--space-8));
+    }
+
     .case-hero {
       grid-template-columns: 1fr;
     }

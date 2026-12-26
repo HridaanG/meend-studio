@@ -142,7 +142,10 @@ const firstTrack = tracks[0];
             Open any entry above for its full credit block, arrangement map, and interactive Sketch \ Final or stem isolation controls where stems exist.
           </p>
         </div>
-        <a class="bridge-link" href="/book">Bring a rough demo &rarr;</a>
+        <div class="bridge-links">
+          <a class="bridge-link" href="/book">Bring a rough demo &rarr;</a>
+          <a class="mono site-privacy-link" href="/privacy">Privacy Policy</a>
+        </div>
       </div>
     </section>
   </main>
@@ -415,6 +418,13 @@ const firstTrack = tracks[0];
     max-width: 50ch;
   }
 
+  .bridge-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-3);
+  }
+
   .bridge-link {
     font-family: var(--font-display);
     font-size: 1.45rem;
@@ -433,6 +443,10 @@ const firstTrack = tracks[0];
   }
 
   @media (max-width: 767px) {
+    .work-band.first-band {
+      padding-top: calc(var(--header-height) + var(--mobile-strip-height) + var(--space-8));
+    }
+
     .work-row-link {
       grid-template-columns: 2.1rem minmax(0, 1fr) auto;
       gap: 0.5rem 0.65rem;

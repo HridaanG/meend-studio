@@ -1,112 +1,70 @@
 ---
 /**
- * Traveling Pitch Point + Slur mark (Meend).
- * Mounted ONLY on Home (src/pages/index.astro) so subpages keep calm breathing room.
+ * Traveling Peacock Feather mark (Meend — Home ONLY).
+ * Renders an alpha-masked studio-macro peacock feather inside a fixed
+ * pointer-events: none layer using strictly GPU-composited transform:
+ * translate3d(x, y, 0) rotate(deg) scale(s) and opacity via a single
+ * damped requestAnimationFrame lerp loop (0.08).
  *
- * Uses two clipped SVG layers (Control Room bone/brass, Live Room graphite/bronze)
- * clipped dynamically to each visible <section data-room="..."> band so crossing
- * a dark/light seam splits ink polarity in real time without mix-blend-mode: difference.
+ * Reads document-relative [data-feather-slot] coordinates recalculated on
+ * astro:page-load and ResizeObserver, with safe viewport-percentage fallbacks.
  */
 ---
 
-<div
-  id="meend-traveler"
-  class="meend-traveler-layer"
-  aria-hidden="true"
->
-  <svg
-    id="meend-traveler-svg"
-    class="meend-traveler-svg"
-    width="100%"
-    height="100%"
-  >
-    <defs>
-      <clipPath id="meend-clip-control" clipPathUnits="userSpaceOnUse"></clipPath>
-      <clipPath id="meend-clip-live" clipPathUnits="userSpaceOnUse"></clipPath>
-    </defs>
-
-    <!-- Control Room layer (dark bands: raw brass origin dot + warm chalk slur) -->
-    <g clip-path="url(#meend-clip-control)">
-      <path
-        class="traveler-trail traveler-trail-control"
-        d=""
-        fill="none"
-        stroke="#C2A26D"
-        stroke-width="0.9"
-        stroke-linecap="round"
-        opacity="0"
-      />
-      <g class="traveler-glyph traveler-glyph-control" transform="translate(-300 -300)">
-        <ellipse
-          cx="28"
-          cy="49"
-          rx="11.5"
-          ry="7.6"
-          transform="rotate(-15 28 49)"
-          fill="#C2A26D"
-        />
-        <path
-          d="M 34 45.2 C 68 18, 124 8, 210 26 C 128 11.4, 72 22.8, 37.2 49.4 Z"
-          fill="#ECE8DF"
-        />
-      </g>
-    </g>
-
-    <!-- Live Room layer (light bands: burnished bronze origin dot + carbon ink slur) -->
-    <g clip-path="url(#meend-clip-live)">
-      <path
-        class="traveler-trail traveler-trail-live"
-        d=""
-        fill="none"
-        stroke="#8C6B37"
-        stroke-width="0.9"
-        stroke-linecap="round"
-        opacity="0"
-      />
-      <g class="traveler-glyph traveler-glyph-live" transform="translate(-300 -300)">
-        <ellipse
-          cx="28"
-          cy="49"
-          rx="11.5"
-          ry="7.6"
-          transform="rotate(-15 28 49)"
-          fill="#8C6B37"
-        />
-        <path
-          d="M 34 45.2 C 68 18, 124 8, 210 26 C 128 11.4, 72 22.8, 37.2 49.4 Z"
-          fill="#171614"
-        />
-      </g>
-    </g>
-  </svg>
+<div id="meend-feather-stage" class="feather-stage" aria-hidden="true">
+  <img
+    id="meend-feather"
+    class="meend-feather"
+    src="/media/art/peacock-feather.png"
+    alt=""
+    width="340"
+    height="340"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
 </div>
 
 <style>
-  .meend-traveler-layer {
+  .feather-stage {
     position: fixed;
     inset: 0;
-    z-index: 25;
+    z-index: 22;
     pointer-events: none;
     overflow: hidden;
   }
 
-  .meend-traveler-svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+  .meend-feather {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 300px;
+    height: 300px;
+    object-fit: contain;
+    transform-origin: center center;
+    will-change: transform, opacity;
+    opacity: 0;
+    filter: drop-shadow(0 12px 28px rgba(11, 16, 32, 0.32));
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  @media (max-width: 767px) {
+    .meend-feather {
+      width: 170px;
+      height: 170px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .traveler-trail {
-      display: none;
+    .meend-feather {
+      filter: none;
     }
   }
 </style>
 
 <script>
-  interface GlyphStop {
-    el: HTMLElement;
+  interface FeatherStop {
     docX: number;
     docY: number;
     scrollAt: number;
@@ -115,109 +73,94 @@
     opacity: number;
   }
 
-  const GLYPH_CX = 110;
-  const GLYPH_CY = 38;
-  const LERP_TAU_SEC = 0.12; // ~120ms weighted settle, zero bounce
-  const MAX_TRAIL = 16;
+  const LERP_FACTOR = 0.08;
+  const HALF_DESKTOP = 150;
+  const HALF_MOBILE = 85;
 
-  let cleanupFn: (() => void) | null = null;
+  let cleanupFeather: (() => void) | null = null;
 
   function smoothstep(t: number): number {
     const c = Math.max(0, Math.min(1, t));
     return c * c * (3 - 2 * c);
   }
 
-  function mountTraveler() {
-    if (cleanupFn) {
-      cleanupFn();
-      cleanupFn = null;
+  function mountFeather() {
+    if (cleanupFeather) {
+      cleanupFeather();
+      cleanupFeather = null;
     }
 
-    const root = document.getElementById('meend-traveler');
-    if (!root) return;
-
-    const svg = root.querySelector<SVGSVGElement>('#meend-traveler-svg');
-    const clipControl = root.querySelector<SVGClipPathElement>('#meend-clip-control');
-    const clipLive = root.querySelector<SVGClipPathElement>('#meend-clip-live');
-    const glyphControl = root.querySelector<SVGGElement>('.traveler-glyph-control');
-    const glyphLive = root.querySelector<SVGGElement>('.traveler-glyph-live');
-    const trailControl = root.querySelector<SVGPathElement>('.traveler-trail-control');
-    const trailLive = root.querySelector<SVGPathElement>('.traveler-trail-live');
-    const slotEls = Array.from(document.querySelectorAll<HTMLElement>('[data-glyph-slot]'));
-    const bandEls = Array.from(document.querySelectorAll<HTMLElement>('section[data-room]'));
-
-    if (!svg || !clipControl || !clipLive || !glyphControl || !glyphLive || slotEls.length === 0) {
-      return;
-    }
+    const feather = document.getElementById('meend-feather') as HTMLImageElement | null;
+    if (!feather) return;
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const mobileQuery = window.matchMedia('(max-width: 767px)');
 
-    let stops: GlyphStop[] = [];
+    let stops: FeatherStop[] = [];
     let rafId: number | null = null;
-    let lastTime = performance.now();
-    let trail: Array<{ x: number; y: number }> = [];
-    let trailOpacity = 0;
-
-    // Live interpolated state in viewport coordinates
-    const state = { x: 0, y: 0, scale: 1, rotate: 0, opacity: 1 };
     let initialized = false;
+
+    const state = { x: 0, y: 0, scale: 1, rotate: -6, opacity: 0.95 };
 
     function measureStops() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
       const sy = window.scrollY;
       const sx = window.scrollX;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      const slotEls = Array.from(document.querySelectorAll<HTMLElement>('[data-feather-slot]'));
+
+      // Safe viewport-percentage fallbacks in case layout isn't finalized yet
+      const fallbacks: FeatherStop[] = [
+        { docX: vw * 0.72, docY: vh * 0.42, scrollAt: 0, scale: 1.0, rotate: -6, opacity: 0.95 },
+        { docX: vw * 0.14, docY: vh * 1.45, scrollAt: maxScroll * 0.34, scale: 0.56, rotate: -18, opacity: 0.75 },
+        { docX: vw * 0.84, docY: vh * 2.4, scrollAt: maxScroll * 0.68, scale: 0.42, rotate: 12, opacity: 0.25 },
+        { docX: vw * 0.22, docY: maxScroll + vh * 0.48, scrollAt: maxScroll, scale: 0.72, rotate: -8, opacity: 0.85 },
+      ];
+
+      if (slotEls.length === 0) {
+        stops = fallbacks;
+        return;
+      }
 
       stops = slotEls.map((el, idx) => {
         const rect = el.getBoundingClientRect();
-        const docX = rect.left + sx + rect.width * 0.5;
-        const docY = rect.top + sy + rect.height * 0.5;
-        const rawScale = Number(el.dataset.glyphScale ?? '1');
-        const rawRotate = Number(el.dataset.glyphRotate ?? '0');
-        const rawOpacity = Number(el.dataset.glyphOpacity ?? '1');
+        const valid = rect.width > 0 && rect.height > 0;
+        const fb = fallbacks[idx] ?? fallbacks[fallbacks.length - 1];
 
-        // Place each stop at natural viewport arrival; anchor first/last to top/bottom
+        const docX = valid ? rect.left + sx + rect.width * 0.5 : fb.docX;
+        const docY = valid ? rect.top + sy + rect.height * 0.5 : fb.docY;
+        const scale = Number(el.dataset.featherScale ?? fb.scale);
+        const rotate = Number(el.dataset.featherRotate ?? fb.rotate);
+        const opacity = Number(el.dataset.featherOpacity ?? fb.opacity);
+
         let scrollAt = docY - vh * 0.48;
         if (idx === 0) scrollAt = 0;
         if (idx === slotEls.length - 1) scrollAt = maxScroll;
         scrollAt = Math.max(0, Math.min(maxScroll, scrollAt));
 
-        // On mobile, simplify scale & keep X tucked safely near right edge / slot center
-        const scale = mobileQuery.matches ? Math.min(rawScale, 0.52) : rawScale;
-        const clampedX = mobileQuery.matches ? Math.min(vw - 64, Math.max(64, docX)) : docX;
-
-        return { el, docX: clampedX, docY, scrollAt, scale, rotate: rawRotate, opacity: rawOpacity };
+        return {
+          docX: mobileQuery.matches ? Math.min(vw - 56, Math.max(56, docX)) : docX,
+          docY,
+          scrollAt,
+          scale: mobileQuery.matches ? Math.min(scale, 0.72) : scale,
+          rotate,
+          opacity: mobileQuery.matches ? Math.min(opacity, idx === 2 ? 0.14 : 0.6) : opacity,
+        };
       });
     }
 
-    function updateClips() {
-      const vw = window.innerWidth;
-      const controlRects: string[] = [];
-      const liveRects: string[] = [];
-
-      for (const band of bandEls) {
-        const rect = band.getBoundingClientRect();
-        if (rect.bottom <= 0 || rect.top >= window.innerHeight) continue;
-        const y = Math.max(0, rect.top).toFixed(1);
-        const h = (Math.min(window.innerHeight, rect.bottom) - Math.max(0, rect.top)).toFixed(1);
-        const el = `<rect x="0" y="${y}" width="${vw}" height="${h}"/>`;
-        if (band.dataset.room === 'live') liveRects.push(el);
-        else controlRects.push(el);
-      }
-
-      clipControl!.innerHTML = controlRects.join('');
-      clipLive!.innerHTML = liveRects.join('');
-    }
-
-    function computeTarget(): { x: number; y: number; scale: number; rotate: number; opacity: number } {
+    function computeTarget() {
       const sy = window.scrollY;
-      const reduced = motionQuery.matches;
+      const vh = window.innerHeight;
       const isMobile = mobileQuery.matches;
 
-      // On reduced motion or mobile, follow the active slot cleanly with minimal lateral travel
-      if (reduced || isMobile) {
+      if (stops.length === 0) {
+        return { x: window.innerWidth * 0.7, y: vh * 0.4, scale: 0.9, rotate: -6, opacity: 0.9 };
+      }
+
+      // Under reduced motion or mobile, dock cleanly at the active band's slot without swooping
+      if (isMobile || motionQuery.matches) {
         let nearest = stops[0];
         let minDist = Infinity;
         for (const s of stops) {
@@ -227,31 +170,13 @@
             nearest = s;
           }
         }
-        const rect = nearest.el.getBoundingClientRect();
-        const vy = rect.top + rect.height * 0.5;
-        // Fade cleanly out if a mobile slot crosses behind the fixed top bar or bottom 4-string bar
-        const inMobileChrome =
-          isMobile && (vy < 72 || vy > window.innerHeight - 122);
+        const vy = nearest.docY - sy;
         return {
-          x: isMobile ? nearest.docX : rect.left + rect.width * 0.5,
-          y: vy,
-          scale: nearest.scale,
-          rotate: reduced ? nearest.rotate : nearest.rotate * 0.5,
-          opacity: inMobileChrome
-            ? 0
-            : isMobile
-              ? Math.min(nearest.opacity, 0.42)
-              : nearest.opacity,
-        };
-      }
-
-      if (stops.length === 1) {
-        return {
-          x: stops[0].docX,
-          y: stops[0].docY - sy,
-          scale: stops[0].scale,
-          rotate: stops[0].rotate,
-          opacity: stops[0].opacity,
+          x: isMobile ? window.innerWidth - 78 : nearest.docX,
+          y: isMobile ? Math.max(96, Math.min(vh - 140, vy)) : Math.max(-160, Math.min(vh + 160, vy)),
+          scale: isMobile ? Math.min(nearest.scale, 0.72) : nearest.scale,
+          rotate: nearest.rotate,
+          opacity: isMobile ? Math.min(nearest.opacity, 0.45) : nearest.opacity,
         };
       }
 
@@ -269,13 +194,11 @@
       const t = smoothstep((sy - a.scrollAt) / span);
       const inv = 1 - t;
 
-      // Viewport Y of endpoints anchored directly to their DOM slots
       const ay = a.docY - sy;
       const by = b.docY - sy;
 
-      // Curved quadratic Bezier bow sweeping gently between horizontal positions
       const dx = b.docX - a.docX;
-      const bow = Math.sign(dx || 1) * Math.min(90, Math.abs(dx) * 0.22);
+      const bow = Math.sign(dx || 1) * Math.min(84, Math.abs(dx) * 0.18);
       const cx = (a.docX + b.docX) * 0.5 + bow;
       const cy = (ay + by) * 0.5;
 
@@ -288,34 +211,16 @@
       };
     }
 
-    function applyVisuals() {
-      const transform = `translate(${state.x.toFixed(2)} ${state.y.toFixed(2)}) rotate(${state.rotate.toFixed(2)}) scale(${state.scale.toFixed(3)}) translate(${-GLYPH_CX} ${-GLYPH_CY})`;
-      glyphControl!.setAttribute('transform', transform);
-      glyphLive!.setAttribute('transform', transform);
-      glyphControl!.setAttribute('opacity', state.opacity.toFixed(3));
-      glyphLive!.setAttribute('opacity', state.opacity.toFixed(3));
-
-      if (!motionQuery.matches && !mobileQuery.matches && trail.length > 2 && trailOpacity > 0.01) {
-        const d = trail
-          .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`)
-          .join(' ');
-        const op = trailOpacity.toFixed(3);
-        trailControl?.setAttribute('d', d);
-        trailLive?.setAttribute('d', d);
-        trailControl?.setAttribute('opacity', op);
-        trailLive?.setAttribute('opacity', op);
-      } else {
-        trailControl?.setAttribute('opacity', '0');
-        trailLive?.setAttribute('opacity', '0');
-      }
+    function applyTransform() {
+      const half = mobileQuery.matches ? HALF_MOBILE : HALF_DESKTOP;
+      const tx = (state.x - half).toFixed(2);
+      const ty = (state.y - half).toFixed(2);
+      feather!.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${state.rotate.toFixed(2)}deg) scale(${state.scale.toFixed(3)})`;
+      feather!.style.opacity = state.opacity.toFixed(3);
     }
 
-    function frame(now: number) {
+    function tick() {
       rafId = null;
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-      lastTime = now;
-
-      updateClips();
       const target = computeTarget();
 
       if (!initialized || motionQuery.matches) {
@@ -325,90 +230,70 @@
         state.rotate = target.rotate;
         state.opacity = target.opacity;
         initialized = true;
-        trail = [];
-        trailOpacity = 0;
-        applyVisuals();
+        applyTransform();
         return;
       }
 
-      const alpha = 1 - Math.exp(-dt / LERP_TAU_SEC);
-      const prevX = state.x;
-      const prevY = state.y;
+      state.x += (target.x - state.x) * LERP_FACTOR;
+      state.y += (target.y - state.y) * LERP_FACTOR;
+      state.scale += (target.scale - state.scale) * LERP_FACTOR;
+      state.rotate += (target.rotate - state.rotate) * LERP_FACTOR;
+      state.opacity += (target.opacity - state.opacity) * LERP_FACTOR;
 
-      state.x += (target.x - state.x) * alpha;
-      state.y += (target.y - state.y) * alpha;
-      state.scale += (target.scale - state.scale) * alpha;
-      state.rotate += (target.rotate - state.rotate) * alpha;
-      state.opacity += (target.opacity - state.opacity) * alpha;
+      applyTransform();
 
-      const moved = Math.hypot(state.x - prevX, state.y - prevY);
-      const remaining = Math.hypot(target.x - state.x, target.y - state.y);
+      const diff =
+        Math.abs(target.x - state.x) +
+        Math.abs(target.y - state.y) +
+        Math.abs(target.rotate - state.rotate) * 2 +
+        Math.abs(target.opacity - state.opacity) * 100;
 
-      // Build fading hairline arc behind traveler while in motion
-      if (moved > 0.6) {
-        trail.push({ x: state.x, y: state.y });
-        if (trail.length > MAX_TRAIL) trail.shift();
-        trailOpacity = Math.min(0.32, moved * 0.018 + 0.06);
-      } else {
-        trailOpacity *= Math.exp(-dt / 0.16);
-        if (trailOpacity < 0.01) trail = [];
-      }
-
-      applyVisuals();
-
-      if (remaining > 0.25 || trailOpacity > 0.015) {
-        rafId = requestAnimationFrame(frame);
+      if (diff > 0.25) {
+        rafId = requestAnimationFrame(tick);
       } else {
         state.x = target.x;
         state.y = target.y;
         state.scale = target.scale;
         state.rotate = target.rotate;
         state.opacity = target.opacity;
-        trailOpacity = 0;
-        trail = [];
-        applyVisuals();
+        applyTransform();
       }
     }
 
-    function scheduleFrame() {
-      if (rafId !== null) return;
-      lastTime = performance.now();
-      rafId = requestAnimationFrame(frame);
+    function scheduleTick() {
+      if (rafId === null) rafId = requestAnimationFrame(tick);
     }
-
-    let lastWasMobile = mobileQuery.matches;
 
     function onResize() {
-      const nowMobile = mobileQuery.matches;
       measureStops();
-      if (nowMobile !== lastWasMobile) {
-        lastWasMobile = nowMobile;
-        initialized = false; // snap cleanly across mobile/desktop breakpoint
-      }
-      scheduleFrame();
+      initialized = false;
+      scheduleTick();
     }
 
-    const ro = new ResizeObserver(onResize);
+    const ro = new ResizeObserver(() => {
+      measureStops();
+      scheduleTick();
+    });
     ro.observe(document.body);
-    window.addEventListener('scroll', scheduleFrame, { passive: true });
+    window.addEventListener('scroll', scheduleTick, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
 
     measureStops();
-    frame(performance.now());
+    tick();
 
-    cleanupFn = () => {
+    cleanupFeather = () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
       ro.disconnect();
-      window.removeEventListener('scroll', scheduleFrame);
+      window.removeEventListener('scroll', scheduleTick);
       window.removeEventListener('resize', onResize);
     };
   }
 
-  document.addEventListener('astro:page-load', mountTraveler);
+  document.addEventListener('astro:page-load', mountFeather);
   document.addEventListener('astro:before-swap', () => {
-    if (cleanupFn) {
-      cleanupFn();
-      cleanupFn = null;
+    if (cleanupFeather) {
+      cleanupFeather();
+      cleanupFeather = null;
     }
   });
 </script>
