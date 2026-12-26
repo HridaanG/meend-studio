@@ -1,0 +1,16 @@
+{
+  "title": "Baarish Sketch 04",
+  "artist": "Meend Session 02",
+  "year": 2026,
+  "duration": "1:38",
+  "bpm": 92,
+  "keyOrMood": "G major · rain-muffled",
+  "originTag": "wip",
+  "producerCredit": "Kabir Sen & Aarav Mehta",
+  "roleCredits": ["Loop Architecture", "Harmonic Voicing"],
+  "linerNote": "Late-monsoon bounce trading half-time drum grooves between both desks. Left open around the mid-range for an upcoming singer-songwriter session.",
+  "audioClip": "/media/placeholders/audio/baarish-sketch.mp3",
+  "peaksJson": "/media/placeholders/peaks/baarish-sketch.json",
+  "coverImage": "/media/placeholders/track-baarish-sketch.svg",
+  "featured": false
+}

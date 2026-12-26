@@ -1,0 +1,42 @@
+---
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  room?: 'control' | 'live';
+}
+
+const {
+  title = SITE.name,
+  description = SITE.description,
+  room = SITE.defaultRoom,
+} = Astro.props;
+
+const pageTitle = title === SITE.name ? `${SITE.name} — ${SITE.city}` : `${title} — ${SITE.name}`;
+---
+
+<!doctype html>
+<html lang="en" data-room={room}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

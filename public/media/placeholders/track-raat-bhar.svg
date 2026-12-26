@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Raat Bhar placeholder artwork">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1B16"/>
+      <stop offset="60%" stop-color="#141311"/>
+      <stop offset="100%" stop-color="#2A241B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="62%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#C2A26D" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#141311" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+  <circle cx="496" cy="304" r="210" fill="none" stroke="#C2A26D" stroke-opacity="0.35" stroke-width="1.25"/>
+  <circle cx="496" cy="304" r="142" fill="none" stroke="#ECE8DF" stroke-opacity="0.16" stroke-width="1"/>
+  <path d="M 80 540 C 260 540, 320 380, 720 360" fill="none" stroke="#C2A26D" stroke-opacity="0.58" stroke-width="1.5"/>
+  <line x1="80" y1="688" x2="720" y2="688" stroke="#ECE8DF" stroke-opacity="0.14" stroke-width="1"/>
+</svg>

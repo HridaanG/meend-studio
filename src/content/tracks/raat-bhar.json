@@ -1,0 +1,33 @@
+{
+  "title": "Raat Bhar",
+  "artist": "Kabir Sen",
+  "year": 2025,
+  "duration": "3:48",
+  "bpm": 86,
+  "keyOrMood": "D minor · late nocturnal",
+  "originTag": "catalog",
+  "producerCredit": "Kabir Sen",
+  "roleCredits": ["Production", "Arrangement", "Vocal Engineering", "Mix"],
+  "externalUrl": "https://open.spotify.com/track/placeholder-raat-bhar",
+  "linerNote": "Built around a close-mic nylon chord cycle that stays dry until the final chorus blooms. Solo release from Kabir's catalog prior to Meend.",
+  "audioClip": "/media/placeholders/audio/raat-bhar.mp3",
+  "peaksJson": "/media/placeholders/peaks/raat-bhar.json",
+  "coverImage": "/media/placeholders/track-raat-bhar.svg",
+  "featured": true,
+  "abPair": {
+    "sketchClip": "/media/placeholders/audio/raat-bhar-sketch.mp3",
+    "finalClip": "/media/placeholders/audio/raat-bhar-final.mp3"
+  },
+  "stems": [
+    { "label": "Drums & Percussion", "clip": "/media/placeholders/audio/raat-bhar-drums.mp3" },
+    { "label": "Guitars & Keys", "clip": "/media/placeholders/audio/raat-bhar-harmonics.mp3" },
+    { "label": "Vocals", "clip": "/media/placeholders/audio/raat-bhar-vox.mp3" }
+  ],
+  "arrangementMap": [
+    { "section": "Intro", "startPct": 0, "endPct": 14 },
+    { "section": "Verse I", "startPct": 14, "endPct": 34 },
+    { "section": "Chorus", "startPct": 34, "endPct": 56 },
+    { "section": "Bridge", "startPct": 56, "endPct": 74 },
+    { "section": "Outro", "startPct": 74, "endPct": 100 }
+  ]
+}

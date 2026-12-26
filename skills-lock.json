@@ -1,0 +1,96 @@
+{
+  "skills": {
+    "add-integration": {
+      "commit": "4b4355ecea8ef4f68c9025f3de5a73c27df59310",
+      "computedHash": "209cdcbef339fec119c09e64a4ecd8fdaaad74a523924e33b7b103953e6a1aa2",
+      "skillPath": "skills/add-integration/SKILL.md",
+      "source": "incluud/astro-agent-skills",
+      "sourceType": "github"
+    },
+    "astro-best-practices": {
+      "commit": "4b4355ecea8ef4f68c9025f3de5a73c27df59310",
+      "computedHash": "c1985bff9075848cd7670e72f49e72f06a53a24881580c6e2bf9b010b30527a7",
+      "skillPath": "skills/astro-best-practices/SKILL.md",
+      "source": "incluud/astro-agent-skills",
+      "sourceType": "github"
+    },
+    "content-collection": {
+      "commit": "4b4355ecea8ef4f68c9025f3de5a73c27df59310",
+      "computedHash": "487695b59504ec046f3ff3b48992ae079b8b5fa3a8d4c8afb831a3a395eefd3b",
+      "skillPath": "skills/content-collection/SKILL.md",
+      "source": "incluud/astro-agent-skills",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "create-component": {
+      "commit": "4b4355ecea8ef4f68c9025f3de5a73c27df59310",
+      "computedHash": "dfaeec3b9170c8d5f9c933113a1b458e7f4d3dcfb97be9f63e4730f70fb3fdda",
+      "skillPath": "skills/create-component/SKILL.md",
+      "source": "incluud/astro-agent-skills",
+      "sourceType": "github"
+    },
+    "docs-lookup": {
+      "commit": "4b4355ecea8ef4f68c9025f3de5a73c27df59310",
+      "computedHash": "e9ee5c43cf33cbe6e507890c868e9455ca72516fb1778579c18e4ce1e0d9e564",
+      "skillPath": "skills/docs-lookup/SKILL.md",
+      "source": "incluud/astro-agent-skills",
+      "sourceType": "github"
+    },
+    "emil-design-eng": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "04a0079d8c7ffa2223872da7ec4422608ceefa5e07b714355ed9b7000c028b3d",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "a80f04681feabc9dc5da8b0658a6abe35dc14d3d",
+      "computedHash": "15cf2d33fb76c6778f85707788206038de0a85d522e0469fd215100c5390c454",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "migrate": {
+      "commit": "4b4355ecea8ef4f68c9025f3de5a73c27df59310",
+      "computedHash": "6a1cb4caebd2a6ec0bead45eec2aec455aaff5c34ad94e58d403891e060cb952",
+      "skillPath": "skills/migrate/SKILL.md",
+      "source": "incluud/astro-agent-skills",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "computedHash": "387228e77445bde085ab9ed4041283af5209c412ad7e594f6b49cef4084d68ea",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

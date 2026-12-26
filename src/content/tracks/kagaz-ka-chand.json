@@ -1,0 +1,24 @@
+{
+  "title": "Kagaz Ka Chand",
+  "artist": "Ananya Joshi",
+  "year": 2024,
+  "duration": "4:12",
+  "bpm": 74,
+  "keyOrMood": "A♭ major · warm analog",
+  "originTag": "catalog",
+  "producerCredit": "Kabir Sen",
+  "roleCredits": ["Production", "Bass", "Mix Supervision"],
+  "externalUrl": "https://music.apple.com/in/album/placeholder-kagaz-ka-chand",
+  "linerNote": "Warm upright feel with brushed snare pockets left slightly behind the vocal breath. Released independently under Kabir's solo production credits.",
+  "audioClip": "/media/placeholders/audio/kagaz-ka-chand.mp3",
+  "peaksJson": "/media/placeholders/peaks/kagaz-ka-chand.json",
+  "coverImage": "/media/placeholders/track-kagaz-ka-chand.svg",
+  "featured": true,
+  "arrangementMap": [
+    { "section": "Intro", "startPct": 0, "endPct": 12 },
+    { "section": "Verse I", "startPct": 12, "endPct": 32 },
+    { "section": "Chorus", "startPct": 32, "endPct": 52 },
+    { "section": "Verse II", "startPct": 52, "endPct": 72 },
+    { "section": "Refrain", "startPct": 72, "endPct": 100 }
+  ]
+}

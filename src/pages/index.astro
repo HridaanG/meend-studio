@@ -1,0 +1,524 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const tracks = (await getCollection('tracks')).sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  return b.data.year - a.data.year;
+});
+
+const founders = (await getCollection('founders')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const listeningNotes = await getCollection('listeningNotes');
+
+const originLabels = {
+  catalog: 'Catalog',
+  study: 'Study',
+  wip: 'WIP',
+} as const;
+---
+
+<BaseLayout title={SITE.name} description={SITE.description} room="control">
+  <header class="site-header">
+    <div class="meend-container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">{SITE.name}</span>
+        <span class="mono brand-city">{SITE.city}</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          {SITE.nav.map((item) => (
+            <li>
+              <a class="nav-link" href={item.href}>
+                <span class="mono nav-index">{item.index}</span>
+                <span class="nav-swara">{item.swara}</span>
+                <span class="nav-label">{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Control Room: Dark Listening Surface -->
+    <section class="room-band" data-room="control" aria-labelledby="hero-title">
+      <div class="meend-container hero">
+        <h1 id="hero-title" class="hero-title">
+          {SITE.name}<span class="hero-italic"> — {SITE.tagline}</span>
+        </h1>
+        <p class="hero-copy">{SITE.description}</p>
+        <p class="mono hero-meta">
+          v0.1 Foundation · Zero-JS default · {tracks.length} seeded tracks · {founders.length} founders · {listeningNotes.length} listening notes
+        </p>
+      </div>
+
+      <div class="meend-container section-block" aria-labelledby="tracks-heading">
+        <div class="section-head">
+          <h2 id="tracks-heading">Seeded Tracks</h2>
+          <span class="mono muted-text">Control Room · src/content/tracks/</span>
+        </div>
+
+        <ul class="track-list">
+          {tracks.map((track) => (
+            <li class="track-row">
+              <div class="meend-photo track-cover">
+                <img
+                  src={track.data.coverImage}
+                  alt={`${track.data.title} cover placeholder`}
+                  width="96"
+                  height="96"
+                  loading="lazy"
+                />
+              </div>
+              <div class="track-main">
+                <div class="track-title-line">
+                  <h3 class="track-title">{track.data.title}</h3>
+                  <span class="mono origin-tag">{originLabels[track.data.originTag]}</span>
+                </div>
+                <p class="track-artist">{track.data.artist} — {track.data.producerCredit}</p>
+                <p class="track-note">{track.data.linerNote}</p>
+              </div>
+              <div class="mono track-stats">
+                <span>{track.data.year}</span>
+                <span>{track.data.bpm} BPM</span>
+                <span>{track.data.duration}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Live Room: Warm Daylight Paper Surface -->
+    <section class="room-band live-band" data-room="live" aria-labelledby="founders-heading">
+      <div class="meend-container section-block">
+        <div class="section-head">
+          <h2 id="founders-heading">Two Ears, One Room</h2>
+          <span class="mono muted-text">Live Room · src/content/founders/</span>
+        </div>
+
+        <div class="founders-grid">
+          {founders.map((founder) => (
+            <article class="founder-entry">
+              <figure class="meend-photo founder-photo">
+                <img
+                  src={founder.data.photo}
+                  alt={`${founder.data.name} portrait placeholder`}
+                  width="320"
+                  height="400"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="founder-body">
+                <div class="founder-head">
+                  <h3>{founder.data.name}</h3>
+                  <span class="mono origin-tag">{founder.data.edgeTag}</span>
+                </div>
+                <p class="founder-role">{founder.data.role}</p>
+                <p class="founder-bio">{founder.data.bio}</p>
+                <a class="mono founder-link" href={founder.data.externalLink} target="_blank" rel="noreferrer">
+                  External profile
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="meend-container section-block listening-section" aria-labelledby="listening-heading">
+        <div class="section-head">
+          <h2 id="listening-heading">Listening Notes</h2>
+          <span class="mono muted-text">src/content/listening-notes/</span>
+        </div>
+
+        <ul class="notes-list">
+          {listeningNotes.map((entry) => (
+            <li class="note-row">
+              <a class="note-title" href={entry.data.url} target="_blank" rel="noreferrer">
+                {entry.data.title}
+              </a>
+              <span class="note-artist">{entry.data.artist}</span>
+              <span class="note-copy">{entry.data.note}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-room="control">
+    <div class="meend-container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">{SITE.legalName}</span>
+        <span class="mono muted-text">{SITE.city}, {SITE.region} (placeholder)</span>
+      </div>
+      <ul class="contact-list">
+        {SITE.contact.map((item) => (
+          <li>
+            <a class="mono contact-link" href={item.href}>
+              {item.label}: {item.handle}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </footer>
+</BaseLayout>
+
+<style>
+  .site-header {
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    text-decoration: none;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .brand-city {
+    color: var(--muted);
+  }
+
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    text-decoration: none;
+    padding-block: 0.15rem;
+    border-bottom: 1px solid transparent;
+    transition:
+      color var(--duration-fast) var(--ease-meend),
+      border-color var(--duration-fast) var(--ease-meend);
+  }
+
+  .nav-link:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .nav-index {
+    color: var(--muted);
+  }
+
+  .nav-swara {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--accent);
+  }
+
+  .nav-label {
+    font-size: var(--text-small);
+  }
+
+  .room-band {
+    background-color: var(--bg);
+    color: var(--ink);
+    padding-block: var(--space-16);
+  }
+
+  .live-band {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero {
+    padding-block: var(--space-8) var(--space-16);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-title {
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    max-width: 18ch;
+  }
+
+  .hero-italic {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-copy {
+    margin-top: var(--space-6);
+    color: var(--muted);
+    font-size: 1.0625rem;
+    max-width: 58ch;
+  }
+
+  .hero-meta {
+    margin-top: var(--space-6);
+    color: var(--muted);
+  }
+
+  .section-block {
+    padding-top: var(--space-12);
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-head h2 {
+    font-size: var(--text-h2);
+  }
+
+  .muted-text {
+    color: var(--muted);
+  }
+
+  .track-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .track-row {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    gap: var(--space-6);
+    align-items: start;
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .track-cover {
+    width: 5.5rem;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .track-title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .track-title {
+    font-size: var(--text-h3);
+  }
+
+  .origin-tag {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--accent);
+    line-height: 1.3;
+  }
+
+  [data-room='live'] .origin-tag {
+    color: var(--ink);
+    border-color: var(--accent);
+  }
+
+  .track-artist {
+    margin-top: 0.2rem;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .track-note {
+    margin-top: var(--space-2);
+    font-size: var(--text-small);
+    max-width: 60ch;
+  }
+
+  .track-stats {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .founders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: var(--space-12);
+    margin-top: var(--space-8);
+  }
+
+  .founder-entry {
+    display: grid;
+    grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .founder-photo {
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .founder-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .founder-head h3 {
+    font-size: 1.75rem;
+  }
+
+  .founder-role {
+    margin-top: 0.25rem;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .founder-bio {
+    margin-top: var(--space-3);
+    font-size: var(--text-small);
+  }
+
+  .founder-link {
+    display: inline-block;
+    margin-top: var(--space-4);
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+  }
+
+  .listening-section {
+    margin-top: var(--space-8);
+  }
+
+  .notes-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .note-row {
+    display: grid;
+    grid-template-columns: minmax(11rem, 1.2fr) minmax(9rem, 1fr) minmax(0, 2fr);
+    gap: var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .note-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    text-decoration-color: var(--accent);
+  }
+
+  .note-artist {
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .note-copy {
+    font-size: var(--text-small);
+  }
+
+  .site-footer {
+    background-color: var(--bg);
+    color: var(--ink);
+    border-top: 1px solid var(--border);
+    padding-block: var(--space-8);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+
+  .contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact-link {
+    color: var(--muted);
+    text-decoration-color: var(--border);
+  }
+
+  @media (max-width: 720px) {
+    .track-row {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+    }
+
+    .track-cover {
+      width: 4.5rem;
+    }
+
+    .track-stats {
+      grid-column: 2;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: center;
+    }
+
+    .founder-entry {
+      grid-template-columns: 1fr;
+    }
+
+    .founder-photo {
+      max-width: 11rem;
+    }
+
+    .note-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>
