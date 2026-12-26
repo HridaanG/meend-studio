@@ -9,12 +9,14 @@
   "producerCredit": "Aarav Mehta",
   "roleCredits": ["Composition", "Sound Design", "Rough Mix"],
   "linerNote": "University-room harmonic sketch balancing detuned electric piano against chopped corridor ambience. Built to test low-end space before formal vocal writing.",
-  "audioClip": "/media/placeholders/audio/dhoop-chhaon.mp3",
-  "peaksJson": "/media/placeholders/peaks/dhoop-chhaon.json",
+  "audioClip": "/media/test-audio/dhoop-chhaon.wav",
+  "peaksJson": "/src/data/peaks/dhoop-chhaon.json",
   "coverImage": "/media/placeholders/track-dhoop-chhaon.svg",
   "featured": true,
   "stems": [
-    { "label": "Keys & Drones", "clip": "/media/placeholders/audio/dhoop-chhaon-keys.mp3" },
-    { "label": "Found Percussion", "clip": "/media/placeholders/audio/dhoop-chhaon-perc.mp3" }
+    { "label": "Rhythm", "clip": "/media/test-audio/stem-rhythm.wav" },
+    { "label": "Harmony", "clip": "/media/test-audio/stem-harmony.wav" },
+    { "label": "Texture", "clip": "/media/test-audio/stem-texture.wav" },
+    { "label": "Lead", "clip": "/media/test-audio/stem-lead.wav" }
   ]
 }

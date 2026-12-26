@@ -10,18 +10,19 @@
   "roleCredits": ["Production", "Arrangement", "Vocal Engineering", "Mix"],
   "externalUrl": "https://open.spotify.com/track/placeholder-raat-bhar",
   "linerNote": "Built around a close-mic nylon chord cycle that stays dry until the final chorus blooms. Solo release from Kabir's catalog prior to Meend.",
-  "audioClip": "/media/placeholders/audio/raat-bhar.mp3",
-  "peaksJson": "/media/placeholders/peaks/raat-bhar.json",
+  "audioClip": "/media/test-audio/track-01-final.wav",
+  "peaksJson": "/src/data/peaks/track-01-final.json",
   "coverImage": "/media/placeholders/track-raat-bhar.svg",
   "featured": true,
   "abPair": {
-    "sketchClip": "/media/placeholders/audio/raat-bhar-sketch.mp3",
-    "finalClip": "/media/placeholders/audio/raat-bhar-final.mp3"
+    "sketchClip": "/media/test-audio/track-01-sketch.wav",
+    "finalClip": "/media/test-audio/track-01-final.wav"
   },
   "stems": [
-    { "label": "Drums & Percussion", "clip": "/media/placeholders/audio/raat-bhar-drums.mp3" },
-    { "label": "Guitars & Keys", "clip": "/media/placeholders/audio/raat-bhar-harmonics.mp3" },
-    { "label": "Vocals", "clip": "/media/placeholders/audio/raat-bhar-vox.mp3" }
+    { "label": "Rhythm", "clip": "/media/test-audio/stem-rhythm.wav" },
+    { "label": "Harmony", "clip": "/media/test-audio/stem-harmony.wav" },
+    { "label": "Texture", "clip": "/media/test-audio/stem-texture.wav" },
+    { "label": "Lead", "clip": "/media/test-audio/stem-lead.wav" }
   ],
   "arrangementMap": [
     { "section": "Intro", "startPct": 0, "endPct": 14 },

@@ -9,8 +9,8 @@
   "producerCredit": "Aarav Mehta",
   "roleCredits": ["Rhythm Programming", "Synth Sketch"],
   "linerNote": "A single-afternoon percussion study exploring dry rimshot phrasing over a pitched tanpura bed. Captured straight from headphones without bus polish.",
-  "audioClip": "/media/placeholders/audio/khali-kamra.mp3",
-  "peaksJson": "/media/placeholders/peaks/khali-kamra.json",
+  "audioClip": "/media/test-audio/khali-kamra.wav",
+  "peaksJson": "/src/data/peaks/khali-kamra.json",
   "coverImage": "/media/placeholders/track-khali-kamra.svg",
   "featured": false
 }

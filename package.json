@@ -9,7 +9,9 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "audio:generate": "node scripts/generate-test-audio.mjs",
+    "audio:peaks": "node scripts/generate-peaks.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",

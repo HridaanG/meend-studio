@@ -1,36 +1,85 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ABToggle from '../components/ABToggle';
+import StemSoloBar from '../components/StemSoloBar';
+
+const tracks = (await getCollection('tracks')).sort((a, b) => b.data.year - a.data.year);
+const abTrack = tracks.find((t) => t.id === 'raat-bhar' && t.data.abPair);
+const stemTrack = tracks.find((t) => t.id === 'raat-bhar' && t.data.stems && t.data.stems.length === 4);
 ---
 
 <BaseLayout title="Work" description="Selected catalog, studies, and in-progress sessions at Meend." room="control">
   <main>
     <section class="test-band first-band" data-room="control" aria-labelledby="work-title">
-      <div class="meend-container">
-        <h1 id="work-title" class="band-title">Work <em>archive</em></h1>
-        <p class="band-copy">
-          Placeholder route for verifying the second string glide and vertical scroll tracking. Full catalog index and listening views arrive next.
-        </p>
-        <p class="mono band-meta">02 · Ga · Control Room</p>
+      <div class="meend-container work-stack">
+        <div>
+          <h1 id="work-title" class="band-title">Work <em>archive</em></h1>
+          <p class="band-copy">
+            Interactive craft-proof listening tools powered by synced Web Audio fixtures. Switch mid-bar between rough sketch and final mix, or isolate individual stems.
+          </p>
+          <p class="mono band-meta">02 · Ga · Control Room</p>
+        </div>
+
+        {abTrack && abTrack.data.abPair && (
+          <ABToggle
+            client:visible
+            title={`${abTrack.data.title} — A/B Comparison`}
+            sketchUrl={abTrack.data.abPair.sketchClip}
+            finalUrl={abTrack.data.abPair.finalClip}
+          />
+        )}
       </div>
     </section>
 
-    <section class="test-band alt-band" data-room="live" aria-labelledby="work-study-title">
-      <div class="meend-container">
-        <h2 id="work-study-title" class="band-heading">Solo studies &amp; rough sketches</h2>
-        <p class="band-copy">
-          Scrolling this band past the viewport center flips the top bar and 4-string rail from Control Room dark into Live Room daylight paper.
-        </p>
-        <p class="mono band-meta">Live Room · Polarity flip check</p>
+    <section class="test-band alt-band" data-room="live" aria-labelledby="work-stems-title">
+      <div class="meend-container work-stack">
+        <div>
+          <h2 id="work-stems-title" class="band-heading">Arrangement <em>discipline</em></h2>
+          <p class="band-copy">
+            Four sample-locked stems rendered from the same session grid so you can hear what stays quiet and what carries the room.
+          </p>
+          <p class="mono band-meta">Live Room · Polarity flip check</p>
+        </div>
+
+        {stemTrack && stemTrack.data.stems && (
+          <StemSoloBar
+            client:visible
+            title="Dhoop / Session Stems"
+            stems={stemTrack.data.stems}
+          />
+        )}
       </div>
     </section>
 
-    <section class="test-band" data-room="control" aria-labelledby="work-wip-title">
-      <div class="meend-container">
-        <h2 id="work-wip-title" class="band-heading">Works in progress</h2>
-        <p class="band-copy">
-          Unfinished shared sessions prepared honestly as open sketches for vocalists and collaborators.
-        </p>
-        <p class="mono band-meta">Control Room · Return check</p>
+    <section class="test-band" data-room="control" aria-labelledby="work-all-title">
+      <div class="meend-container work-stack">
+        <div>
+          <h2 id="work-all-title" class="band-heading">All seeded clips</h2>
+          <p class="mono band-meta">Control Room · Persistent AudioRail triggers</p>
+        </div>
+
+        <ul class="clip-list">
+          {tracks.map((track) => (
+            <li class="clip-row">
+              <div>
+                <span class="clip-title">{track.data.title}</span>
+                <span class="mono clip-meta">{track.data.artist} · {track.data.originTag} · {track.data.bpm} BPM</span>
+              </div>
+              <button
+                type="button"
+                class="mono clip-play"
+                data-work-play={track.id}
+                data-track-title={track.data.title}
+                data-track-artist={track.data.artist}
+                data-track-origin={track.data.originTag}
+                data-track-audio={track.data.audioClip}
+              >
+                Play
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   </main>
@@ -56,9 +105,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     border-bottom: 1px solid var(--border);
   }
 
+  .work-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    width: 100%;
+  }
+
   .band-meta {
     color: var(--muted);
-    margin-top: var(--space-6);
+    margin-top: var(--space-4);
   }
 
   .band-title {
@@ -66,7 +122,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     line-height: var(--leading-display);
   }
 
-  .band-title em {
+  .band-title em,
+  .band-heading em {
     color: var(--accent);
   }
 
@@ -79,4 +136,76 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: var(--muted);
     max-width: 56ch;
   }
+
+  .clip-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .clip-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .clip-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.15;
+  }
+
+  .clip-meta {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--muted);
+  }
+
+  .clip-play {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    padding: 0.3rem 0.85rem;
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-meend),
+      color var(--duration-fast) var(--ease-meend);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .clip-play:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
 </style>
+
+<script>
+  function bindWorkClips() {
+    document.querySelectorAll<HTMLButtonElement>('[data-work-play]').forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        window.dispatchEvent(
+          new CustomEvent('meend:play-track', {
+            detail: {
+              id: btn.dataset.workPlay ?? '',
+              title: btn.dataset.trackTitle ?? '',
+              subtitle: btn.dataset.trackArtist ?? '',
+              originTag: btn.dataset.trackOrigin ?? '',
+              audioUrl: btn.dataset.trackAudio ?? '',
+            },
+          })
+        );
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', bindWorkClips);
+</script>

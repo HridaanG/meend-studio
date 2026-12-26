@@ -62,9 +62,9 @@ function formatRoles(roles: string[]): string {
               type="button"
               class="reel-trigger"
               data-play-reel
-              aria-label="Play studio reel, 45 seconds"
+              aria-label="Play studio reel, 15 seconds"
             >
-              <span class="mono reel-text">Play reel · 0:45</span>
+              <span class="mono reel-text">Play reel · 0:15</span>
               <svg
                 class="reel-arc"
                 viewBox="0 0 176 14"
@@ -185,12 +185,15 @@ function formatRoles(roles: string[]): string {
                           class="mono play-btn"
                           data-play-track={track.id}
                           data-track-title={track.data.title}
+                          data-track-artist={track.data.artist}
+                          data-track-origin={track.data.originTag}
+                          data-track-audio={track.data.audioClip}
                           aria-label={`Play ${track.data.title}`}
                         >
                           <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
                             <path d="M 2 1.2 L 10.6 6 L 2 10.8 Z" fill="currentColor" />
                           </svg>
-                          <span>Play</span>
+                          <span data-play-label>Play</span>
                         </button>
                       </td>
                     </tr>
@@ -386,6 +389,11 @@ function formatRoles(roles: string[]): string {
     width: 11rem;
     height: 14px;
     transition: transform 240ms var(--ease-meend);
+  }
+
+  .play-btn[data-playing='true'] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -643,6 +651,11 @@ function formatRoles(roles: string[]): string {
 
   .play-btn:active {
     transform: scale(0.96);
+  }
+
+  .play-btn[data-playing='true'] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -922,7 +935,16 @@ function formatRoles(roles: string[]): string {
 </style>
 
 <script>
+  import { getAudioStore } from '../lib/audioStore';
+
+  let unsubscribeHomeAudio: (() => void) | null = null;
+
   function bindHomeAudioEvents() {
+    if (unsubscribeHomeAudio) {
+      unsubscribeHomeAudio();
+      unsubscribeHomeAudio = null;
+    }
+
     const reelBtn = document.querySelector<HTMLButtonElement>('[data-play-reel]');
     const statusEl = document.querySelector<HTMLElement>('[data-reel-status]');
 
@@ -930,26 +952,52 @@ function formatRoles(roles: string[]): string {
       reelBtn.dataset.bound = 'true';
       reelBtn.addEventListener('click', () => {
         window.dispatchEvent(
-          new CustomEvent('meend:play-reel', { detail: { duration: '0:45' } })
+          new CustomEvent('meend:play-reel', { detail: { duration: '0:15' } })
         );
         if (statusEl) {
-          statusEl.textContent = 'Reel playback will connect in v0.4.';
+          statusEl.textContent = 'Playing Meend Studio Reel.';
         }
       });
     }
 
-    document.querySelectorAll<HTMLButtonElement>('[data-play-track]').forEach((btn) => {
+    const trackButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-play-track]')
+    );
+
+    trackButtons.forEach((btn) => {
       if (btn.dataset.bound) return;
       btn.dataset.bound = 'true';
       btn.addEventListener('click', () => {
         window.dispatchEvent(
           new CustomEvent('meend:play-track', {
-            detail: { id: btn.dataset.playTrack, title: btn.dataset.trackTitle },
+            detail: {
+              id: btn.dataset.playTrack ?? '',
+              title: btn.dataset.trackTitle ?? '',
+              subtitle: btn.dataset.trackArtist ?? '',
+              originTag: btn.dataset.trackOrigin ?? '',
+              audioUrl: btn.dataset.trackAudio ?? '',
+            },
           })
         );
+      });
+    });
+
+    const store = getAudioStore();
+    unsubscribeHomeAudio = store.subscribe((state) => {
+      trackButtons.forEach((btn) => {
+        const active = state.isPlaying && state.trackId === btn.dataset.playTrack;
+        btn.setAttribute('data-playing', active ? 'true' : 'false');
+        const label = btn.querySelector<HTMLElement>('[data-play-label]');
+        if (label) label.textContent = active ? 'Pause' : 'Play';
       });
     });
   }
 
   document.addEventListener('astro:page-load', bindHomeAudioEvents);
+  document.addEventListener('astro:before-swap', () => {
+    if (unsubscribeHomeAudio) {
+      unsubscribeHomeAudio();
+      unsubscribeHomeAudio = null;
+    }
+  });
 </script>

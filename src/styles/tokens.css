@@ -126,19 +126,19 @@
    on <html data-active-room="control" | "live">. */
 :root,
 [data-active-room='control'] {
-  --chrome-bg: rgba(20, 19, 17, 0.88);
+  --chrome-bg: rgba(20, 19, 17, 0.95);
   --chrome-solid: #141311;
   --chrome-ink: #ECE8DF;
   --chrome-muted: #8E887E;
   --chrome-accent: #C2A26D;
-  --chrome-border: rgba(236, 232, 223, 0.12);
+  --chrome-border: rgba(236, 232, 223, 0.14);
 }
 
 [data-active-room='live'] {
-  --chrome-bg: rgba(239, 235, 226, 0.9);
+  --chrome-bg: rgba(239, 235, 226, 0.96);
   --chrome-solid: #EFEBE2;
   --chrome-ink: #171614;
   --chrome-muted: #6E685F;
   --chrome-accent: #8C6B37;
-  --chrome-border: rgba(23, 22, 20, 0.12);
+  --chrome-border: rgba(23, 22, 20, 0.14);
 }

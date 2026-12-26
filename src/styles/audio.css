@@ -1,0 +1,469 @@
+/* ==========================================================================
+   Meend Audio Engine & Craft-Proof Component Styles — v0.4
+   Uses --chrome-* (AudioRail) and --bg/--ink/--accent/--border (inline tools).
+   ========================================================================== */
+
+/* Persistent Bottom AudioRail */
+.audio-rail {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  background-color: var(--chrome-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--chrome-border);
+  color: var(--chrome-ink);
+  transition:
+    background-color var(--duration-room) var(--ease-meend),
+    border-color var(--duration-room) var(--ease-meend),
+    color var(--duration-room) var(--ease-meend),
+    transform 320ms var(--ease-meend),
+    opacity 260ms var(--ease-meend);
+}
+
+.audio-rail-inner {
+  min-height: 3.75rem;
+  display: grid;
+  grid-template-columns: auto minmax(8.5rem, 13.5rem) minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding-block: 0.45rem;
+}
+
+.audio-play-btn {
+  appearance: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--chrome-border);
+  background: transparent;
+  color: var(--chrome-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    border-color var(--duration-fast) var(--ease-meend),
+    color var(--duration-fast) var(--ease-meend),
+    transform 140ms var(--ease-meend);
+}
+
+.audio-play-btn:active {
+  transform: scale(0.95);
+}
+
+.audio-play-btn[data-playing='true'] {
+  border-color: var(--chrome-accent);
+  color: var(--chrome-accent);
+}
+
+.audio-play-btn:focus-visible {
+  outline: 1.5px solid var(--chrome-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .audio-play-btn:hover {
+    border-color: var(--chrome-accent);
+    color: var(--chrome-accent);
+  }
+}
+
+.audio-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.audio-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.1;
+  color: var(--chrome-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--chrome-muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-error {
+  color: var(--chrome-accent);
+}
+
+.audio-wave-wrap {
+  position: relative;
+  width: 100%;
+  height: 2.35rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+  min-width: 0;
+}
+
+.audio-wave-wrap:focus-visible {
+  outline: 1.5px solid var(--chrome-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.audio-wave-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.audio-bar-played {
+  fill: var(--chrome-accent);
+  transition: fill var(--duration-room) var(--ease-meend);
+}
+
+.audio-bar-unplayed {
+  fill: var(--chrome-ink);
+  opacity: 0.22;
+  transition: fill var(--duration-room) var(--ease-meend);
+}
+
+.audio-cursor {
+  stroke: var(--chrome-accent);
+  stroke-width: 1.25;
+}
+
+.audio-arc-indicator {
+  fill: none;
+  stroke: var(--chrome-accent);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.audio-time {
+  color: var(--chrome-muted);
+  white-space: nowrap;
+  font-size: 0.7rem;
+}
+
+.audio-close-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: var(--chrome-muted);
+  width: 1.75rem;
+  height: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color var(--duration-fast) var(--ease-meend);
+}
+
+.audio-close-btn:focus-visible {
+  outline: 1.5px solid var(--chrome-accent);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .audio-close-btn:hover {
+    color: var(--chrome-ink);
+  }
+}
+
+/* Mobile docking: sit cleanly above the horizontal 4-string nav bar */
+@media (max-width: 767px) {
+  .audio-rail {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: calc(var(--audio-bar-clearance) + 5.35rem + env(safe-area-inset-bottom, 0px));
+    width: min(calc(100vw - 1.5rem), 26rem);
+    border: 1px solid var(--chrome-border);
+    border-radius: var(--radius-md);
+  }
+
+  .audio-rail-inner {
+    min-height: 3.1rem;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'play meta time close'
+      'wave wave wave wave';
+    gap: 0.3rem 0.6rem;
+    padding: 0.45rem 0.6rem 0.4rem;
+  }
+
+  .audio-play-btn {
+    grid-area: play;
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .audio-meta {
+    grid-area: meta;
+  }
+
+  .audio-title {
+    font-size: 1rem;
+  }
+
+  .audio-time {
+    grid-area: time;
+  }
+
+  .audio-close-btn {
+    grid-area: close;
+  }
+
+  .audio-wave-wrap {
+    grid-area: wave;
+    height: 1.6rem;
+  }
+}
+
+/* Craft-Proof Shared Styling (ABToggle & StemSoloBar) */
+.craft-module {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-block: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.craft-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.craft-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.craft-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.craft-caption {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.craft-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.craft-play-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  padding: 0.35rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-meend),
+    color var(--duration-fast) var(--ease-meend),
+    transform 140ms var(--ease-meend);
+}
+
+.craft-play-btn:active {
+  transform: scale(0.97);
+}
+
+.craft-play-btn[data-playing='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+[data-room='live'] .craft-play-btn[data-playing='true'] {
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .craft-play-btn:hover {
+    border-color: var(--accent);
+  }
+}
+
+/* ABToggle: Sketch \ Final switcher */
+.ab-switcher {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.ab-option {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  padding: 0.15rem 0.1rem;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  transition:
+    color var(--duration-fast) var(--ease-meend),
+    border-color var(--duration-fast) var(--ease-meend);
+}
+
+.ab-option[aria-pressed='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.ab-sep {
+  color: var(--muted);
+  user-select: none;
+}
+
+.craft-wave-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.craft-wave {
+  position: relative;
+  height: 2.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.craft-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.craft-bar-played {
+  fill: var(--accent);
+}
+
+.craft-bar-unplayed {
+  fill: var(--ink);
+  opacity: 0.2;
+}
+
+.craft-cursor {
+  stroke: var(--accent);
+  stroke-width: 1.25;
+}
+
+/* StemSoloBar */
+.stem-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stem-group {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color var(--duration-fast) var(--ease-meend);
+}
+
+.stem-group[data-active='true'] {
+  border-color: var(--accent);
+}
+
+.stem-btn,
+.stem-mute-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.35rem 0.7rem;
+  transition:
+    color var(--duration-fast) var(--ease-meend),
+    background-color var(--duration-fast) var(--ease-meend);
+}
+
+.stem-btn[data-active='true'] {
+  color: var(--ink);
+  background-color: var(--surface-elevated);
+}
+
+.stem-mute-btn {
+  border-left: 1px solid var(--border);
+  padding-inline: 0.45rem;
+  font-size: 0.65rem;
+}
+
+.stem-mute-btn[aria-pressed='true'] {
+  color: var(--accent);
+  text-decoration: line-through;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stem-btn:hover,
+  .stem-mute-btn:hover {
+    color: var(--ink);
+  }
+}
+
+.stem-all-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.75rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-meend),
+    border-color var(--duration-fast) var(--ease-meend);
+}
+
+.stem-all-btn[aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.craft-status {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-rail,
+  .audio-play-btn,
+  .craft-play-btn,
+  .ab-option,
+  .stem-btn,
+  .stem-mute-btn {
+    transition-duration: 0.01ms !important;
+  }
+}
