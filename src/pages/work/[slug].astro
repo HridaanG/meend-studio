@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArrangementMap from '../../components/ArrangementMap';
 import ABToggle from '../../components/ABToggle';
 import StemSoloBar from '../../components/StemSoloBar';
+import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   const tracks = (await getCollection('tracks')).sort((a, b) => {
@@ -35,7 +36,7 @@ const originLabels = {
     <!-- Band 01 · Liner Note Header & Credit Block (Paper) -->
     <section class="band case-first-band" data-room="paper" aria-labelledby="case-title">
       <div class="meend-container">
-        <a class="meend-link mono back-link" href="/work">&larr; Work ledger</a>
+        <a class="meend-link mono back-link" href={withBase('/work')}>&larr; Work ledger</a>
 
         <!-- NEED: Add real studio sleeve photography when v2 visual assets arrive -->
         <div class="meend-grid case-hero">
@@ -53,7 +54,7 @@ const originLabels = {
                 data-track-title={track.data.title}
                 data-track-artist={track.data.artist}
                 data-track-origin={track.data.originTag}
-                data-track-audio={track.data.audioClip}
+                data-track-audio={withBase(track.data.audioClip)}
               >
                 <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
                   <path d="M 2 1.2 L 10.6 6 L 2 10.8 Z" fill="currentColor" />
@@ -116,7 +117,7 @@ const originLabels = {
           title={track.data.title}
           artist={track.data.artist}
           originTag={track.data.originTag}
-          audioUrl={track.data.audioClip}
+          audioUrl={withBase(track.data.audioClip)}
           sections={track.data.arrangementMap}
         />
 
@@ -124,8 +125,8 @@ const originLabels = {
           <ABToggle
             client:visible
             title={`${track.data.title} — Sketch / Final`}
-            sketchUrl={track.data.abPair.sketchClip}
-            finalUrl={track.data.abPair.finalClip}
+            sketchUrl={withBase(track.data.abPair.sketchClip)}
+            finalUrl={withBase(track.data.abPair.finalClip)}
           />
         )}
 
@@ -133,16 +134,16 @@ const originLabels = {
           <StemSoloBar
             client:visible
             title={`${track.data.title} — Stems`}
-            stems={track.data.stems}
+            stems={track.data.stems.map((s) => ({ ...s, clip: withBase(s.clip) }))}
           />
         )}
 
         <nav class="case-pager" aria-label="Adjacent releases">
-          <a class="pager-link" href={`/work/${prevTrack.id}`}>
+          <a class="pager-link" href={withBase(`/work/${prevTrack.id}`)}>
             <span class="mono pager-dir">&larr; Previous</span>
             <span class="pager-title">{prevTrack.data.title}</span>
           </a>
-          <a class="pager-link pager-next" href={`/work/${nextTrack.id}`}>
+          <a class="pager-link pager-next" href={withBase(`/work/${nextTrack.id}`)}>
             <span class="mono pager-dir">Next &rarr;</span>
             <span class="pager-title">{nextTrack.data.title}</span>
           </a>

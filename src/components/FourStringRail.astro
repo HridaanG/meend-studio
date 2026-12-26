@@ -1,7 +1,8 @@
 ---
 import { SITE } from '../data/site';
+import { stripBase, withBase } from '../lib/url';
 
-const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const pathname = stripBase(Astro.url.pathname);
 const initialIndex = Math.max(
   0,
   SITE.nav.findIndex((item) => {
@@ -75,7 +76,7 @@ const mobileX = [48, 122, 198, 272];
           <li class="rail-item-desktop" style={`--string-col: ${i};`}>
             <a
               class="rail-link-desktop"
-              href={item.href}
+              href={withBase(item.href)}
               data-nav-index={i}
               data-nav-href={itemPath}
               data-active={isActive ? 'true' : 'false'}
@@ -332,6 +333,7 @@ const mobileX = [48, 122, 198, 272];
 </style>
 
 <script>
+  import { stripBase } from '../lib/url';
   const DESKTOP_X = [16, 30, 44, 58];
   const DESKTOP_Y_TOP = 18;
   const DESKTOP_Y_BOTTOM = 342;
@@ -372,7 +374,7 @@ const mobileX = [48, 122, 198, 272];
   }
 
   function normalizePath(path: string): string {
-    return path.replace(/\/+$/, '') || '/';
+    return stripBase(path);
   }
 
   function getScrollProgress(): number {

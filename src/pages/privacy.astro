@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
+import { withBase } from '../lib/url';
 
 const emailLink = SITE.contact.find((c) => c.id === 'email') ?? SITE.contact[0];
 ---
@@ -26,7 +27,7 @@ const emailLink = SITE.contact.find((c) => c.id === 'email') ?? SITE.contact[0];
         <article class="policy-section">
           <h2>Information we collect</h2>
           <p>
-            When you submit the inquiry form on <a href="/book">/book</a>, you voluntarily provide your name or artist alias, email address, selected service scope, optional budget preference, optional demo or reference link, and timeline notes.
+            When you submit the inquiry form on <a href={withBase('/book')}>/book</a>, you voluntarily provide your name or artist alias, email address, selected service scope, optional budget preference, optional demo or reference link, and timeline notes.
           </p>
         </article>
 
@@ -66,7 +67,7 @@ const emailLink = SITE.contact.find((c) => c.id === 'email') ?? SITE.contact[0];
           </p>
         </article>
 
-        <a class="meend-link privacy-back" href="/book">&larr; Back to booking</a>
+        <a class="meend-link privacy-back" href={withBase('/book')}>&larr; Back to booking</a>
       </div>
     </section>
   </main>

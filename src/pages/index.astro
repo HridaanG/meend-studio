@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PeacockFeather3D from '../components/PeacockFeather3D';
 import { SITE } from '../data/site';
+import { withBase } from '../lib/url';
 
 const featuredTracks = (await getCollection('tracks', ({ data }) => data.featured)).sort(
   (a, b) => b.data.year - a.data.year
@@ -52,7 +53,7 @@ function formatRoles(roles: string[]): string {
             <span>Play reel · 0:15</span>
           </button>
 
-          <a class="meend-link hero-secondary-link" href="/work">
+          <a class="meend-link hero-secondary-link" href={withBase('/work')}>
             Browse the work ledger &rarr;
           </a>
           <span class="sr-only" aria-live="polite" data-reel-status></span>
@@ -65,7 +66,7 @@ function formatRoles(roles: string[]): string {
       <div class="meend-container">
         <div class="section-head">
           <h2 id="ledger-title" class="section-heading">Listening Ledger</h2>
-          <a class="meend-link mono ledger-all-link" href="/work">All entries &rarr;</a>
+          <a class="meend-link mono ledger-all-link" href={withBase('/work')}>All entries &rarr;</a>
         </div>
 
         <!-- NEED: Replace test WAV clips and seeded track metadata with real solo releases, sketches, and joint WIP in v2 -->
@@ -87,7 +88,7 @@ function formatRoles(roles: string[]): string {
                 <tr class="ledger-row">
                   <td class="mono col-index">{num}</td>
                   <td class="col-release">
-                    <a class="release-link" href={`/work/${track.id}`}>
+                    <a class="release-link" href={withBase(`/work/${track.id}`)}>
                       <span class="release-title">{track.data.title}</span>
                       <span class="release-artist">{track.data.artist}</span>
                     </a>
@@ -107,7 +108,7 @@ function formatRoles(roles: string[]): string {
                       data-track-title={track.data.title}
                       data-track-artist={track.data.artist}
                       data-track-origin={track.data.originTag}
-                      data-track-audio={track.data.audioClip}
+                      data-track-audio={withBase(track.data.audioClip)}
                       aria-label={`Play ${track.data.title}`}
                     >
                       <span data-play-label>Play</span>
@@ -151,7 +152,7 @@ function formatRoles(roles: string[]): string {
         </div>
 
         <div class="pairing-foot">
-          <a class="meend-link" href="/studio">About the studio &rarr;</a>
+          <a class="meend-link" href={withBase('/studio')}>About the studio &rarr;</a>
         </div>
       </div>
     </section>
@@ -170,8 +171,8 @@ function formatRoles(roles: string[]): string {
               Bring a voice memo, chord loop, or rough self-recorded demo. We listen together and reply honestly about pacing, direction, and scope.
             </p>
             <div class="close-actions">
-              <a class="meend-btn" href="/book">Start a conversation</a>
-              <a class="meend-link" href="/studio">How we work &rarr;</a>
+              <a class="meend-btn" href={withBase('/book')}>Start a conversation</a>
+              <a class="meend-link" href={withBase('/studio')}>How we work &rarr;</a>
             </div>
           </div>
         </div>
@@ -187,7 +188,7 @@ function formatRoles(roles: string[]): string {
               </li>
             ))}
             <li>
-              <a class="mono site-privacy-link" href="/privacy">Privacy</a>
+              <a class="mono site-privacy-link" href={withBase('/privacy')}>Privacy</a>
             </li>
           </ul>
         </footer>

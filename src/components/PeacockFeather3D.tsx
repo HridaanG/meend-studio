@@ -9,6 +9,7 @@ import {
   createVaneMaterial,
   disposeObjectTree,
 } from '../lib/createFeatherMesh';
+import { stripBase, withBase } from '../lib/url';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -107,7 +108,7 @@ export default function PeacockFeather3D() {
   const overrideRef = useRef<Partial<DebugState> | null>(null);
 
   useEffect(() => {
-    const isHome = window.location.pathname.replace(/\/+$/, '') === '';
+    const isHome = stripBase(window.location.pathname) === '/';
     if (!isHome) return;
 
     const params = new URLSearchParams(window.location.search);
@@ -173,8 +174,8 @@ export default function PeacockFeather3D() {
     let modelLoaded = false;
 
     const texLoader = new THREE.TextureLoader();
-    const albedoTex = texLoader.load('/media/3d/feather-albedo.png');
-    const bumpTex = texLoader.load('/media/3d/feather-bump.png');
+    const albedoTex = texLoader.load(withBase('/media/3d/feather-albedo.png'));
+    const bumpTex = texLoader.load(withBase('/media/3d/feather-bump.png'));
     albedoTex.colorSpace = THREE.SRGBColorSpace;
     bumpTex.colorSpace = THREE.NoColorSpace;
 
@@ -202,7 +203,7 @@ export default function PeacockFeather3D() {
 
     const gltfLoader = new GLTFLoader();
     gltfLoader.load(
-      '/media/3d/peacock-feather.glb',
+      withBase('/media/3d/peacock-feather.glb'),
       (gltf) => {
         if (disposed) {
           disposeObjectTree(gltf.scene);

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
+import { withBase } from '../lib/url';
 ---
 
 <BaseLayout
@@ -115,7 +116,7 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
             </div>
             <p class="consent-note">
               Your details are used solely to reply to your inquiry. See our{' '}
-              <a href="/privacy">Privacy Policy</a>.
+              <a href={withBase('/privacy')}>Privacy Policy</a>.
             </p>
 
             <div class="confirm-panel" data-confirm-panel hidden aria-live="polite">
@@ -161,7 +162,7 @@ import { BUDGET_OPTIONS, SERVICE_SCOPES } from '../lib/inquiry';
           <li>Honest timelines help. Mention any fixed release dates or film lock windows upfront.</li>
           <li>One or two references beat ten. Name a record whose space or vocal intimacy feels close.</li>
         </ul>
-        <a class="meend-link prep-work-link" href="/work">Listen to the ledger first &rarr;</a>
+        <a class="meend-link prep-work-link" href={withBase('/work')}>Listen to the ledger first &rarr;</a>
       </div>
     </section>
   </main>

@@ -8,6 +8,7 @@ import {
   type AudioTrackPayload,
 } from '../lib/audioStore';
 import { getPeaksForUrlOrId } from '../data/peaks';
+import { withBase } from '../lib/url';
 
 const FADE_IN_SEC = 0.08;
 const FADE_OUT_SEC = 0.1;
@@ -255,7 +256,7 @@ export default function AudioRail() {
         title: 'Meend Studio Reel',
         subtitle: 'Sampler · 2026',
         originTag: 'reel',
-        audioUrl: '/media/test-audio/reel.wav',
+        audioUrl: withBase('/media/test-audio/reel.wav'),
         peaks: getPeaksForUrlOrId('reel'),
       });
     };

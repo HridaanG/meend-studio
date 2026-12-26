@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
 
 const tracks = (await getCollection('tracks')).sort((a, b) => {
   if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
@@ -76,7 +77,7 @@ const firstTrack = tracks[0];
                     data-preview-credit={track.data.producerCredit}
                     data-preview-note={track.data.linerNote}
                   >
-                    <a class="work-row-link" href={`/work/${track.id}`}>
+                    <a class="work-row-link" href={withBase(`/work/${track.id}`)}>
                       <span class="mono work-idx">{num}</span>
                       <span class="work-title-cell">
                         <span class="work-track-name" transition:name={`title-${track.id}`}>
@@ -101,7 +102,7 @@ const firstTrack = tracks[0];
                       data-track-title={track.data.title}
                       data-track-artist={track.data.artist}
                       data-track-origin={track.data.originTag}
-                      data-track-audio={track.data.audioClip}
+                      data-track-audio={withBase(track.data.audioClip)}
                       aria-label={`Play ${track.data.title}`}
                     >
                       Play
@@ -142,8 +143,8 @@ const firstTrack = tracks[0];
           </p>
         </div>
         <div class="bridge-links">
-          <a class="meend-btn" href="/book">Bring a rough demo</a>
-          <a class="mono site-privacy-link" href="/privacy">Privacy Policy</a>
+          <a class="meend-btn" href={withBase('/book')}>Bring a rough demo</a>
+          <a class="mono site-privacy-link" href={withBase('/privacy')}>Privacy Policy</a>
         </div>
       </div>
     </section>

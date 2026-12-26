@@ -17,6 +17,7 @@ import FourStringRail from '../components/FourStringRail.astro';
 import AudioRail from '../components/AudioRail';
 import AmbientCornerWidget from '../components/AmbientCornerWidget';
 import { SITE } from '../data/site';
+import { stripBase, withBase } from '../lib/url';
 
 interface Props {
   title?: string;
@@ -34,9 +35,9 @@ const {
 
 const pageTitle = title === SITE.name ? `${SITE.name} — ${SITE.city}` : `${title} — ${SITE.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://meend.studio').href;
-const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://meend.studio').href;
+const ogImageUrl = new URL(withBase(ogImage), Astro.site ?? 'https://meend.studio').href;
 const themeColor = room === 'ebony' ? '#161412' : '#F2EDE3';
-const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const pathname = stripBase(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -48,8 +49,8 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
     <meta name="theme-color" content={themeColor} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -74,7 +75,7 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
     <header class="meend-topbar" transition:persist="meend-header">
       <div class="meend-container topbar-inner">
-        <a class="topbar-wordmark" href="/" aria-label={`${SITE.name} home`}>
+        <a class="topbar-wordmark" href={withBase('/')} aria-label={`${SITE.name} home`}>
           {SITE.name.toLowerCase()}
         </a>
 
@@ -90,7 +91,7 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
                 <li>
                   <a
                     class="topbar-nav-link"
-                    href={item.href}
+                    href={withBase(item.href)}
                     data-nav-href={target}
                     data-active={active ? 'true' : 'false'}
                     aria-current={active ? 'page' : undefined}
@@ -123,10 +124,11 @@ const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
     <FourStringRail />
 
     <script>
+      import { stripBase } from '../lib/url';
       type RoomPolarity = 'paper' | 'ebony';
 
       function normalizeNavPath(path: string): string {
-        return path.replace(/\/+$/, '') || '/';
+        return stripBase(path);
       }
 
       function updateHeaderNav() {
