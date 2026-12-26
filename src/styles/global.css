@@ -256,6 +256,12 @@ time {
   }
 }
 
+/* Keep Home typography & controls strictly above the fixed 3D feather stage (z-index: 1) */
+.home-main .meend-container {
+  position: relative;
+  z-index: 2;
+}
+
 /* Band base */
 .band {
   background-color: var(--bg);

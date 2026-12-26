@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PeacockFeather3D from '../components/PeacockFeather3D';
 import { SITE } from '../data/site';
 
 const featuredTracks = (await getCollection('tracks', ({ data }) => data.featured)).sort(
@@ -23,7 +24,8 @@ function formatRoles(roles: string[]): string {
 ---
 
 <BaseLayout title={SITE.name} description={SITE.description} room="paper">
-  <main id="main-content" tabindex="-1">
+  <PeacockFeather3D client:only="preact" />
+  <main id="main-content" tabindex="-1" class="home-main">
     <!-- Band 01 · Hero (Primary Light Surface — Khadi Paper) -->
     <section class="band band-hero" data-room="paper" aria-labelledby="hero-title">
       <div class="meend-container hero-layout">
