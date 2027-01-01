@@ -13,7 +13,8 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/audio.css';
 
-import FourStringRail from '../components/FourStringRail.astro';
+import DbMeterRail from '../components/DbMeterRail.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import AudioRail from '../components/AudioRail';
 import AmbientCornerWidget from '../components/AmbientCornerWidget';
 import { SITE } from '../data/site';
@@ -22,31 +23,30 @@ import { stripBase, withBase } from '../lib/url';
 interface Props {
   title?: string;
   description?: string;
-  room?: 'paper' | 'ebony';
+  room?: 'paper' | 'ebony' | 'ember' | 'surface';
   ogImage?: string;
 }
 
 const {
   title = SITE.name,
   description = SITE.description,
-  room = SITE.defaultRoom,
+  room = 'ember',
   ogImage = '/og-card.svg',
 } = Astro.props;
 
-const pageTitle = title === SITE.name ? `${SITE.name} — ${SITE.city}` : `${title} — ${SITE.name}`;
+const pageTitle = title === SITE.name ? `${SITE.name} — Novel Sounds for Visual Stories` : `${title} — ${SITE.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://meend.studio').href;
 const ogImageUrl = new URL(withBase(ogImage), Astro.site ?? 'https://meend.studio').href;
-const themeColor = room === 'ebony' ? '#161412' : '#F2EDE3';
 const pathname = stripBase(Astro.url.pathname);
 ---
 
 <!doctype html>
-<html lang="en" data-room={room} data-active-room={room}>
+<html lang="en" data-room={room} data-active-room="ember">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content={themeColor} />
+    <meta name="theme-color" content="#081c1f" />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
@@ -59,7 +59,7 @@ const pathname = stripBase(Astro.url.pathname);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content={`${SITE.name} — ${SITE.tagline}`} />
+    <meta property="og:image:alt" content={`${SITE.name} — Novel Sounds for Visual Stories`} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -102,46 +102,33 @@ const pathname = stripBase(Astro.url.pathname);
               );
             })}
           </ul>
-          <span class="topbar-slur" data-header-slur aria-hidden="true">
-            <svg viewBox="0 0 64 10" preserveAspectRatio="none" width="64" height="10">
-              <path
-                d="M 2 2 C 20 9, 44 9, 62 2"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.25"
-                stroke-linecap="round"
-              />
-            </svg>
-          </span>
+          <span class="topbar-indicator" data-header-indicator aria-hidden="true"></span>
         </nav>
       </div>
     </header>
 
     <slot />
 
+    <SiteFooter />
+
     <AmbientCornerWidget client:load transition:persist="meend-ambient" />
     <AudioRail client:load transition:persist="meend-audio" />
-    <FourStringRail />
+    <DbMeterRail />
 
     <script>
       import { stripBase } from '../lib/url';
-      type RoomPolarity = 'paper' | 'ebony';
-
-      function normalizeNavPath(path: string): string {
-        return stripBase(path);
-      }
 
       function updateHeaderNav() {
         const navList = document.querySelector<HTMLElement>('[data-header-nav]');
-        const slur = document.querySelector<HTMLElement>('[data-header-slur]');
-        if (!navList || !slur) return;
+        const indicator = document.querySelector<HTMLElement>('[data-header-indicator]');
+        if (!navList || !indicator) return;
 
-        const current = normalizeNavPath(window.location.pathname);
+        const current = stripBase(window.location.pathname);
         const links = Array.from(navList.querySelectorAll<HTMLAnchorElement>('.topbar-nav-link'));
         let activeLink: HTMLAnchorElement | null = null;
 
         links.forEach((link) => {
-          const target = normalizeNavPath(link.dataset.navHref || '/');
+          const target = stripBase(link.dataset.navHref || '/');
           const isActive =
             target === '/' ? current === '/' : current === target || current.startsWith(`${target}/`);
           link.setAttribute('data-active', isActive ? 'true' : 'false');
@@ -156,111 +143,24 @@ const pathname = stripBase(Astro.url.pathname);
         const navRect = navList.parentElement?.getBoundingClientRect();
         if (activeLink && navRect) {
           const r = (activeLink as HTMLAnchorElement).getBoundingClientRect();
-          slur.style.width = `${Math.max(24, r.width).toFixed(1)}px`;
-          slur.style.transform = `translateX(${(r.left - navRect.left).toFixed(1)}px)`;
-          slur.style.opacity = '1';
+          indicator.style.width = `${Math.max(20, r.width).toFixed(1)}px`;
+          indicator.style.transform = `translateX(${(r.left - navRect.left).toFixed(1)}px)`;
+          indicator.style.opacity = '1';
         } else {
-          slur.style.opacity = '0';
+          indicator.style.opacity = '0';
         }
       }
 
-      function initRoomPolarityEngine() {
-        const win = window as unknown as {
-          __meendRoomEngineInit?: boolean;
-          __meendRoomObserver?: IntersectionObserver | null;
-        };
-        if (win.__meendRoomEngineInit) return;
-        win.__meendRoomEngineInit = true;
+      function initShell() {
+        const win = window as unknown as { __meendShellInit?: boolean };
+        if (win.__meendShellInit) return;
+        win.__meendShellInit = true;
 
-        let lastActiveRoom: RoomPolarity =
-          (document.documentElement.dataset.activeRoom as RoomPolarity) || 'paper';
-
-        function applyRoom(room: RoomPolarity) {
-          if (document.documentElement.dataset.activeRoom !== room) {
-            document.documentElement.dataset.activeRoom = room;
-          }
-          const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-          if (themeMeta) {
-            themeMeta.setAttribute('content', room === 'ebony' ? '#161412' : '#F2EDE3');
-          }
-          lastActiveRoom = room;
-        }
-
-        function resolveCenterRoom(): RoomPolarity {
-          const bands = Array.from(
-            document.querySelectorAll<HTMLElement>('section[data-room="paper"], section[data-room="ebony"]')
-          );
-          if (bands.length === 0) {
-            return (document.documentElement.dataset.room as RoomPolarity) || 'paper';
-          }
-          const midY = window.innerHeight * 0.5;
-          for (const band of bands) {
-            const rect = band.getBoundingClientRect();
-            if (rect.top <= midY && rect.bottom >= midY) {
-              return (band.dataset.room as RoomPolarity) || 'paper';
-            }
-          }
-          let closest = bands[0];
-          let minDist = Infinity;
-          for (const band of bands) {
-            const rect = band.getBoundingClientRect();
-            const dist = Math.min(Math.abs(rect.top - midY), Math.abs(rect.bottom - midY));
-            if (dist < minDist) {
-              minDist = dist;
-              closest = band;
-            }
-          }
-          return (closest.dataset.room as RoomPolarity) || 'paper';
-        }
-
-        function observePageBands() {
-          if (win.__meendRoomObserver) {
-            win.__meendRoomObserver.disconnect();
-            win.__meendRoomObserver = null;
-          }
-
-          const bands = Array.from(
-            document.querySelectorAll<HTMLElement>('section[data-room="paper"], section[data-room="ebony"]')
-          );
-
-          applyRoom(resolveCenterRoom());
-          updateHeaderNav();
-
-          if (bands.length === 0) return;
-
-          const observer = new IntersectionObserver(
-            (entries) => {
-              const intersecting = entries.filter((entry) => entry.isIntersecting);
-              if (intersecting.length === 0) return;
-              const target = intersecting[intersecting.length - 1].target as HTMLElement;
-              const nextRoom = target.dataset.room as RoomPolarity | undefined;
-              if (nextRoom === 'paper' || nextRoom === 'ebony') {
-                applyRoom(nextRoom);
-              }
-            },
-            {
-              rootMargin: '-49% 0px -49% 0px',
-              threshold: 0,
-            }
-          );
-
-          for (const band of bands) observer.observe(band);
-          win.__meendRoomObserver = observer;
-        }
-
-        document.addEventListener('astro:before-swap', (event) => {
-          event.newDocument.documentElement.dataset.activeRoom = lastActiveRoom;
-          if (win.__meendRoomObserver) {
-            win.__meendRoomObserver.disconnect();
-            win.__meendRoomObserver = null;
-          }
-        });
-
-        document.addEventListener('astro:page-load', observePageBands);
+        document.addEventListener('astro:page-load', updateHeaderNav);
         window.addEventListener('resize', updateHeaderNav, { passive: true });
       }
 
-      initRoomPolarityEngine();
+      initShell();
     </script>
   </body>
 </html>
@@ -273,11 +173,9 @@ const pathname = stripBase(Astro.url.pathname);
     inset-inline: 0;
     z-index: var(--z-header);
     background-color: var(--chrome-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--chrome-rule);
-    transition:
-      background-color var(--duration-room) var(--ease-meend),
-      border-color var(--duration-room) var(--ease-meend),
-      color var(--duration-room) var(--ease-meend);
   }
 
   .topbar-inner {
@@ -295,15 +193,11 @@ const pathname = stripBase(Astro.url.pathname);
     letter-spacing: -0.02em;
     color: var(--chrome-ink);
     text-decoration: none;
-    transition: color var(--duration-room) var(--ease-meend);
+    transition: color var(--duration-fast) var(--ease-meend);
   }
 
   .topbar-wordmark:hover {
-    color: var(--chrome-accent);
-  }
-
-  :global([data-active-room='ebony']) .topbar-wordmark:hover {
-    color: var(--chrome-brass);
+    color: var(--accent);
   }
 
   .topbar-nav {
@@ -331,56 +225,40 @@ const pathname = stripBase(Astro.url.pathname);
     font-weight: 400;
     letter-spacing: var(--tracking-button);
     text-transform: uppercase;
-    color: var(--chrome-muted);
+    color: var(--muted);
     text-decoration: none;
     transition: color var(--duration-fast) var(--ease-meend);
   }
 
   .topbar-nav-link[data-active='true'] {
-    color: var(--chrome-ink);
+    color: var(--ink);
   }
 
   .topbar-nav-link:focus-visible {
-    outline: 1.5px solid var(--chrome-accent);
+    outline: 1.5px solid var(--gold);
     outline-offset: 2px;
     border-radius: var(--radius-sm);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .topbar-nav-link:hover {
-      color: var(--chrome-ink);
+      color: var(--ink);
     }
   }
 
-  .topbar-slur {
+  /* Sharp Signal Coral active indicator */
+  .topbar-indicator {
     position: absolute;
     left: 0;
     bottom: 8px;
-    height: 9px;
-    color: var(--chrome-accent);
+    height: 2px;
+    background-color: var(--accent);
     pointer-events: none;
     opacity: 0;
     transition:
-      transform 380ms var(--ease-meend),
-      width 380ms var(--ease-meend),
-      opacity 180ms var(--ease-meend),
-      color var(--duration-room) var(--ease-meend);
-  }
-
-  :global([data-active-room='ebony']) .topbar-slur {
-    color: var(--chrome-brass);
-  }
-
-  .topbar-slur svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  @media (min-width: 768px) {
-    .topbar-inner {
-      padding-right: calc(var(--rail-clearance-desktop) + clamp(24px, 3.5vw, 48px));
-    }
+      transform 320ms var(--ease-meend),
+      width 320ms var(--ease-meend),
+      opacity 160ms var(--ease-meend);
   }
 
   @media (max-width: 480px) {
@@ -390,7 +268,7 @@ const pathname = stripBase(Astro.url.pathname);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .topbar-slur {
+    .topbar-indicator {
       transition-duration: 0.01ms;
     }
   }

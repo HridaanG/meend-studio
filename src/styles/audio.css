@@ -1,6 +1,6 @@
 /* ==========================================================================
    Meend Audio Engine & Craft-Proof Component Styles
-   Flat, opaque Khadi/Ebony acoustic hardware aesthetic — zero blur/glass/pills.
+   Flat, opaque Ember Pine acoustic hardware aesthetic — zero blur/glass/pills.
    Only the circular NCS canvas visualizer disc uses border-radius: 50%.
    ========================================================================== */
 
@@ -11,7 +11,7 @@
   right: 0;
   bottom: 0;
   z-index: var(--z-audio-rail);
-  background-color: var(--chrome-bg);
+  background-color: var(--chrome-solid);
   border-top: 1px solid var(--chrome-rule);
   color: var(--chrome-ink);
   transition:
@@ -50,7 +50,7 @@
 
 .audio-play-btn[data-playing='true'] {
   background-color: var(--chrome-ink);
-  color: var(--chrome-bg);
+  color: var(--chrome-solid);
 }
 
 .audio-play-btn:focus-visible {
@@ -61,7 +61,7 @@
 @media (hover: hover) and (pointer: fine) {
   .audio-play-btn:hover {
     background-color: var(--chrome-ink);
-    color: var(--chrome-bg);
+    color: var(--chrome-solid);
   }
 }
 
@@ -121,12 +121,12 @@
 }
 
 .audio-bar-played {
-  fill: var(--chrome-accent);
+  fill: var(--secondary);
   transition: fill var(--duration-room) var(--ease-meend);
 }
 
 [data-active-room='ebony'] .audio-bar-played {
-  fill: var(--chrome-brass);
+  fill: var(--secondary);
 }
 
 .audio-bar-unplayed {
@@ -135,16 +135,16 @@
 }
 
 .audio-cursor {
-  stroke: var(--chrome-ink);
-  stroke-width: 1.25;
+  stroke: var(--accent);
+  stroke-width: 1.5;
 }
 
 .audio-arc-indicator {
   fill: none;
-  stroke: var(--chrome-brass);
-  stroke-width: 1;
+  stroke: var(--gold);
+  stroke-width: 1.1;
   stroke-linecap: round;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .audio-time {
@@ -481,7 +481,7 @@
   font-size: var(--text-mono-sm);
 }
 
-/* Circular NCS Canvas Visualizer Widget (ONLY circular radius permitted) */
+/* Circular NCS Canvas Visualizer Widget — Ember Pine & Signal Coral palette */
 .ambient-disc-btn {
   position: fixed;
   left: clamp(1rem, 2.2vw, 1.75rem);
@@ -493,9 +493,9 @@
   width: 56px;
   height: 56px;
   border-radius: var(--radius-circle);
-  border: 1px solid var(--chrome-rule);
-  background-color: #161412;
-  color: #F0EAE0;
+  border: 1px solid rgba(224, 220, 203, 0.18);
+  background-color: #081c1f;
+  color: #e0dccb;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -506,17 +506,17 @@
 }
 
 .ambient-disc-btn[data-active='true'] {
-  border-color: #DBA94E;
+  border-color: #ff4f5e;
 }
 
 .ambient-disc-btn:focus-visible {
-  outline: 1.5px solid var(--chrome-accent);
+  outline: 1.5px solid #ffc857;
   outline-offset: 3px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ambient-disc-btn:hover {
-    border-color: #2C7A82;
+    border-color: #7fb5a8;
   }
 }
 

@@ -1,0 +1,326 @@
+---
+import { SITE } from '../data/site';
+import { withBase } from '../lib/url';
+
+const asciiDesktop = [
+  '┌──────────────────────────────────────────────────────────────────────────────────────────┐',
+  '│    ░▒▓█  MEEND // EMBER PINE ROOM  ·  CH 01-02  ·  -14.0 LUFS  ·  48kHz / 24-BIT  █▓▒░   │',
+  '├──────────────────────────────────────────────────────────────────────────────────────────┤',
+  '│   ███╗   ███╗ ███████╗ ███████╗ ███╗   ██╗ ██████╗     ▄▅▆▇█▇▆▅▄   ▂▃▄▅▆▇█▇▆▅▄▃▂▁▂▃▄▅    │',
+  '│   ████╗ ████║ ██╔════╝ ██╔════╝ ████╗  ██║ ██╔══██╗    ░▒▓███▓▒░   ▁▂▃▄▅▆▇█▇▆▅▄▃▁▂▃▄▅    │',
+  '│   ██╔████╔██║ █████╗   █████╗   ██╔██╗ ██║ ██║  ██║   ▒▓███████▓▒  ▂▃▄▆▇█▆▄▃▂▁▁▂▃▄▅▆▇    │',
+  '│   ██║╚██╔╝██║ ██╔══╝   ██╔══╝   ██║╚██╗██║ ██║  ██║   ░▒▓███▓▒░    ▄▅▆█▇▆▅▄▃▂▁▂▃▄▅▆▇▆    │',
+  '│   ██║ ╚═╝ ██║ ███████╗ ███████╗ ██║ ╚████║ ██████╔╝    ▄▅▆▇█▇▆▅▄   ▁▂▃▄▅▆▇▆▅▄▃▂▁▁▂▃▄▅    │',
+  '│   ╚═╝     ╚═╝ ╚══════╝ ╚══════╝ ╚═╝  ╚═══╝ ╚═════╝   ▁▂▃▄▅▆▇█▇▆▅▄▃▂▁▂▃▄▅▆▇█▇▆▅▄▃▂▁▂▃▄    │',
+  '└──────────────────────────────────────────────────────────────────────────────────────────┘',
+].join('\n');
+
+const asciiMobile = [
+  '┌──────────────────────────────────────┐',
+  '│   ░▒▓ MEEND · 48kHz / 24-BIT ▓▒░     │',
+  '├──────────────────────────────────────┤',
+  '│   █   █  ████  ████  █  █  ███       │',
+  '│   ██ ██  █     █     ██ █  █  █      │',
+  '│   █ █ █  ███   ███   █ ██  █  █      │',
+  '│   █   █  █     █     █  █  █  █      │',
+  '│   █   █  ████  ████  █  █  ███       │',
+  '│  ▁▂▃▄▅▆▇█▇▆▅▄▃▂▁▁▂▃▄▅▆▇█▇▆▅▄▃▂▁▂▃▄   │',
+  '└──────────────────────────────────────┘',
+].join('\n');
+---
+
+<footer class="site-footer" aria-label="Site footer">
+  <div class="meend-container footer-container">
+    <!-- Decorative ASCII / Unicode hardware-telemetry centerpiece -->
+    <div class="ascii-frame">
+      <pre class="ascii-art ascii-desktop" aria-hidden="true">{asciiDesktop}</pre>
+      <pre class="ascii-art ascii-mobile" aria-hidden="true">{asciiMobile}</pre>
+    </div>
+
+    <!-- Complete functional architectural footer grid -->
+    <div class="footer-grid">
+      <div class="footer-col footer-col-brand">
+        <a class="footer-wordmark" href={withBase('/')}>{SITE.name.toLowerCase()}</a>
+        <p class="footer-tagline">Novel Sounds for Visual Stories.</p>
+        <p class="mono footer-telemetry">
+          <span>{SITE.city}, IN</span>
+          <span class="tele-sep" aria-hidden="true">&middot;</span>
+          <span data-ist-clock>--:--:-- IST</span>
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <p class="mono footer-heading">Navigation</p>
+        <ul class="footer-list">
+          {SITE.nav.map((item) => (
+            <li>
+              <a class="footer-link" href={withBase(item.href)}>{item.label}</a>
+            </li>
+          ))}
+          <li>
+            <a class="footer-link" href={withBase('/privacy')}>Privacy Policy</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="mono footer-heading">Direct Lines</p>
+        <ul class="footer-list">
+          {SITE.contact.map((item) => (
+            <li>
+              <a class="footer-link mono footer-contact-link" href={item.href}>
+                {item.label}: {item.handle}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-meta">
+        <p class="mono footer-heading">Console</p>
+        <button type="button" class="mono top-btn" data-scroll-top aria-label="Scroll back to top">
+          &uarr; Top
+        </button>
+        <p class="mono footer-copy">&copy; 2027 Meend Studio</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: #081c1f;
+    color: var(--ink);
+    border-top: 1px solid var(--rule);
+    padding-top: clamp(48px, 7vw, 84px);
+    padding-bottom: clamp(40px, 5vw, 64px);
+    overflow: hidden;
+  }
+
+  .footer-container {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 4vw, 52px);
+  }
+
+  .ascii-frame {
+    width: 100%;
+    overflow: hidden;
+    padding: clamp(12px, 2vw, 20px) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ascii-art {
+    margin: 0 auto;
+    width: fit-content;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: pre;
+    font-family: var(--font-mono);
+    line-height: 1.2;
+    color: var(--secondary);
+    letter-spacing: 0;
+    user-select: none;
+    background: linear-gradient(
+      90deg,
+      #7fb5a8 0%,
+      #7fb5a8 56%,
+      #ffc857 82%,
+      #ff4f5e 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .ascii-desktop {
+    display: block;
+    font-size: clamp(7.5px, 1.38vw, 17px);
+  }
+
+  .ascii-mobile {
+    display: none;
+    font-size: clamp(8px, 3.1vw, 13px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ascii-art {
+      animation: ascii-pulse 7s var(--ease-meend) infinite alternate;
+    }
+  }
+
+  @keyframes ascii-pulse {
+    0% {
+      opacity: 0.88;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)) auto;
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+  }
+
+  .footer-wordmark {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .footer-tagline {
+    margin-top: var(--space-2);
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .footer-telemetry {
+    margin-top: var(--space-4);
+    font-size: var(--text-mono-sm);
+    color: var(--secondary);
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .tele-sep {
+    color: var(--muted);
+  }
+
+  .footer-heading {
+    font-size: var(--text-mono-sm);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-button);
+    color: var(--gold);
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .footer-link {
+    font-size: var(--text-small);
+    color: var(--ink);
+    text-decoration-color: var(--rule);
+  }
+
+  .footer-contact-link {
+    font-size: var(--text-mono-sm);
+    color: var(--muted);
+  }
+
+  .footer-col-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-3);
+  }
+
+  .top-btn {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    padding: 0.45rem 0.9rem;
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-meend),
+      color var(--duration-fast) var(--ease-meend),
+      background-color var(--duration-fast) var(--ease-meend);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .top-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+
+  .footer-copy {
+    font-size: var(--text-mono-sm);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-col-meta {
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .ascii-desktop {
+      display: none;
+    }
+
+    .ascii-mobile {
+      display: block;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .top-btn {
+      min-height: 44px;
+    }
+  }
+</style>
+
+<script>
+  function initFooterTelemetry() {
+    const win = window as unknown as { __meendClockTimer?: number | null };
+
+    function updateClock() {
+      const clockEls = document.querySelectorAll<HTMLElement>('[data-ist-clock]');
+      if (clockEls.length === 0) return;
+      const formatted = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }).format(new Date());
+      clockEls.forEach((el) => {
+        el.textContent = `${formatted} IST`;
+      });
+    }
+
+    if (win.__meendClockTimer) {
+      window.clearInterval(win.__meendClockTimer);
+    }
+    updateClock();
+    win.__meendClockTimer = window.setInterval(updateClock, 1000);
+
+    document.querySelectorAll<HTMLButtonElement>('[data-scroll-top]').forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initFooterTelemetry);
+</script>

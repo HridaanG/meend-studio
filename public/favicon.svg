@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Meend">
-  <rect width="64" height="64" rx="8" fill="#161412"/>
+  <rect width="64" height="64" rx="10" fill="#081c1f"/>
+  <rect x="6" y="6" width="52" height="52" rx="6" fill="none" stroke="#e0dccb" stroke-opacity="0.18" stroke-width="1.5"/>
   <g transform="translate(0 1)">
-    <ellipse cx="15" cy="40" rx="6" ry="4.2" transform="rotate(-18 15 40)" fill="#DBA94E"/>
-    <path d="M 18 37 C 28 22, 41 18, 54 22 C 41 21, 30 26, 20.5 40.5 Z" fill="#F0EAE0"/>
+    <ellipse cx="16" cy="40" rx="6.2" ry="4.4" transform="rotate(-18 16 40)" fill="#ff4f5e"/>
+    <path d="M 19 37 C 29 22, 41 18, 53 22 C 41 21, 31 26, 21.5 40.5 Z" fill="#e0dccb"/>
   </g>
 </svg>

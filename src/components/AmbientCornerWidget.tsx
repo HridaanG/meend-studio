@@ -7,12 +7,13 @@ const FADE_OUT_SEC = 0.15;
 const TARGET_GAIN = 0.085;
 const BAR_COUNT = 28;
 
-// Pure Meend circular visualizer palette — ebony disc, peacock teal & warm brass spectrum
-const EBONY_DISC = '#161412';
-const EBONY_CORE = '#1F1C19';
-const PEACOCK_TEAL = '#2C7A82';
-const WARM_BRASS = '#DBA94E';
-const IDLE_TICK = 'rgba(240, 234, 224, 0.28)';
+// Signal Coral on Ember Pine circular visualizer palette
+const EMBER_DISC = '#081c1f';
+const EMBER_RING = '#12313a';
+const MINT_NOMINAL = '#7fb5a8';
+const GOLD_HOT = '#ffc857';
+const SIGNAL_CORAL = '#ff4f5e';
+const IDLE_TICK = 'rgba(224, 220, 203, 0.26)';
 
 /**
  * Circular NCS-style acoustic canvas visualizer (`transition:persist="meend-ambient"`).
@@ -53,19 +54,19 @@ export default function AmbientCornerWidget() {
     const outerR = size * 0.45;
     const innerR = size * 0.26;
 
-    // Ebony center disc
+    // Ember Pine center disc
     ctx.beginPath();
     ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
-    ctx.fillStyle = EBONY_DISC;
+    ctx.fillStyle = EMBER_DISC;
     ctx.fill();
-    ctx.strokeStyle = active ? WARM_BRASS : 'rgba(240, 234, 224, 0.22)';
+    ctx.strokeStyle = active ? SIGNAL_CORAL : 'rgba(224, 220, 203, 0.22)';
     ctx.lineWidth = 1;
     ctx.stroke();
 
     // Small inner core indicator
     ctx.beginPath();
-    ctx.arc(cx, cy, active ? 3 : 2.2, 0, Math.PI * 2);
-    ctx.fillStyle = active ? WARM_BRASS : PEACOCK_TEAL;
+    ctx.arc(cx, cy, active ? 3.2 : 2.3, 0, Math.PI * 2);
+    ctx.fillStyle = active ? SIGNAL_CORAL : MINT_NOMINAL;
     ctx.fill();
 
     // Radial spectrum ticks
@@ -94,18 +95,20 @@ export default function AmbientCornerWidget() {
       ctx.lineWidth = active ? 1.5 : 1;
       ctx.lineCap = 'round';
       ctx.strokeStyle = active
-        ? i % 3 === 0
-          ? WARM_BRASS
-          : PEACOCK_TEAL
+        ? amp > 0.72
+          ? SIGNAL_CORAL
+          : amp > 0.48
+            ? GOLD_HOT
+            : MINT_NOMINAL
         : IDLE_TICK;
       ctx.stroke();
     }
 
-    // Subtle ebony center ring accent when muted
+    // Subtle center ring accent when muted
     if (!active) {
       ctx.beginPath();
       ctx.arc(cx, cy, innerR - 3, 0, Math.PI * 2);
-      ctx.strokeStyle = EBONY_CORE;
+      ctx.strokeStyle = EMBER_RING;
       ctx.lineWidth = 1;
       ctx.stroke();
     }

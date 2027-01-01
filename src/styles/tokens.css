@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Meend Design Tokens — Khadi Paper, Ebony, Peacock Ink & Brass
+   Meend Design Tokens — "Signal Coral on Ember Pine" (100% Dark-First)
    Normative visual source of truth paired with DESIGN.md.
-   Surface switching uses [data-room="paper"] (light default) and
-   [data-room="ebony"] (dark acoustic listening/ledger bands).
+   Both data-room="paper" and data-room="ebony" map to Ember Pine dark grounds
+   so untouched subpages inherit the unified dark-first system seamlessly.
    ========================================================================== */
 
 :root {
@@ -12,14 +12,14 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   /* Type Scale */
-  --text-display: clamp(3.4rem, 7.8vw, 7rem);
-  --text-h1: clamp(2.5rem, 4.8vw, 4.25rem);
-  --text-h2: clamp(1.9rem, 3.2vw, 2.75rem);
-  --text-h3: clamp(1.3rem, 1.8vw, 1.6rem);
+  --text-display: clamp(3.3rem, 7.6vw, 6.8rem);
+  --text-h1: clamp(2.4rem, 4.6vw, 4rem);
+  --text-h2: clamp(1.85rem, 3.1vw, 2.75rem);
+  --text-h3: clamp(1.25rem, 1.8vw, 1.55rem);
   --text-body: 1rem;
   --text-small: 0.875rem;
-  --text-mono: 0.75rem;     /* 12px */
-  --text-mono-sm: 0.6875rem; /* 11px */
+  --text-mono: 0.75rem;       /* 12px */
+  --text-mono-sm: 0.6875rem;  /* 11px */
 
   /* Line Heights */
   --leading-display: 0.94;
@@ -31,7 +31,7 @@
   --tracking-display: -0.025em;
   --tracking-body: -0.005em;
   --tracking-mono: 0.04em;
-  --tracking-button: 0.11em;
+  --tracking-button: 0.1em;
 
   /* Spacing Scale (4px base) */
   --space-1: 0.25rem;
@@ -47,11 +47,12 @@
   /* Editorial Layout & Rhythm */
   --container-max: 1240px;
   --container-gutter: clamp(24px, 5vw, 64px);
-  --band-pad-y: clamp(88px, 10vw, 148px);
-  --measure-body: 58ch;
+  --band-pad-y: clamp(80px, 9vw, 132px);
+  --measure-body: 60ch;
   --header-height: 4rem;
-  --mobile-strip-height: 1.25rem;
-  --rail-clearance-desktop: 72px;
+  --db-rail-width: 32px;
+  --mobile-strip-height: 4px;
+  --rail-clearance-desktop: 32px;
 
   /* Bottom bar clearances */
   --audio-bar-clearance: 1rem;
@@ -67,93 +68,112 @@
   --ease-meend: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 160ms;
   --duration-base: 240ms;
-  --duration-meend: 560ms;
+  --duration-meend: 520ms;
   --duration-room: 220ms;
 
   /* Z-index layers */
   --z-base: 1;
-  --z-mobile-rail: 48;
   --z-header: 50;
   --z-visualizer: 54;
   --z-audio-rail: 55;
   --z-rail: 60;
   --z-skip: 120;
 
-  /* Raw Palette Primitives — Pure Meend */
-  --paper-bg: #F2EDE3;
-  --paper-surface: #E8E1D3;
-  --paper-ink: #191715;
-  --paper-muted: #6B655D;
-  --paper-rule: rgba(25, 23, 21, 0.14);
-  --paper-accent: #144D53;
-  --paper-brass: #B58432;
+  /* Canonical "Signal Coral on Ember Pine" Primitives */
+  --bg: #081c1f;
+  --surface: #12313a;
+  --ink: #e0dccb;
+  --muted: #97b3ad;
+  --rule: rgba(224, 220, 203, 0.14);
+  --border: rgba(224, 220, 203, 0.14);
+  --secondary: #7fb5a8;
+  --gold: #ffc857;
+  --accent: #ff4f5e;
+  --accent-ink: #081c1f;
 
-  --ebony-bg: #161412;
-  --ebony-surface: #1F1C19;
-  --ebony-ink: #F0EAE0;
-  --ebony-muted: #9A9287;
-  --ebony-rule: rgba(240, 234, 224, 0.14);
-  --ebony-accent: #2C7A82;
-  --ebony-brass: #DBA94E;
+  /* Legacy aliases mapped to dark-first Ember Pine so untouched subpages inherit cleanly */
+  --paper-bg: #081c1f;
+  --paper-surface: #12313a;
+  --paper-ink: #e0dccb;
+  --paper-muted: #97b3ad;
+  --paper-rule: rgba(224, 220, 203, 0.14);
+  --paper-accent: #ff4f5e;
+  --paper-brass: #ffc857;
+
+  --ebony-bg: #12313a;
+  --ebony-surface: #0d262d;
+  --ebony-ink: #e0dccb;
+  --ebony-muted: #97b3ad;
+  --ebony-rule: rgba(224, 220, 203, 0.14);
+  --ebony-accent: #7fb5a8;
+  --ebony-brass: #ffc857;
+
+  --brass: #ffc857;
+  --selection-bg: rgba(255, 79, 94, 0.28);
+  --selection-ink: #e0dccb;
+  --focus-ring: #ffc857;
+  --btn-hover-bg: #ff4f5e;
+  --btn-hover-ink: #081c1f;
+
+  /* Persistent Chrome Tokens (always dark Ember Pine) */
+  --chrome-bg: rgba(8, 28, 31, 0.96);
+  --chrome-solid: #081c1f;
+  --chrome-surface: #12313a;
+  --chrome-ink: #e0dccb;
+  --chrome-muted: #97b3ad;
+  --chrome-rule: rgba(224, 220, 203, 0.14);
+  --chrome-accent: #ff4f5e;
+  --chrome-secondary: #7fb5a8;
+  --chrome-gold: #ffc857;
+  --chrome-brass: #ffc857;
 }
 
-/* Primary Light Surface — Khadi Paper (default Hero & editorial bands) */
+/* Primary Dark Ground — Ember Pine */
 :root,
-[data-room='paper'] {
-  color-scheme: light;
-  --bg: var(--paper-bg);
-  --surface: var(--paper-surface);
-  --ink: var(--paper-ink);
-  --muted: var(--paper-muted);
-  --rule: var(--paper-rule);
-  --border: var(--paper-rule);
-  --accent: var(--paper-accent);
-  --brass: var(--paper-brass);
-
-  --selection-bg: rgba(20, 77, 83, 0.18);
-  --selection-ink: #191715;
-  --focus-ring: #144D53;
-  --btn-hover-bg: #191715;
-  --btn-hover-ink: #F2EDE3;
-}
-
-/* Dark Acoustic Surface — Ebony (selective listening & ledger bands) */
-[data-room='ebony'] {
+[data-room='paper'],
+[data-room='ember'] {
   color-scheme: dark;
-  --bg: var(--ebony-bg);
-  --surface: var(--ebony-surface);
-  --ink: var(--ebony-ink);
-  --muted: var(--ebony-muted);
-  --rule: var(--ebony-rule);
-  --border: var(--ebony-rule);
-  --accent: var(--ebony-accent);
-  --brass: var(--ebony-brass);
-
-  --selection-bg: rgba(219, 169, 78, 0.24);
-  --selection-ink: #F0EAE0;
-  --focus-ring: #DBA94E;
-  --btn-hover-bg: #F0EAE0;
-  --btn-hover-ink: #161412;
+  --bg: #081c1f;
+  --surface: #12313a;
+  --ink: #e0dccb;
+  --muted: #97b3ad;
+  --rule: rgba(224, 220, 203, 0.14);
+  --border: rgba(224, 220, 203, 0.14);
+  --accent: #ff4f5e;
+  --secondary: #7fb5a8;
+  --gold: #ffc857;
+  --brass: #ffc857;
 }
 
-/* Persistent Chrome Polarity (opaque flat surfaces — zero glassmorphism) */
-:root,
-[data-active-room='paper'] {
-  --chrome-bg: #F2EDE3;
-  --chrome-surface: #E8E1D3;
-  --chrome-ink: #191715;
-  --chrome-muted: #6B655D;
-  --chrome-rule: rgba(25, 23, 21, 0.14);
-  --chrome-accent: #144D53;
-  --chrome-brass: #B58432;
+/* Elevated Alternating Band — Surface Ember Pine */
+[data-room='ebony'],
+[data-room='surface'] {
+  color-scheme: dark;
+  --bg: #12313a;
+  --surface: #0d262d;
+  --ink: #e0dccb;
+  --muted: #97b3ad;
+  --rule: rgba(224, 220, 203, 0.14);
+  --border: rgba(224, 220, 203, 0.14);
+  --accent: #ff4f5e;
+  --secondary: #7fb5a8;
+  --gold: #ffc857;
+  --brass: #ffc857;
 }
 
-[data-active-room='ebony'] {
-  --chrome-bg: #161412;
-  --chrome-surface: #1F1C19;
-  --chrome-ink: #F0EAE0;
-  --chrome-muted: #9A9287;
-  --chrome-rule: rgba(240, 234, 224, 0.14);
-  --chrome-accent: #2C7A82;
-  --chrome-brass: #DBA94E;
+/* Keep chrome unified regardless of active band */
+[data-active-room='paper'],
+[data-active-room='ebony'],
+[data-active-room='ember'],
+[data-active-room='surface'] {
+  --chrome-bg: rgba(8, 28, 31, 0.96);
+  --chrome-solid: #081c1f;
+  --chrome-surface: #12313a;
+  --chrome-ink: #e0dccb;
+  --chrome-muted: #97b3ad;
+  --chrome-rule: rgba(224, 220, 203, 0.14);
+  --chrome-accent: #ff4f5e;
+  --chrome-secondary: #7fb5a8;
+  --chrome-gold: #ffc857;
+  --chrome-brass: #ffc857;
 }

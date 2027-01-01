@@ -1,37 +1,31 @@
 ---
 name: Meend
-description: Tactile Khadi Paper & Ebony acoustic editorial design system for an independent two-producer music studio.
+description: Dark-first "Signal Coral on Ember Pine" design system for a two-producer music production studio.
 colors:
-  paper-bg: "#F2EDE3"
-  paper-surface: "#E8E1D3"
-  paper-ink: "#191715"
-  paper-muted: "#6B655D"
-  paper-rule: "rgba(25, 23, 21, 0.14)"
-  paper-accent: "#144D53"
-  paper-brass: "#B58432"
-  ebony-bg: "#161412"
-  ebony-surface: "#1F1C19"
-  ebony-ink: "#F0EAE0"
-  ebony-muted: "#9A9287"
-  ebony-rule: "rgba(240, 234, 224, 0.14)"
-  ebony-accent: "#2C7A82"
-  ebony-brass: "#DBA94E"
+  bg: "#081c1f"
+  surface: "#12313a"
+  ink: "#e0dccb"
+  muted: "#97b3ad"
+  rule: "rgba(224, 220, 203, 0.14)"
+  secondary: "#7fb5a8"
+  gold: "#ffc857"
+  accent: "#ff4f5e"
 typography:
   display:
     fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "clamp(3.4rem, 7.8vw, 7rem)"
+    fontSize: "clamp(3.3rem, 7.6vw, 6.8rem)"
     fontWeight: 400
     lineHeight: 0.94
     letterSpacing: "-0.025em"
   h1:
     fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "clamp(2.5rem, 4.8vw, 4.25rem)"
+    fontSize: "clamp(2.4rem, 4.6vw, 4rem)"
     fontWeight: 400
     lineHeight: 1.08
     letterSpacing: "-0.025em"
   h2:
     fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "clamp(1.9rem, 3.2vw, 2.75rem)"
+    fontSize: "clamp(1.85rem, 3.1vw, 2.75rem)"
     fontWeight: 400
     lineHeight: 1.08
     letterSpacing: "-0.025em"
@@ -52,67 +46,49 @@ rounded:
   sm: "2px"
   circle: "50%"
 spacing:
-  containerMax: "1240px"
-  gutter: "clamp(24px, 5vw, 64px)"
-  bandPadY: "clamp(88px, 10vw, 148px)"
-  railClearanceDesktop: "72px"
+  xs: "0.25rem"
+  sm: "0.5rem"
+  md: "1rem"
+  lg: "1.5rem"
+  xl: "2rem"
+  section: "5rem"
 ---
 
-# Design System: Meend (Khadi Paper, Ebony, Peacock Ink & Brass)
+# Design System: Meend ("Signal Coral on Ember Pine")
 
-## Creative Guardrail
+## Overview
 
-Meend is an authentic, warm, tactile, independent music production studio — referencing the quiet print restraint of labels like **ECM Records** and **Erased Tapes**.
+A unified, tactile **100% dark-first** studio system built around deep Ember Pine (`#081c1f`), elevated Ember Pine surfaces (`#12313a`), Warm Bone ink (`#e0dccb`), Mint telemetry (`#7fb5a8`), Gold status cues (`#ffc857`), and Signal Coral emphasis (`#ff4f5e`).
 
-- Zero AI/tech/cyber aesthetic, zero sci-fi or anime theming across the site.
-- Zero raw AI-generated photos or banners in v1: typography, generous whitespace, hairline rules (`1px solid var(--rule)`), and real interactive audio controls carry the experience cleanly until real studio photography arrives in v2.
-- Flat depth model: no drop shadows, no glow halos, no glassmorphism, no pill buttons (`border-radius: 9999px` is banned everywhere except the circular NCS canvas visualizer disc).
-
-## Direction Contract
-
-- **THESIS:** A quiet liner-note studio website built like an unbleached paper record sleeve opening into an ebony listening room.
-- **OWN-WORLD:** Khadi paper (`#F2EDE3`), aged ebony wood (`#161412`), deep peacock ink (`#144D53`), and burnished instrument brass (`#B58432` / `#DBA94E`).
-- **FIRST VIEWPORT:** Monumental `Instrument Serif` headline on Khadi paper, short single-sentence positioning, architectural `2px` reel control and underlined link, zero hero banner image.
-- **STATES & A11Y:** Semantic HTML5 landmarks, WCAG AA contrast across both surfaces, keyboard focus outlines (`--focus-ring`), `prefers-reduced-motion` honored, `>= 44px` mobile touch targets.
-- **SEO & GEO:** Clean `<title>`, meta description, canonical URL, OpenGraph card in Khadi/Ebony palette, sitemap XML.
-- **FINISH:** Zero slop tells, `1240px` container, `clamp(24px, 5vw, 64px)` outer gutters, `72px` desktop rail clearance, `clamp(88px, 10vw, 148px)` vertical band rhythm.
+Every screen avoids glowing SaaS cards, heavy drop shadows, and generic stock imagery — leaning on crisp `1px` architectural hairlines (`rgba(224, 220, 203, 0.14)`), deliberate editorial serif contrast, custom studio vector schematics, and a hardware-inspired **dB meter scrollbar**.
 
 ## Colors
 
-### Primary Light Surface (`[data-room="paper"]`, default Hero & editorial bands)
-- `--bg`: `#F2EDE3` (Khadi Paper)
-- `--surface`: `#E8E1D3` (Warm Stone)
-- `--ink`: `#191715` (Ebony Ink)
-- `--muted`: `#6B655D` (Aged Slate — ~5.1:1 on `#F2EDE3`)
-- `--rule`: `rgba(25, 23, 21, 0.14)` (Hairline divider)
-- `--accent`: `#144D53` (Deep Peacock Teal — ~8.1:1 on `#F2EDE3`)
-- `--brass`: `#B58432` (Burnished Brass — graphical accents, rules, large emphasis only)
-
-### Dark Acoustic Surface (`[data-room="ebony"]`, selective listening & ledger bands)
-- `--bg`: `#161412` (Ebony Wood)
-- `--surface`: `#1F1C19` (Charcoal Room)
-- `--ink`: `#F0EAE0` (Unbleached Chalk)
-- `--muted`: `#9A9287` (Warm Ash — ~6.1:1 on `#161412`)
-- `--rule`: `rgba(240, 234, 224, 0.14)` (Hairline divider)
-- `--accent`: `#2C7A82` (Peacock Teal — spectrum, controls, graphical accents)
-- `--brass`: `#DBA94E` (Warm Brass — ~8.2:1 on `#161412`)
+- **Ember Pine** (`#081c1f`): Primary page ground (75%+ of viewport), center disc of circular audio visualizer.
+- **Elevated Ember Pine** (`#12313a`): Alternating Home bands, subtle panels, header tint, inputs.
+- **Warm Bone** (`#e0dccb`): Primary headlines and body copy (~13.1:1 on `#081c1f`, ~10.1:1 on `#12313a`).
+- **Muted Mint-Grey** (`#97b3ad`): Secondary copy and captions (~7.6:1 on `#081c1f`, ~5.9:1 on `#12313a`).
+- **Hairline Rule** (`rgba(224, 220, 203, 0.14)`): `1px` architectural dividers.
+- **Mint** (`#7fb5a8`): Technical monospace metadata, timecodes, nominal dB zone.
+- **Gold** (`#ffc857`): Status badges (`NOW BOOKING`), active tags, hot dB zone.
+- **Signal Coral** (`#ff4f5e`): Primary CTAs (paired with `#081c1f` ink), italic serif emphasis, peak/clip dB zone.
 
 ## Typography
 
-- **Display** (`Instrument Serif`, 400): `clamp(3.4rem, 7.8vw, 7rem)`, `line-height: 0.94`, `letter-spacing: -0.025em`.
-- **Body** (`Inter`, 400/500/600): `16px`, `line-height: 1.62`, `max-width: 58ch`.
-- **Metadata / Controls** (`IBM Plex Mono`, 400/500, `tabular-nums`): `11px–12px` for credits, BPM, durations, dates, and uppercase `0.11em` architectural buttons.
+- **Display / Headings:** `Instrument Serif` (upright + italic, `text-wrap: balance`).
+- **Body:** `Inter` (`400/500/600`, `text-wrap: pretty`, measure `60ch`).
+- **Metadata / Telemetry:** `IBM Plex Mono` (`400/500`, `font-variant-numeric: tabular-nums`).
 
-## Graphic Language & Motif Inventory
+## Global Shell
 
-1. **4-string sitar rail (`FourStringRail.astro`)** — subtle warm ebony fretboard edge (`rgba(25, 23, 21, 0.08)` / `rgba(240, 234, 224, 0.08)` hairline rail) with burnished brass strings (`#B58432` / `#DBA94E`) and solid golden slide bead. Zero glow filters.
-2. **Bhatkhande slur arc** — thin curved active navigation indicator in the top header and waveform progress marker.
-3. **Circular NCS canvas visualizer (`AmbientCornerWidget.tsx`)** — ebony center disc (`#161412`) with peacock teal (`#2C7A82` / `#144D53`) and warm brass (`#DBA94E` / `#B58432`) radial spectrum ticks driven by Web Audio `AnalyserNode` when ambient sound is enabled. Strictly opt-in (zero autoplay).
-4. **Hairline rules** — `1px solid var(--rule)` separating bands, ledger rows, credit definitions, and footer columns.
+- **Top Header:** Pinned translucent Ember Pine (`backdrop-filter: blur(12px)`), lowercase `meend` wordmark left, `Home / Work / Studio / Book` right with sharp `#ff4f5e` active underline indicator.
+- **dB Meter Rail (`DbMeterRail.astro`):** Fixed `32px` right-edge rail cloned structurally from the studio reference — `DB` header, `0dB..-∞` linear hairline ticks, `4px` Mint → Gold → Signal Coral fill bar, `2px` Coral leading needle, and tabular Mint percentage readout. Collapses to a slim `4px` top progress strip on mobile (`< 768px`).
+- **ASCII Footer (`SiteFooter.astro`):** Monospace `MEEND` ASCII wordmark + Unicode waveform telemetry inside `<pre aria-hidden="true">` with a dedicated compact mobile variant, architectural nav/contact/telemetry grid, live IST clock, and smooth `↑ Top` button.
+- **Circular Audio Visualizer (`AmbientCornerWidget.tsx`):** Bottom-left Ember Pine disc (`#081c1f`) with Mint / Gold / Signal Coral radial spectrum ticks.
 
 ## Do's and Don'ts
 
-- **Do** use crisp `2px` architectural buttons (`1px solid var(--ink)`, uppercase `IBM Plex Mono` `11px`, `letter-spacing: 0.11em`, solid inversion on hover) or bare underlined editorial links with `→`.
-- **Do** keep Evangelion — Sound Rescore strictly as one understated entry inside `/work` (`originTag: "wip"`).
-- **Don't** use pill buttons, floating cards, drop shadows, glassmorphism, glow filters, or decorative gradients.
-- **Don't** use `--brass` (`#B58432`) for small body copy on Khadi Paper (`#F2EDE3`).
+- **Do** keep native scrolling intact (zero wheel-hijacking).
+- **Do** pair `#ff4f5e` solid buttons with `#081c1f` ink for AA+ contrast.
+- **Don't** reintroduce light/paper alternating bands or drop-shadow card kits.
+- **Don't** allow decorative ASCII art to overflow horizontally on mobile (`390px`).
