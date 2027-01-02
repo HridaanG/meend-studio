@@ -1,0 +1,12 @@
+{
+  "title": "Jiya Bhai Na",
+  "artist": "Mrigank Singh",
+  "originTag": "wip",
+  "category": "Demo",
+  "producerCredit": "Mrigank Singh",
+  "roleCredits": ["Production"],
+  "linerNote": "Embedded demo from Mrigank Singh's music portfolio.",
+  "audioClip": "/media/test-audio/stem-lead.wav",
+  "peaksJson": "/src/data/peaks/stem-lead.json",
+  "featured": false
+}

@@ -1,0 +1,13 @@
+{
+  "title": "In the Rough",
+  "artist": "Mrigank Singh",
+  "originTag": "study",
+  "category": "Glitchpop · Math Rock",
+  "producerCredit": "Mrigank Singh",
+  "roleCredits": ["Production", "Guitar", "Composition"],
+  "externalUrl": "https://www.instagram.com/reels/DOyc4yuD_do/",
+  "linerNote": "Guitar textures intersecting with IDM. Preview reel on Mrigank's portfolio.",
+  "audioClip": "/media/test-audio/reel.wav",
+  "peaksJson": "/src/data/peaks/reel.json",
+  "featured": false
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Ranjha",
+  "artist": "El.batroz & Mrigank",
+  "year": 2023,
+  "duration": "3:01",
+  "originTag": "catalog",
+  "category": "Synthpop / Glitchpop",
+  "producerCredit": "Mrigank Singh",
+  "roleCredits": ["Production", "Guitar", "Composition"],
+  "externalUrl": "https://mrigank.bandcamp.com/track/ranjha",
+  "linerNote": "A Hindi glitch-pop collaboration blending intricate guitar work with modern electronic production inspired by Brakence and Unprocessed. Written around late-night romance and pushing past fear.",
+  "audioClip": "/media/test-audio/kagaz-ka-chand.wav",
+  "peaksJson": "/src/data/peaks/kagaz-ka-chand.json",
+  "featured": true
+}

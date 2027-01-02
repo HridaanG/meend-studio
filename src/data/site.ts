@@ -28,17 +28,19 @@ export interface SiteConfig {
 
 /**
  * Single source of truth for studio identity, contact placeholders, and navigation.
- * <!-- NEED: Replace placeholder city, email, Instagram, and WhatsApp in v2 -->
+ * City ("Mumbai") is verified via mriganksingh.com ("Mumbai | Gurgaon", based in Mumbai).
+ * <!-- NEED: Confirm dedicated Meend Studio email, Instagram handle, and WhatsApp number in v2.
+ *      Verified personal contact on mriganksingh.com (not yet attributed to Meend Studio):
+ *      singhmrigank.ms@gmail.com | https://mriganksingh.com | https://www.instagram.com/metal_riffage/ | tel:+91-9818663938 -->
  */
 export const SITE: SiteConfig = {
   name: 'Meend',
-  legalName: 'Meend Sound Room',
+  legalName: 'Meend',
   city: 'Mumbai',
   statusLabel: 'Studio',
   region: 'India',
-  tagline: 'Sound built in the glide.',
-  description:
-    'An independent two-producer music production studio pairing released solo craft with fresh sketching curiosity.',
+  tagline: 'Novel Sounds for Visual Stories.',
+  description: 'Two-producer music studio in Mumbai. Novel Sounds for Visual Stories.',
   defaultRoom: 'paper',
   contact: [
     {

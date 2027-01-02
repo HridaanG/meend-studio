@@ -1,30 +1,27 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { withBase } from '../lib/url';
 
 const founders = (await getCollection('founders')).sort(
   (a, b) => a.data.order - b.data.order
 );
 
-const listeningNotes = await getCollection('listeningNotes');
-
 const capabilities = [
   {
     title: 'Full Record Production',
-    outcome: 'Shaping a voice memo or chord loop into a finished arrangement built around your phrasing and dynamics.',
+    outcome: 'Taking a voice memo or rough idea through arrangement, tracking, and a finished master.',
   },
   {
     title: 'Demo-to-Master Finishing',
-    outcome: 'Tightening pacing, low-end clarity, and transitions on self-recorded demos without losing their first-take spirit.',
+    outcome: 'Tightening arrangement, low-end, and transitions on self-recorded demos.',
   },
   {
     title: 'Mixing & Vocal Production',
-    outcome: 'Vocal-forward depth and honest translation across earbuds, car speakers, and small rooms.',
+    outcome: 'Clear, balanced mixes and vocal production that translate across speakers and earbuds.',
   },
   {
-    title: 'Custom Score & Sound Design',
-    outcome: 'Restrained original beds, tactile textures, and motif writing for independent film and essays.',
+    title: 'Film Score & Sound Design',
+    outcome: 'Original scores, rescores, and sound design built to picture.',
   },
 ] as const;
 
@@ -38,7 +35,7 @@ const workflowSteps = [
 
 <BaseLayout
   title="Studio"
-  description="Two complementary producers, sound-first capabilities, and a calm hybrid workflow at Meend."
+  description="A two-producer music studio in Mumbai working on original tracks, mixing, and film rescores."
   room="paper"
 >
   <main id="main-content" tabindex="-1">
@@ -51,7 +48,7 @@ const workflowSteps = [
             Two ears, <em>one room.</em>
           </h1>
           <p class="studio-lead">
-            Meend pairs released solo production craft with an active sketching practice, focused on how a song holds up in a quiet room.
+            A two-producer music studio in Mumbai working on original tracks, mixing, and film rescores.
           </p>
         </div>
       </div>
@@ -67,7 +64,7 @@ const workflowSteps = [
 
         <!-- NEED: Replace with real portraits, verified bios, and outbound streaming/profile links in v2 -->
         <div class="meend-grid duo-grid">
-          {founders.map((founder, i) => (
+          {founders.map((founder) => (
             <article class="duo-col">
               <div class="duo-title-row">
                 <h3>{founder.data.name}</h3>
@@ -76,9 +73,6 @@ const workflowSteps = [
               <p class="duo-role">{founder.data.role}</p>
               <p class="duo-bio">{founder.data.bio}</p>
               <div class="duo-foot">
-                <span class="mono muted-text">
-                  {i === 0 ? 'Finishes records without sanding them flat.' : 'Finds unexpected turns before structure locks.'}
-                </span>
                 <a class="meend-link mono duo-link" href={founder.data.externalLink} target="_blank" rel="noreferrer">
                   Profile &rarr;
                 </a>
@@ -126,36 +120,8 @@ const workflowSteps = [
         </ol>
 
         <p class="hybrid-note">
-          We track and mix between both desks, bringing in live session players only when a song calls for real wood, breath, or strings.
+          We work between our own setups in Mumbai and bring in live session musicians whenever a track needs them.
         </p>
-      </div>
-    </section>
-
-    <!-- Band 05 · Listening Notes (Ebony) -->
-    <section class="band" data-room="ebony" aria-labelledby="notes-title">
-      <div class="meend-container">
-        <details class="notes-drawer" open>
-          <summary class="notes-summary">
-            <h2 id="notes-title" class="band-heading">Listening Notes</h2>
-            <span class="mono muted-text">References shaping our ear</span>
-          </summary>
-
-          <ul class="notes-list">
-            {listeningNotes.map((entry) => (
-              <li class="note-row">
-                <a class="note-title" href={entry.data.url} target="_blank" rel="noreferrer">
-                  {entry.data.title}
-                </a>
-                <span class="note-artist">{entry.data.artist}</span>
-                <span class="note-copy">{entry.data.note}</span>
-              </li>
-            ))}
-          </ul>
-        </details>
-
-        <div class="studio-foot">
-          <a class="mono site-privacy-link" href={withBase('/privacy')}>Privacy Policy</a>
-        </div>
       </div>
     </section>
   </main>
@@ -323,56 +289,6 @@ const workflowSteps = [
     max-width: 58ch;
   }
 
-  .notes-summary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding-bottom: var(--space-6);
-    border-bottom: 1px solid var(--rule);
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .notes-summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .notes-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .note-row {
-    display: grid;
-    grid-template-columns: minmax(11rem, 1.2fr) minmax(9rem, 1fr) minmax(0, 2fr);
-    gap: var(--space-4);
-    align-items: baseline;
-    padding-block: var(--space-4);
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .note-title {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    text-decoration-color: var(--rule);
-  }
-
-  .note-artist {
-    font-size: var(--text-small);
-    color: var(--muted);
-  }
-
-  .note-copy {
-    font-size: var(--text-small);
-  }
-
-  .studio-foot {
-    margin-top: var(--space-12);
-  }
-
   @media (max-width: 1023px) {
     .studio-title,
     .studio-lead,
@@ -394,26 +310,5 @@ const workflowSteps = [
     .workflow-item {
       grid-column: 1 / -1;
     }
-
-    .note-row {
-      grid-template-columns: 1fr;
-      gap: 0.25rem;
-    }
   }
 </style>
-
-<script>
-  function bindStudioDrawerEscape() {
-    const drawer = document.querySelector<HTMLDetailsElement>('.notes-drawer');
-    if (!drawer || drawer.dataset.escBound) return;
-    drawer.dataset.escBound = 'true';
-    drawer.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && drawer.open) {
-        drawer.open = false;
-        drawer.querySelector('summary')?.focus();
-      }
-    });
-  }
-
-  document.addEventListener('astro:page-load', bindStudioDrawerEscape);
-</script>

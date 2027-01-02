@@ -65,8 +65,8 @@ export default function ArrangementMap({
           <h2 className="arr-title">Arrangement Map</h2>
           <p className="arr-sub">
             {isCurrent && audio.isPlaying
-              ? 'Synced live to AudioRail playback.'
-              : 'Structural pacing across the track — press Play to track live progress.'}
+              ? 'Playing now.'
+              : 'Section map — press Play to follow along.'}
           </p>
         </div>
         <button type="button" className="mono craft-play-btn" data-playing={isCurrent && audio.isPlaying ? 'true' : 'false'} onClick={playTrack}>

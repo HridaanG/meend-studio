@@ -1,0 +1,15 @@
+{
+  "title": "Issho",
+  "artist": "Mrigank Singh",
+  "year": 2026,
+  "duration": "6:41",
+  "originTag": "wip",
+  "category": "Organic Ambient (Unreleased)",
+  "producerCredit": "Mrigank Singh",
+  "roleCredits": ["Composition", "Synthesizers", "Field Recordings", "Production"],
+  "externalUrl": "https://soundcloud.com/mrigank-singh-52017235/issho-ni-master/s-nM1XncO85pE",
+  "linerNote": "An unreleased ambient composition woven from organic synthesizer textures and field recordings, evoking drifting across an endless body of water (Issho Ni Master).",
+  "audioClip": "/media/test-audio/stem-texture.wav",
+  "peaksJson": "/src/data/peaks/stem-texture.json",
+  "featured": true
+}

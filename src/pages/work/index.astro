@@ -3,15 +3,25 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { withBase } from '../../lib/url';
 
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
 const tracks = (await getCollection('tracks')).sort((a, b) => {
   if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
-  return b.data.year - a.data.year;
+  return (b.data.year ?? 0) - (a.data.year ?? 0);
 });
 
 const originLabels = {
   catalog: 'Catalog',
   study: 'Study',
   wip: 'WIP',
+} as const;
+
+const statusLabels = {
+  placeholder: 'Placeholder',
+  wip: 'WIP',
+  released: 'Released',
 } as const;
 
 const filters = [
@@ -21,12 +31,17 @@ const filters = [
   { key: 'wip', label: 'WIP' },
 ] as const;
 
+function buildTrackMeta(bpm?: number, keyOrMood?: string): string {
+  return [bpm ? `${bpm} BPM` : null, keyOrMood ?? null].filter(Boolean).join(' · ');
+}
+
 const firstTrack = tracks[0];
+const firstMeta = firstTrack ? buildTrackMeta(firstTrack.data.bpm, firstTrack.data.keyOrMood) : '';
 ---
 
 <BaseLayout
   title="Work"
-  description="Listening ledger of solo catalog releases, studies, and in-progress sessions at Meend."
+  description="Selected tracks from Mrigank Singh and themed rescore project folders at Meend."
   room="paper"
 >
   <main id="main-content" tabindex="-1">
@@ -34,10 +49,75 @@ const firstTrack = tracks[0];
       <div class="meend-container">
         <div class="meend-grid work-header-grid">
           <div class="work-intro-col">
-            <h1 id="work-title" class="work-title">Work ledger</h1>
+            <h1 id="work-title" class="work-title">Work</h1>
             <p class="work-intro">
-              Solo releases from Mrigank Singh, sketches from Darsh Obhan, and in-progress studio sessions.
+              Selected tracks from Mrigank Singh alongside themed rescore project folders.
             </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 01 · Themed Project Folders -->
+    <section class="band projects-band" data-room="paper" aria-labelledby="projects-heading">
+      <div class="meend-container">
+        <div class="section-head">
+          <h2 id="projects-heading" class="section-heading">Project folders</h2>
+          <span class="mono section-count">{projects.length} folders</span>
+        </div>
+
+        <div class="projects-grid">
+          {projects.map((project) => {
+            const t = project.data.theme;
+            const styleVars = [
+              `--proj-bg: ${t.bg}`,
+              `--proj-surface: ${t.surface}`,
+              `--proj-ink: ${t.ink}`,
+              `--proj-muted: ${t.muted}`,
+              `--proj-accent: ${t.accent}`,
+              `--proj-accent-2: ${t.accentSecondary}`,
+              `--proj-rule: ${t.rule}`,
+            ].join('; ');
+
+            return (
+              <a
+                class="project-card"
+                href={withBase(`/work/projects/${project.id}`)}
+                style={styleVars}
+              >
+                <div class="project-card-top">
+                  <span class="mono project-path">projects/{project.data.folder}</span>
+                  <span class="mono project-status">{statusLabels[project.data.status]}</span>
+                </div>
+
+                <div class="project-card-body">
+                  <span class="mono project-category">{project.data.category}</span>
+                  <h3 class="project-title">{project.data.title}</h3>
+                  <p class="project-summary">{project.data.summary}</p>
+                </div>
+
+                <div class="project-card-foot">
+                  <div class="project-palette" aria-hidden="true">
+                    <span class="swatch swatch-primary"></span>
+                    <span class="swatch swatch-secondary"></span>
+                    <span class="mono project-tag">{t.tagLabel}</span>
+                  </div>
+                  <span class="mono project-open">Open folder &rarr;</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 02 · Tracks Ledger -->
+    <section class="band work-ledger-band" data-room="ebony" aria-labelledby="tracks-heading">
+      <div class="meend-container">
+        <div class="ledger-head">
+          <div>
+            <h2 id="tracks-heading" class="section-heading">Tracks</h2>
+            <p class="ledger-sub">Released tracks, studies, and works in progress.</p>
           </div>
 
           <div class="filter-bar" role="group" aria-label="Filter tracks by origin">
@@ -56,24 +136,20 @@ const firstTrack = tracks[0];
             </span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="band work-ledger-band" data-room="ebony" aria-label="All work entries">
-      <div class="meend-container">
-        <!-- NEED: Replace placeholder audio clips and artwork metadata with real v2 releases & studio photos -->
         <div class="meend-grid work-split">
           <div class="ledger-col">
             <ul class="work-list" data-work-list>
               {tracks.map((track, idx) => {
                 const num = String(idx + 1).padStart(2, '0');
+                const meta = buildTrackMeta(track.data.bpm, track.data.keyOrMood);
                 return (
                   <li
                     class="work-row"
                     data-origin={track.data.originTag}
                     data-preview-title={track.data.title}
                     data-preview-category={track.data.category ?? originLabels[track.data.originTag]}
-                    data-preview-meta={`${track.data.bpm} BPM · ${track.data.keyOrMood}`}
+                    data-preview-meta={meta}
                     data-preview-credit={track.data.producerCredit}
                     data-preview-note={track.data.linerNote}
                   >
@@ -91,8 +167,8 @@ const firstTrack = tracks[0];
                       <span class="origin-label" data-origin={track.data.originTag}>
                         {originLabels[track.data.originTag]}
                       </span>
-                      <span class="mono work-year">{track.data.year}</span>
-                      <span class="mono work-dur">{track.data.duration}</span>
+                      <span class="mono work-year">{track.data.year ?? ''}</span>
+                      <span class="mono work-dur">{track.data.duration ?? ''}</span>
                     </a>
 
                     <button
@@ -113,21 +189,23 @@ const firstTrack = tracks[0];
             </ul>
           </div>
 
-          <aside class="preview-pane" aria-label="Selected liner note preview">
-            <div class="preview-sticky">
-              <p class="mono preview-category" data-preview-category-out>
-                {firstTrack.data.category ?? originLabels[firstTrack.data.originTag]}
-              </p>
-              <p class="preview-title" data-preview-title-out>{firstTrack.data.title}</p>
-              <p class="mono preview-meta" data-preview-meta-out>
-                {firstTrack.data.bpm} BPM · {firstTrack.data.keyOrMood}
-              </p>
-              <p class="preview-credit" data-preview-credit-out>
-                Produced by {firstTrack.data.producerCredit}
-              </p>
-              <p class="preview-note" data-preview-note-out>{firstTrack.data.linerNote}</p>
-            </div>
-          </aside>
+          {firstTrack && (
+            <aside class="preview-pane" aria-label="Selected liner note preview">
+              <div class="preview-sticky">
+                <p class="mono preview-category" data-preview-category-out>
+                  {firstTrack.data.category ?? originLabels[firstTrack.data.originTag]}
+                </p>
+                <p class="preview-title" data-preview-title-out>{firstTrack.data.title}</p>
+                <p class="mono preview-meta" data-preview-meta-out hidden={!firstMeta}>
+                  {firstMeta}
+                </p>
+                <p class="preview-credit" data-preview-credit-out>
+                  Produced by {firstTrack.data.producerCredit}
+                </p>
+                <p class="preview-note" data-preview-note-out>{firstTrack.data.linerNote}</p>
+              </div>
+            </aside>
+          )}
         </div>
       </div>
     </section>
@@ -136,15 +214,14 @@ const firstTrack = tracks[0];
       <div class="meend-container bridge-inner">
         <div>
           <h2 id="work-bridge-title" class="bridge-heading">
-            Hear how a track settles.
+            Want to work together?
           </h2>
           <p class="bridge-copy">
-            Open any entry above for its full credit block, arrangement map, and interactive Sketch / Final or stem isolation controls where stems exist.
+            Bring a rough demo or reference.
           </p>
         </div>
         <div class="bridge-links">
-          <a class="meend-btn" href={withBase('/book')}>Bring a rough demo</a>
-          <a class="mono site-privacy-link" href={withBase('/privacy')}>Privacy Policy</a>
+          <a class="meend-btn" href={withBase('/book')}>Start a conversation</a>
         </div>
       </div>
     </section>
@@ -154,7 +231,7 @@ const firstTrack = tracks[0];
 <style>
   .work-header-band {
     padding-top: calc(var(--header-height) + clamp(48px, 7vw, 96px));
-    padding-bottom: clamp(40px, 5vw, 64px);
+    padding-bottom: clamp(28px, 4vw, 48px);
   }
 
   .work-header-grid {
@@ -163,7 +240,7 @@ const firstTrack = tracks[0];
   }
 
   .work-intro-col {
-    grid-column: 1 / 8;
+    grid-column: 1 / 9;
   }
 
   .work-title {
@@ -174,11 +251,201 @@ const firstTrack = tracks[0];
   .work-intro {
     margin-top: var(--space-4);
     color: var(--muted);
-    max-width: 48ch;
+    max-width: 50ch;
+  }
+
+  /* Project folders band */
+  .projects-band {
+    padding-top: 0;
+    padding-bottom: clamp(48px, 7vw, 88px);
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--space-6);
+  }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    line-height: 1.04;
+  }
+
+  .section-count {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-8);
+    padding: clamp(24px, 3vw, 36px);
+    background: var(--proj-bg);
+    color: var(--proj-ink);
+    border: 1px solid var(--proj-rule);
+    border-top: 3px solid var(--proj-accent);
+    text-decoration: none;
+    min-width: 0;
+    transition:
+      border-color var(--duration-fast) var(--ease-meend),
+      background-color var(--duration-fast) var(--ease-meend),
+      transform var(--duration-fast) var(--ease-meend);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-card:hover {
+      background: var(--proj-surface);
+      border-color: var(--proj-accent);
+      transform: translateY(-2px);
+    }
+
+    .project-card:hover .project-open {
+      color: var(--proj-accent);
+    }
+  }
+
+  .project-card:focus-visible {
+    outline: 2px solid var(--proj-accent);
+    outline-offset: 3px;
+  }
+
+  .project-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--proj-rule);
+  }
+
+  .project-path {
+    font-size: var(--text-mono-sm);
+    color: var(--proj-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .project-status {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--proj-accent-2);
+    border: 1px solid var(--proj-accent-2);
+    padding: 0.2rem 0.5rem;
+    line-height: 1.2;
+  }
+
+  .project-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .project-category {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    color: var(--proj-accent);
+  }
+
+  .project-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    line-height: 1.02;
+    color: var(--proj-ink);
+    margin: 0;
+  }
+
+  .project-summary {
+    font-size: var(--text-small);
+    line-height: 1.6;
+    color: var(--proj-muted);
+    max-width: 46ch;
+    margin: 0;
+  }
+
+  .project-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--proj-rule);
+  }
+
+  .project-palette {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  .swatch-primary {
+    background: var(--proj-accent);
+  }
+
+  .swatch-secondary {
+    background: var(--proj-accent-2);
+  }
+
+  .project-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--proj-muted);
+  }
+
+  .project-open {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    color: var(--proj-ink);
+    transition: color var(--duration-fast) var(--ease-meend);
+  }
+
+  /* Tracks ledger band */
+  .work-ledger-band {
+    padding-block: clamp(48px, 7vw, 96px);
+  }
+
+  .ledger-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+  }
+
+  .ledger-sub {
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font-size: var(--text-small);
   }
 
   .filter-bar {
-    grid-column: 8 / 13;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -219,10 +486,6 @@ const firstTrack = tracks[0];
     margin-left: var(--space-2);
   }
 
-  .work-ledger-band {
-    padding-block: clamp(48px, 7vw, 96px);
-  }
-
   .work-split {
     align-items: start;
     row-gap: var(--space-12);
@@ -254,7 +517,7 @@ const firstTrack = tracks[0];
 
   .work-row-link {
     display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr) auto auto auto;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto 3.2rem 3.2rem;
     align-items: center;
     gap: var(--space-4);
     padding-block: var(--space-6);
@@ -296,6 +559,7 @@ const firstTrack = tracks[0];
     font-size: var(--text-mono-sm);
     color: var(--muted);
     white-space: nowrap;
+    text-align: right;
   }
 
   .work-play {
@@ -303,7 +567,6 @@ const firstTrack = tracks[0];
     padding: 0.4rem 0.9rem;
   }
 
-  /* Pure typographic sticky liner-note preview (zero image boxes) */
   .preview-pane {
     grid-column: 10 / 13;
     position: relative;
@@ -336,6 +599,10 @@ const firstTrack = tracks[0];
   .preview-meta {
     font-size: var(--text-mono-sm);
     color: var(--muted);
+  }
+
+  .preview-meta[hidden] {
+    display: none;
   }
 
   .preview-credit {
@@ -376,7 +643,6 @@ const firstTrack = tracks[0];
 
   @media (max-width: 1023px) {
     .work-intro-col,
-    .filter-bar,
     .ledger-col {
       grid-column: 1 / -1;
     }
@@ -393,6 +659,10 @@ const firstTrack = tracks[0];
   @media (max-width: 767px) {
     .work-header-band {
       padding-top: calc(var(--header-height) + var(--mobile-strip-height) + var(--space-8));
+    }
+
+    .projects-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .work-row-link {
@@ -445,7 +715,11 @@ const firstTrack = tracks[0];
     function updatePreview(row: HTMLLIElement) {
       if (previewCategory) previewCategory.textContent = row.dataset.previewCategory ?? '';
       if (previewTitle) previewTitle.textContent = row.dataset.previewTitle ?? '';
-      if (previewMeta) previewMeta.textContent = row.dataset.previewMeta ?? '';
+      if (previewMeta) {
+        const meta = (row.dataset.previewMeta ?? '').trim();
+        previewMeta.textContent = meta;
+        previewMeta.hidden = meta.length === 0;
+      }
       if (previewCredit) previewCredit.textContent = `Produced by ${row.dataset.previewCredit ?? ''}`;
       if (previewNote) previewNote.textContent = row.dataset.previewNote ?? '';
     }

@@ -23,7 +23,7 @@ const FADE_OUT_SEC = 0.1;
 
 export default function StemSoloBar({
   title,
-  caption = 'Solo any layer or mute individually — all 4 stems stay sample-locked.',
+  caption = 'Solo or mute individual stems.',
   stems,
 }: Props) {
   const store = getAudioStore();

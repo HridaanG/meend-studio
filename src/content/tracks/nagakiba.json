@@ -1,0 +1,15 @@
+{
+  "title": "Nagakiba",
+  "artist": "Mrigank",
+  "year": 2024,
+  "duration": "2:42",
+  "originTag": "catalog",
+  "category": "Progressive Metal · Phonk",
+  "producerCredit": "Mrigank Singh",
+  "roleCredits": ["Production", "Mixing Engineering", "Composition", "Guitar"],
+  "externalUrl": "https://mrigank.bandcamp.com/track/nagakiba",
+  "linerNote": "An aggressive fusion of progressive metal and Memphis phonk pairing heavy guitar riffs, trap-inspired beats, live double-bass drumming, and Japanese-influenced pentatonic phrasing. Co-composed with Chris Bohm and Shrikar Varadarajan, produced and mixed by Mrigank Singh.",
+  "audioClip": "/media/test-audio/track-01-final.wav",
+  "peaksJson": "/src/data/peaks/track-01-final.json",
+  "featured": true
+}

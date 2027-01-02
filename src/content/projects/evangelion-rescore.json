@@ -1,0 +1,31 @@
+{
+  "title": "Evangelion Rescore",
+  "folder": "evangelion-rescore",
+  "category": "Animation Rescore",
+  "status": "placeholder",
+  "summary": "Placeholder folder for the Evangelion rescore — video, cues, and final stems will live here.",
+  "roles": ["Rescore", "Sound Design"],
+  "mediaFolder": "/media/projects/evangelion-rescore/",
+  "featured": true,
+  "order": 1,
+  "theme": {
+    "bg": "#120d1a",
+    "surface": "#1c1429",
+    "ink": "#ede8f5",
+    "muted": "#a99ec0",
+    "accent": "#7ee081",
+    "accentSecondary": "#f5a623",
+    "rule": "rgba(237, 232, 245, 0.14)",
+    "tagLabel": "EVA-01 PALETTE"
+  },
+  "items": [
+    {
+      "title": "Cue 01 — Placeholder",
+      "note": "Drop final audio or stem export into public/media/projects/evangelion-rescore/."
+    },
+    {
+      "title": "Cue 02 — Placeholder",
+      "note": "Drop final audio or stem export into public/media/projects/evangelion-rescore/."
+    }
+  ]
+}

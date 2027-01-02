@@ -1,0 +1,15 @@
+{
+  "title": "Maya",
+  "artist": "Mrigank Singh",
+  "year": 2026,
+  "duration": "5:06",
+  "originTag": "wip",
+  "category": "Indian Psychedelic Dance (Unreleased)",
+  "producerCredit": "Mrigank Singh",
+  "roleCredits": ["Production", "Sound Design", "Arrangement"],
+  "externalUrl": "https://soundcloud.com/mrigank-singh-52017235/sets/mahasamadhi-v2/s-tuD3Ag76EJe",
+  "linerNote": "An unreleased blend of contemporary electronic production, acid, IDM, and Goa trance inspired by Charanjit Singh (MahaSamadhi v2).",
+  "audioClip": "/media/test-audio/stem-harmony.wav",
+  "peaksJson": "/src/data/peaks/stem-harmony.json",
+  "featured": false
+}

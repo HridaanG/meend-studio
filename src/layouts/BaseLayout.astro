@@ -34,7 +34,7 @@ const {
   ogImage = '/og-card.svg',
 } = Astro.props;
 
-const pageTitle = title === SITE.name ? `${SITE.name} — Novel Sounds for Visual Stories` : `${title} — ${SITE.name}`;
+const pageTitle = title === SITE.name ? `${SITE.name} — Sound built in the glide.` : `${title} — ${SITE.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://meend.studio').href;
 const ogImageUrl = new URL(withBase(ogImage), Astro.site ?? 'https://meend.studio').href;
 const pathname = stripBase(Astro.url.pathname);
@@ -59,7 +59,7 @@ const pathname = stripBase(Astro.url.pathname);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content={`${SITE.name} — Novel Sounds for Visual Stories`} />
+    <meta property="og:image:alt" content={`${SITE.name} — Sound built in the glide. Novel Sounds for Visual Stories.`} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />

@@ -1,0 +1,606 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ABToggle from '../../../components/ABToggle';
+import StemSoloBar from '../../../components/StemSoloBar';
+import { withBase } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+
+  return projects.map((project, idx) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prevProject: projects[(idx - 1 + projects.length) % projects.length],
+      nextProject: projects[(idx + 1) % projects.length],
+    },
+  }));
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const t = project.data.theme;
+
+const statusLabels = {
+  placeholder: 'Placeholder',
+  wip: 'WIP',
+  released: 'Released',
+} as const;
+
+const styleVars = [
+  `--proj-bg: ${t.bg}`,
+  `--proj-surface: ${t.surface}`,
+  `--proj-ink: ${t.ink}`,
+  `--proj-muted: ${t.muted}`,
+  `--proj-accent: ${t.accent}`,
+  `--proj-accent-2: ${t.accentSecondary}`,
+  `--proj-rule: ${t.rule}`,
+].join('; ');
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary} room="ebony">
+  <main id="main-content" tabindex="-1" class="project-world" style={styleVars}>
+    <!-- Band 01 · Themed Project Header -->
+    <section class="proj-band proj-hero-band" aria-labelledby="proj-title">
+      <div class="meend-container">
+        <div class="proj-nav-bar">
+          <a class="mono proj-back" href={withBase('/work')}>&larr; Work</a>
+          <span class="mono proj-path">projects/{project.data.folder}</span>
+        </div>
+
+        <div class="meend-grid proj-hero-grid">
+          <div class="proj-hero-main">
+            <div class="proj-badges">
+              <span class="mono proj-category">{project.data.category}</span>
+              <span class="mono proj-status-pill">{statusLabels[project.data.status]}</span>
+            </div>
+
+            <h1 id="proj-title" class="proj-title">{project.data.title}</h1>
+            <p class="proj-summary">{project.data.summary}</p>
+          </div>
+
+          <dl class="proj-meta">
+            <div>
+              <dt class="mono">Folder</dt>
+              <dd class="mono">{project.data.folder}</dd>
+            </div>
+            <div>
+              <dt class="mono">Status</dt>
+              <dd class="mono proj-meta-accent">{statusLabels[project.data.status]}</dd>
+            </div>
+            <div>
+              <dt class="mono">Roles</dt>
+              <dd>{project.data.roles.join(' / ')}</dd>
+            </div>
+            {project.data.year && (
+              <div>
+                <dt class="mono">Year</dt>
+                <dd class="mono">{project.data.year}</dd>
+              </div>
+            )}
+            <div>
+              <dt class="mono">Palette</dt>
+              <dd class="proj-palette-row">
+                <span class="proj-swatch" style={`background:${t.accent};`} aria-hidden="true"></span>
+                <span class="proj-swatch" style={`background:${t.accentSecondary};`} aria-hidden="true"></span>
+                <span class="mono">{t.tagLabel}</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 02 · Media Drop-in Slot & Cue Manifest -->
+    <section class="proj-band proj-content-band" aria-label="Project media and cues">
+      <div class="meend-container proj-sections">
+        <div class="proj-media-slot">
+          <div class="proj-slot-corner tl" aria-hidden="true"></div>
+          <div class="proj-slot-corner tr" aria-hidden="true"></div>
+          <div class="proj-slot-corner bl" aria-hidden="true"></div>
+          <div class="proj-slot-corner br" aria-hidden="true"></div>
+          <div class="proj-slot-inner">
+            <span class="mono proj-slot-kicker">Media drop-in slot</span>
+            <p class="proj-slot-title">Video capture &amp; artwork slot</p>
+            <p class="mono proj-slot-path">public{project.data.mediaFolder}</p>
+          </div>
+        </div>
+
+        {project.data.items && project.data.items.length > 0 && (
+          <div class="proj-cues">
+            <div class="proj-cues-head">
+              <h2 class="proj-section-title">Cues &amp; exports</h2>
+              <span class="mono proj-cues-count">
+                {project.data.items.length} {project.data.items.length === 1 ? 'item' : 'items'}
+              </span>
+            </div>
+
+            <ul class="proj-cue-list">
+              {project.data.items.map((item, idx) => (
+                <li class="proj-cue-row">
+                  <span class="mono proj-cue-idx">{String(idx + 1).padStart(2, '0')}</span>
+                  <div class="proj-cue-body">
+                    <span class="proj-cue-title">{item.title}</span>
+                    {item.note && <p class="proj-cue-note">{item.note}</p>}
+                  </div>
+                  {item.duration && <span class="mono proj-cue-dur">{item.duration}</span>}
+                  {item.audioClip ? (
+                    <button
+                      type="button"
+                      class="mono proj-play-btn"
+                      data-project-play={item.title}
+                      data-track-title={item.title}
+                      data-track-artist={project.data.title}
+                      data-track-origin="wip"
+                      data-track-audio={withBase(item.audioClip)}
+                    >
+                      Play
+                    </button>
+                  ) : (
+                    <span class="mono proj-cue-pending">Pending</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {project.data.abPair && (
+          <div class="proj-tool">
+            <ABToggle
+              client:visible
+              title={`${project.data.title} — Sketch / Final`}
+              sketchUrl={withBase(project.data.abPair.sketchClip)}
+              finalUrl={withBase(project.data.abPair.finalClip)}
+            />
+          </div>
+        )}
+
+        {project.data.stems && project.data.stems.length > 0 && (
+          <div class="proj-tool">
+            <StemSoloBar
+              client:visible
+              title={`${project.data.title} — Stems`}
+              stems={project.data.stems.map((s) => ({ ...s, clip: withBase(s.clip) }))}
+            />
+          </div>
+        )}
+
+        <nav class="proj-pager" aria-label="Adjacent project folders">
+          <a class="proj-pager-link" href={withBase(`/work/projects/${prevProject.id}`)}>
+            <span class="mono proj-pager-dir">&larr; Previous folder</span>
+            <span class="proj-pager-title">{prevProject.data.title}</span>
+          </a>
+          <a class="proj-pager-link proj-pager-next" href={withBase(`/work/projects/${nextProject.id}`)}>
+            <span class="mono proj-pager-dir">Next folder &rarr;</span>
+            <span class="proj-pager-title">{nextProject.data.title}</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .project-world {
+    background: var(--proj-bg);
+    color: var(--proj-ink);
+    min-height: 75vh;
+  }
+
+  .proj-band {
+    padding-block: clamp(44px, 6vw, 84px);
+  }
+
+  .proj-hero-band {
+    padding-top: calc(var(--header-height) + clamp(48px, 7vw, 96px));
+    border-bottom: 1px solid var(--proj-rule);
+    background:
+      radial-gradient(circle at 86% 18%, color-mix(in srgb, var(--proj-accent) 12%, transparent), transparent 44%),
+      var(--proj-bg);
+  }
+
+  .proj-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-10, 2.5rem);
+  }
+
+  .proj-back {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    color: var(--proj-muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 0.15rem;
+    transition:
+      color var(--duration-fast) var(--ease-meend),
+      border-color var(--duration-fast) var(--ease-meend);
+  }
+
+  .proj-back:hover {
+    color: var(--proj-accent);
+    border-bottom-color: var(--proj-accent);
+  }
+
+  .proj-path {
+    font-size: var(--text-mono-sm);
+    color: var(--proj-muted);
+  }
+
+  .proj-hero-grid {
+    align-items: start;
+    row-gap: var(--space-12);
+  }
+
+  .proj-hero-main {
+    grid-column: 1 / 8;
+  }
+
+  .proj-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .proj-category {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    color: var(--proj-accent);
+  }
+
+  .proj-status-pill {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--proj-accent-2);
+    border: 1px solid var(--proj-accent-2);
+    padding: 0.22rem 0.55rem;
+    line-height: 1.2;
+  }
+
+  .proj-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6.5vw, 5.25rem);
+    line-height: 0.96;
+    color: var(--proj-ink);
+    margin: 0;
+  }
+
+  .proj-summary {
+    margin-top: var(--space-6);
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    color: var(--proj-muted);
+    max-width: 52ch;
+  }
+
+  .proj-meta {
+    grid-column: 9 / 13;
+    margin: 0;
+    border-top: 1px solid var(--proj-rule);
+  }
+
+  .proj-meta > div {
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--proj-rule);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .proj-meta dt {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    color: var(--proj-muted);
+    flex-shrink: 0;
+  }
+
+  .proj-meta dd {
+    margin: 0;
+    font-size: var(--text-small);
+    color: var(--proj-ink);
+    text-align: right;
+  }
+
+  .proj-meta-accent {
+    color: var(--proj-accent-2) !important;
+  }
+
+  .proj-palette-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .proj-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  /* Content band */
+  .proj-sections {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(40px, 6vw, 72px);
+  }
+
+  .proj-media-slot {
+    position: relative;
+    aspect-ratio: 16 / 7;
+    min-height: 220px;
+    background: var(--proj-surface);
+    border: 1px dashed var(--proj-rule);
+    display: grid;
+    place-items: center;
+    padding: var(--space-8);
+    text-align: center;
+  }
+
+  .proj-slot-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--proj-accent);
+    border-style: solid;
+    border-width: 0;
+  }
+
+  .proj-slot-corner.tl {
+    top: -1px;
+    left: -1px;
+    border-top-width: 2px;
+    border-left-width: 2px;
+  }
+
+  .proj-slot-corner.tr {
+    top: -1px;
+    right: -1px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+  }
+
+  .proj-slot-corner.bl {
+    bottom: -1px;
+    left: -1px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+  }
+
+  .proj-slot-corner.br {
+    bottom: -1px;
+    right: -1px;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+  }
+
+  .proj-slot-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .proj-slot-kicker {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    color: var(--proj-accent);
+  }
+
+  .proj-slot-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    color: var(--proj-ink);
+    margin: 0;
+  }
+
+  .proj-slot-path {
+    font-size: var(--text-mono-sm);
+    color: var(--proj-muted);
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+
+  /* Cues manifest */
+  .proj-cues-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--proj-rule);
+  }
+
+  .proj-section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    color: var(--proj-ink);
+    margin: 0;
+  }
+
+  .proj-cues-count {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    color: var(--proj-muted);
+  }
+
+  .proj-cue-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .proj-cue-row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--proj-rule);
+  }
+
+  .proj-cue-idx {
+    font-size: var(--text-mono-sm);
+    color: var(--proj-accent);
+  }
+
+  .proj-cue-body {
+    min-width: 0;
+  }
+
+  .proj-cue-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    color: var(--proj-ink);
+    line-height: 1.15;
+  }
+
+  .proj-cue-note {
+    margin: 0.25rem 0 0;
+    font-size: var(--text-small);
+    color: var(--proj-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .proj-cue-dur {
+    font-size: var(--text-mono-sm);
+    color: var(--proj-muted);
+    white-space: nowrap;
+  }
+
+  .proj-cue-pending {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--proj-muted);
+    border: 1px solid var(--proj-rule);
+    padding: 0.3rem 0.65rem;
+  }
+
+  .proj-play-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--proj-ink);
+    border: 1px solid var(--proj-accent);
+    padding: 0.45rem 0.95rem;
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-meend),
+      color var(--duration-fast) var(--ease-meend);
+  }
+
+  .proj-play-btn:hover {
+    background: var(--proj-accent);
+    color: var(--proj-bg);
+  }
+
+  .proj-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--proj-rule);
+  }
+
+  .proj-pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-decoration: none;
+  }
+
+  .proj-pager-next {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .proj-pager-dir {
+    font-size: var(--text-mono-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    color: var(--proj-muted);
+  }
+
+  .proj-pager-title {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    color: var(--proj-ink);
+    transition: color var(--duration-fast) var(--ease-meend);
+  }
+
+  .proj-pager-link:hover .proj-pager-title {
+    color: var(--proj-accent);
+  }
+
+  @media (max-width: 1023px) {
+    .proj-hero-main,
+    .proj-meta {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .proj-hero-band {
+      padding-top: calc(var(--header-height) + var(--mobile-strip-height) + var(--space-8));
+    }
+
+    .proj-media-slot {
+      aspect-ratio: 4 / 3;
+      padding: var(--space-6);
+    }
+
+    .proj-cue-row {
+      grid-template-columns: 2rem minmax(0, 1fr) auto;
+      gap: 0.35rem 0.65rem;
+    }
+
+    .proj-cue-dur {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  function bindProjectPlay() {
+    document.querySelectorAll<HTMLButtonElement>('[data-project-play]').forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        window.dispatchEvent(
+          new CustomEvent('meend:play-track', {
+            detail: {
+              id: btn.dataset.projectPlay ?? '',
+              title: btn.dataset.trackTitle ?? '',
+              subtitle: btn.dataset.trackArtist ?? '',
+              originTag: btn.dataset.trackOrigin ?? 'wip',
+              audioUrl: btn.dataset.trackAudio ?? '',
+            },
+          })
+        );
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', bindProjectPlay);
+</script>

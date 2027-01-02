@@ -9,7 +9,7 @@ import { withBase } from '../../lib/url';
 export async function getStaticPaths() {
   const tracks = (await getCollection('tracks')).sort((a, b) => {
     if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
-    return b.data.year - a.data.year;
+    return (b.data.year ?? 0) - (a.data.year ?? 0);
   });
 
   return tracks.map((track, idx) => ({
@@ -29,6 +29,11 @@ const originLabels = {
   study: 'Study',
   wip: 'WIP',
 } as const;
+const bpmKeyParts = [
+  track.data.bpm ? `${track.data.bpm} BPM` : null,
+  track.data.keyOrMood ?? null,
+].filter(Boolean);
+const bpmKeyText = bpmKeyParts.join(' · ');
 ---
 
 <BaseLayout title={track.data.title} description={track.data.linerNote} room="paper">
@@ -59,7 +64,7 @@ const originLabels = {
                 <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
                   <path d="M 2 1.2 L 10.6 6 L 2 10.8 Z" fill="currentColor" />
                 </svg>
-                <span>Play clip · {track.data.duration}</span>
+                <span>{track.data.duration ? `Play clip · ${track.data.duration}` : 'Play clip'}</span>
               </button>
 
               {track.data.externalUrl && (
@@ -95,14 +100,24 @@ const originLabels = {
               <dt class="mono">Roles</dt>
               <dd>{track.data.roleCredits.join(' / ')}</dd>
             </div>
-            <div>
-              <dt class="mono">BPM / Key</dt>
-              <dd class="mono">{track.data.bpm} BPM · {track.data.keyOrMood}</dd>
-            </div>
-            <div>
-              <dt class="mono">Year</dt>
-              <dd class="mono">{track.data.year}</dd>
-            </div>
+            {bpmKeyText && (
+              <div>
+                <dt class="mono">BPM / Key</dt>
+                <dd class="mono">{bpmKeyText}</dd>
+              </div>
+            )}
+            {track.data.duration && (
+              <div>
+                <dt class="mono">Duration</dt>
+                <dd class="mono">{track.data.duration}</dd>
+              </div>
+            )}
+            {track.data.year && (
+              <div>
+                <dt class="mono">Year</dt>
+                <dd class="mono">{track.data.year}</dd>
+              </div>
+            )}
           </dl>
         </div>
       </div>

@@ -1,0 +1,31 @@
+{
+  "title": "DOOM Rescore",
+  "folder": "doom-rescore",
+  "category": "Game Rescore",
+  "status": "placeholder",
+  "summary": "Placeholder folder for the DOOM rescore — gameplay capture, riffs, and stems will live here.",
+  "roles": ["Rescore", "Guitar", "Sound Design"],
+  "mediaFolder": "/media/projects/doom-rescore/",
+  "featured": true,
+  "order": 2,
+  "theme": {
+    "bg": "#140d0c",
+    "surface": "#211412",
+    "ink": "#f2eae4",
+    "muted": "#b3a39c",
+    "accent": "#e34234",
+    "accentSecondary": "#ee8c2f",
+    "rule": "rgba(242, 234, 228, 0.14)",
+    "tagLabel": "HELLFORGE PALETTE"
+  },
+  "items": [
+    {
+      "title": "Cue 01 — Placeholder",
+      "note": "Drop final audio or stem export into public/media/projects/doom-rescore/."
+    },
+    {
+      "title": "Cue 02 — Placeholder",
+      "note": "Drop final audio or stem export into public/media/projects/doom-rescore/."
+    }
+  ]
+}

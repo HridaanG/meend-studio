@@ -34,7 +34,7 @@ function makeEqualPowerCurve(from: number, to: number, steps = 32): Float32Array
 
 export default function ABToggle({
   title,
-  caption = 'Flip mid-bar at the exact timestamp — 80ms equal-power crossfade.',
+  caption = 'Compare the rough sketch and final mix.',
   sketchUrl,
   finalUrl,
   sketchPeaks,
