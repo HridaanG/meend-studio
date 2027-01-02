@@ -4,8 +4,8 @@ import {
   getAudioStore,
   getSharedAudioContext,
   loadAudioBuffer,
-} from '../lib/audioStore';
-import { getPeaksForUrlOrId } from '../data/peaks';
+} from '../../lib/audioStore';
+import { getPeaksForUrlOrId } from '../../data/peaks';
 
 interface Props {
   title: string;

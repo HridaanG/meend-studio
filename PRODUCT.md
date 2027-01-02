@@ -27,4 +27,4 @@ A boutique two-producer studio pairing **Mrigank Singh** (seasoned producer with
 
 - **Balanced Home Ledger:** Show Meend's core sound across `Catalog / Mrigank Singh` solo releases, `Study / Darsh Obhan` sketches, and one joint WIP.
 - **Evangelion — Sound Rescore:** Strictly **one understated entry inside `/work`** (`originTag: "wip"`, category `Rescore / Sound Design`, with its own `/work/evangelion-rescore` liner-note page). Never a Home hero feature or brand theme.
-- **Open / Placeholder decisions (replace in v2):** Studio city (`Mumbai`), contact handles/URLs, real founder bios/portraits, real audio clips & peak JSON files, real cover artwork/studio photography, and live email form backend. Tracked via `<!-- NEED: ... -->` comments and `src/content/NEED-V2.md`.
+- **Open / Placeholder decisions (replace in v2):** Studio city (`Mumbai`), contact handles/URLs, real founder bios/portraits, real audio clips & peak JSON files, real cover artwork/studio photography, and live email form backend. Tracked in `V2_ASSET_SWAP.md`.

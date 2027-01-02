@@ -6,9 +6,9 @@ import {
   loadAudioBuffer,
   type AudioState,
   type AudioTrackPayload,
-} from '../lib/audioStore';
-import { getPeaksForUrlOrId } from '../data/peaks';
-import { withBase } from '../lib/url';
+} from '../../lib/audioStore';
+import { getPeaksForUrlOrId } from '../../data/peaks';
+import { withBase } from '../../lib/url';
 
 const FADE_IN_SEC = 0.08;
 const FADE_OUT_SEC = 0.1;

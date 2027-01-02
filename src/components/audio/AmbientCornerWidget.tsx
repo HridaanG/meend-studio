@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { getAudioStore, getSharedAudioContext } from '../lib/audioStore';
+import { getAudioStore, getSharedAudioContext } from '../../lib/audioStore';
 
 const STORAGE_KEY = 'meend:ambient-enabled';
 const FADE_IN_SEC = 0.35;

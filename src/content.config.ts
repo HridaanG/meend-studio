@@ -1,14 +1,14 @@
 import { defineCollection } from 'astro:content';
-import { file, glob } from 'astro/loaders';
+import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /**
  * Typed Astro Content Layer collections (Astro 5+/7 syntax).
  *
- * v2 handoff: drop real track JSON files into src/content/tracks/,
- * real founder bios into src/content/founders/, and update notes.json
- * in src/content/listening-notes/. Media paths currently reference
- * placeholder assets under public/media/placeholders/.
+ * See src/content/README.md for plain-English editing instructions:
+ * - tracks/   -> Individual track JSON files
+ * - projects/ -> Themed rescore / project folder JSON files
+ * - founders/ -> Co-founder profile JSON files
  */
 
 const wordCount = (value: string) =>
@@ -139,19 +139,8 @@ const founders = defineCollection({
   }),
 });
 
-const listeningNotes = defineCollection({
-  loader: file('./src/content/listening-notes/notes.json'),
-  schema: z.object({
-    title: z.string().min(1),
-    artist: z.string().min(1),
-    note: z.string().min(1).max(160),
-    url: z.url(),
-  }),
-});
-
 export const collections = {
   tracks,
   projects,
   founders,
-  listeningNotes,
 };

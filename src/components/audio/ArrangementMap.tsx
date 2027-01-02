@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { getAudioStore, type AudioState } from '../lib/audioStore';
+import { getAudioStore, type AudioState } from '../../lib/audioStore';
 
 export interface ArrangementSection {
   section: string;

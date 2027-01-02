@@ -4,7 +4,7 @@ import {
   getAudioStore,
   getSharedAudioContext,
   loadAudioBuffer,
-} from '../lib/audioStore';
+} from '../../lib/audioStore';
 
 export interface StemItem {
   label: string;
